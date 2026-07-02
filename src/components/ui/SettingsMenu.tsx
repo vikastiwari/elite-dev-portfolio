@@ -30,8 +30,10 @@ export default function SettingsMenu() {
   const cycleTheme = () => {
     const nextIndex = (themeIndex + 1) % PORTFOLIO_CONFIG.themeEngine.length;
     setThemeIndex(nextIndex);
+    const themeId = PORTFOLIO_CONFIG.themeEngine[nextIndex].id;
     const theme = PORTFOLIO_CONFIG.themeEngine[nextIndex].tokens;
     
+    document.documentElement.setAttribute('data-theme', themeId);
     document.documentElement.style.setProperty('--bg-primary', theme.background);
     document.documentElement.style.setProperty('--color-primary', theme.primary);
     document.documentElement.style.setProperty('--color-secondary', theme.surface);

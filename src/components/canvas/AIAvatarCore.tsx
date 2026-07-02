@@ -31,7 +31,7 @@ export default function AIAvatarCore() {
         
         // Enhance the existing material instead of replacing it
         child.material.transparent = true;
-        child.material.opacity = 0.85;
+        child.material.opacity = 0.95; // More opaque for a solid look
         
         // Give it a cool cyan base with a purple emissive glow
         if (child.material.color) child.material.color.setHex(0x06b6d4);
@@ -40,8 +40,8 @@ export default function AIAvatarCore() {
             child.material.emissiveIntensity = 0.5;
         }
         
-        // Set wireframe to true for the holographic aesthetic
-        child.material.wireframe = true;
+        // Set wireframe to false for a solid 3D look
+        child.material.wireframe = false;
       }
     });
 

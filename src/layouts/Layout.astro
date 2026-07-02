@@ -3,13 +3,14 @@ import '../styles/global.css';
 
 interface Props {
 	title: string;
+	'data-theme'?: string;
 }
 
-const { title } = Astro.props;
+const { title, 'data-theme': dataTheme = 'cyberpunk' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme={dataTheme}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content="Senior Full Stack Engineer & AI-Augmented Systems Architect" />
