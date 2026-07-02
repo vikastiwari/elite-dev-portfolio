@@ -18,25 +18,37 @@ export default function AIAvatarCore() {
     // Find the head and neck bones dynamically (works for Mixamo/Xbot)
     let foundHead = null;
     let foundNeck = null;
-    
     scene.traverse((child: any) => {
       if (child.isBone) {
-        if (child.name.toLowerCase().includes('head')) {
-          foundHead = child;
-        }
-        if (child.name.toLowerCase().includes('neck')) {
-          foundNeck = child;
-        }
+        if (child.name.toLowerCase().includes('head')) foundHead = child;
+        if (child.name.toLowerCase().includes('neck')) foundNeck = child;
       }
       
-      // Make the materials look cyberpunk/holographic
+      // Make the materials look cyberpunk/holographic and colorful
       if (child.isMesh && child.material) {
-        child.material = child.material.clone();
-        child.material.transparent = true;
-        child.material.opacity = 0.9;
-        child.material.color.setHex(0x06b6d4); // Cyan tint
-        child.material.emissive.setHex(0x000000);
-        child.material.wireframe = false;
+        // We'll create a dual-material look: a solid colorful base and a glowing wireframe
+        child.material = new THREE.MeshPhysicalMaterial({
+          color: 0x06b6d4, // Cyan base
+          emissive: 0x8b5cf6, // Purple glow
+          emissiveIntensity: 0.8,
+          transparent: true,
+          opacity: 0.85,
+          metalness: 0.9,
+          roughness: 0.1,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.1,
+          wireframe: false
+        });
+        
+        // Add a secondary mesh for the wireframe effect to make it look "techy"
+        const wireframeMaterial = new THREE.MeshBasicMaterial({
+          color: 0x10b981, // Emerald green wireframe
+          wireframe: true,
+          transparent: true,
+          opacity: 0.3
+        });
+        const wireframeMesh = new THREE.Mesh(child.geometry, wireframeMaterial);
+        child.add(wireframeMesh);
       }
     });
 
