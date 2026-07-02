@@ -24,31 +24,24 @@ export default function AIAvatarCore() {
         if (child.name.toLowerCase().includes('neck')) foundNeck = child;
       }
       
-      // Make the materials look cyberpunk/holographic and colorful
+      // Make the materials look cyberpunk/holographic safely
       if (child.isMesh && child.material) {
-        // We'll create a dual-material look: a solid colorful base and a glowing wireframe
-        child.material = new THREE.MeshPhysicalMaterial({
-          color: 0x06b6d4, // Cyan base
-          emissive: 0x8b5cf6, // Purple glow
-          emissiveIntensity: 0.8,
-          transparent: true,
-          opacity: 0.85,
-          metalness: 0.9,
-          roughness: 0.1,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.1,
-          wireframe: false
-        });
+        // Must clone to avoid modifying the cached GLTF material globally
+        child.material = child.material.clone();
         
-        // Add a secondary mesh for the wireframe effect to make it look "techy"
-        const wireframeMaterial = new THREE.MeshBasicMaterial({
-          color: 0x10b981, // Emerald green wireframe
-          wireframe: true,
-          transparent: true,
-          opacity: 0.3
-        });
-        const wireframeMesh = new THREE.Mesh(child.geometry, wireframeMaterial);
-        child.add(wireframeMesh);
+        // Enhance the existing material instead of replacing it
+        child.material.transparent = true;
+        child.material.opacity = 0.85;
+        
+        // Give it a cool cyan base with a purple emissive glow
+        if (child.material.color) child.material.color.setHex(0x06b6d4);
+        if (child.material.emissive) {
+            child.material.emissive.setHex(0x8b5cf6);
+            child.material.emissiveIntensity = 0.5;
+        }
+        
+        // Set wireframe to true for the holographic aesthetic
+        child.material.wireframe = true;
       }
     });
 

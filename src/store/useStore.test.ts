@@ -18,4 +18,29 @@ describe('useStore', () => {
     useStore.getState().toggleFocusMode();
     expect(useStore.getState().isFocusMode).toBe(false);
   });
+
+  it('should update theme index', () => {
+    useStore.getState().setThemeIndex(2);
+    expect(useStore.getState().themeIndex).toBe(2);
+  });
+
+  it('should dismiss loader', () => {
+    useStore.getState().dismissLoader();
+    expect(useStore.getState().isLoaderDismissed).toBe(true);
+  });
+
+  it('should set active project', () => {
+    useStore.getState().setActiveProject('proj1');
+    expect(useStore.getState().activeProject).toBe('proj1');
+  });
+
+  it('should toggle hacker mode', () => {
+    useStore.getState().toggleHackerMode();
+    expect(useStore.getState().isHackerMode).toBe(true);
+  });
+
+  it('should toggle game mode', () => {
+    useStore.getState().toggleGameMode();
+    expect(useStore.getState().isGameActive).toBe(true);
+  });
 });

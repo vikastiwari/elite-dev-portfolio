@@ -117,12 +117,19 @@ export default function GitHubGlobe() {
         const isLight = theme.includes('light');
         
         const computedColor = getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim();
-        if (computedColor) {
-           material.color.set(computedColor);
+        
+        if (isLight) {
+           // In light mode, cyan/white is invisible. Use a strong, dark color for contrast.
+           material.color.setHex(0x0f172a); // Slate-900
+           material.blending = THREE.NormalBlending;
+           material.opacity = 0.95;
+        } else {
+           if (computedColor) {
+              material.color.set(computedColor);
+           }
+           material.blending = THREE.AdditiveBlending;
+           material.opacity = 0.6;
         }
-
-        material.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
-        material.opacity = isLight ? 0.9 : 0.6;
         material.needsUpdate = true;
       };
 
@@ -169,14 +176,14 @@ export default function GitHubGlobe() {
   }, []);
 
   return (
-    <div className="relative w-full h-[600px] bg-[var(--color-bg-secondary)] border-t border-[var(--color-primary)]/10 flex items-center justify-center overflow-hidden">
-      <div className="absolute top-8 left-8 z-10 font-mono text-xs text-[var(--color-text)] bg-[var(--color-bg)]/80 p-4 rounded border border-[var(--color-primary)]/20 backdrop-blur-md">
-        <div className="text-neon-cyan mb-2">{'>> ORBITAL_COMMAND_SYNC'}</div>
-        <div>MODULE: LIVE_GITHUB_COMMITS</div>
-        <div>RENDERER: WEBGPU</div>
-        <div>SHADER: TSL_COMPUTE</div>
-        <div>PARTICLES: 1,000,000</div>
-        <div className="mt-2 text-neon-green animate-pulse">STATUS: COMPUTE_SHADER_ACTIVE</div>
+    <div className="relative w-full h-[600px] bg-[var(--color-secondary)] border-t border-[var(--color-primary)]/10 flex items-center justify-center overflow-hidden">
+      <div className="absolute top-8 left-8 z-10 font-mono text-xs text-[var(--btn-text)] bg-[var(--bg-primary)]/80 p-4 rounded border border-[var(--color-primary)]/20 backdrop-blur-md">
+        <div className="text-[var(--color-primary)] mb-2 font-bold">{'>> ORBITAL_COMMAND_SYNC'}</div>
+        <div className="text-[var(--btn-text)]/80">MODULE: LIVE_GITHUB_COMMITS</div>
+        <div className="text-[var(--btn-text)]/80">RENDERER: WEBGPU</div>
+        <div className="text-[var(--btn-text)]/80">SHADER: TSL_COMPUTE</div>
+        <div className="text-[var(--btn-text)]/80">PARTICLES: 1,000,000</div>
+        <div className="mt-2 text-[var(--color-accent)] animate-pulse font-bold">STATUS: COMPUTE_SHADER_ACTIVE</div>
       </div>
       <div ref={containerRef} className="w-full h-full" />
     </div>
