@@ -7,7 +7,7 @@ import { useStore } from '../../store/useStore';
 
 export default function AIAvatarCore() {
   const group = useRef<THREE.Group>(null);
-  const { scene, nodes } = useGLTF('/avatar.glb') as any;
+  const { scene, nodes } = useGLTF('/RobotExpressive.glb') as any;
   const { mouse } = useThree();
   const toggleHackerMode = useStore(state => state.toggleHackerMode);
   
@@ -86,7 +86,7 @@ export default function AIAvatarCore() {
     <group 
       ref={group} 
       position={[0, -2.5, 1]} 
-      scale={2.2}
+      scale={1.2}
       data-testid="ai-avatar-core"
       onClick={(e) => {
         e.stopPropagation();
@@ -106,4 +106,4 @@ export default function AIAvatarCore() {
   );
 }
 
-useGLTF.preload('/avatar.glb');
+useGLTF.preload('/RobotExpressive.glb');
