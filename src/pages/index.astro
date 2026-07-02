@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import { PORTFOLIO_CONFIG } from '../config/portfolio.config';
 import OrbitalCanvas from '../components/canvas/OrbitalCanvas';
-import TechForceGraph from '../components/canvas/TechForceGraph';
 import AIAvatar from '../components/ui/AIAvatar';
 import HackerTerminal from '../components/terminal/HackerTerminal';
 import KeyboardManager from '../components/KeyboardManager';
@@ -15,6 +14,7 @@ import Navigation from '../components/sections/Navigation.astro';
 import HeroSection from '../components/sections/HeroSection.astro';
 import ExpertiseSection from '../components/sections/ExpertiseSection.astro';
 import ExperienceSection from '../components/sections/ExperienceSection.astro';
+import GitHubSection from '../components/sections/GitHubSection.astro';
 import ProjectsSection from '../components/sections/ProjectsSection.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 import Footer from '../components/sections/Footer.astro';
@@ -73,13 +73,13 @@ if (activeThemeId === 'minimalist') {
 
   <!-- WebGL Background and Graph -->
   <OrbitalCanvas client:only="react" />
-  <TechForceGraph client:only="react" />
 
   <!-- Modular Sections -->
   <Navigation />
   <HeroSection />
   <ExpertiseSection />
   <ExperienceSection />
+  <GitHubSection />
   <ProjectsSection />
   <ContactSection />
   <ZKVault client:only="react" />
