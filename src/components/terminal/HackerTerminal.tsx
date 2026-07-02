@@ -43,14 +43,31 @@ export default function HackerTerminal() {
           term.writeln('');
           
           if (input.trim() === 'help') {
-            term.writeln('Commands: help, whoami, clear, sudo play');
+            term.writeln('Commands: help, whoami, clear, sudo play, research <topic>');
           } else if (input.trim() === 'clear') {
             term.clear();
           } else if (input.trim() === 'sudo play' || input.trim() === 'play') {
             useStore.getState().toggleGameMode();
             term.writeln('Initializing WebGL Physics Sandbox...');
+          } else if (input.trim().startsWith('research ')) {
+            const topic = input.trim().replace('research ', '');
+            useStore.getState().setSwarmProcessing(true);
+            try {
+              const res = await fetch('/api/research', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ topic })
+              });
+              const data = await res.json();
+              term.writeln(data.reply || 'No data found.');
+            } catch (err) {
+              term.writeln('Error connecting to Researcher Adapter.');
+            } finally {
+              useStore.getState().setSwarmProcessing(false);
+            }
           } else if (input.trim().length > 0) {
             // Send to chat API
+            useStore.getState().setSwarmProcessing(true);
             try {
               const res = await fetch('/api/chat', {
                 method: 'POST',
@@ -60,7 +77,9 @@ export default function HackerTerminal() {
               const data = await res.json();
               term.writeln(data.reply || 'No response.');
             } catch (err) {
-              term.writeln('Error connecting to AI Adapter.');
+              term.writeln('Error connecting to Swarm Adapter.');
+            } finally {
+              useStore.getState().setSwarmProcessing(false);
             }
           }
           

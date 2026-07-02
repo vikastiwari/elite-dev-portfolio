@@ -25,6 +25,36 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
 
+    // Attempt Swarm Connection (Antigravity Nexus)
+    try {
+      const swarmRes = await fetch('http://localhost:8000/orchestrate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          goal: userMessage,
+          estimated_cost: 0.1
+        })
+      });
+
+      if (swarmRes.ok) {
+        const swarmData = await swarmRes.json();
+        if (swarmData.success) {
+          return new Response(JSON.stringify({ reply: `[SWARM CEO]: ${swarmData.final_result}` }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        } else if (swarmData.hitl_blocked) {
+          return new Response(JSON.stringify({ reply: 'SYSTEM: Task blocked by HitL Threshold. Awaiting Founder Approval.' }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+      }
+    } catch (swarmErr) {
+      // Swarm is offline (e.g. deployed on production without local backend). Fallback gracefully.
+      console.warn("Swarm unreachable, falling back to Edge Gemini.");
+    }
+
     const apiKey = import.meta.env.GEMINI_API_KEY;
 
     if (!apiKey || apiKey === 'your_api_key_here') {
