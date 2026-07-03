@@ -113,7 +113,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Rust", "Solidity", "Arbitrum Stylus", "zkML"],
       architectureSummary: "Architected a decentralized physical infrastructure network integrating zkML verification. Led the engineering effort to achieve sub-150ms verification times for enterprise blockchain solutions.",
-      media: { fallback: "/assets/projects/depin.jpg", video: "/assets/showcase/showcase_final.mp4" }
+      media: { fallback: "/assets/projects/depin.jpg" }
     },
     {
       id: "proj_hft",
@@ -121,7 +121,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["C++20", "DPDK", "TensorRT", "Lock-free SPSC"],
       architectureSummary: "Directed the development of a zero-copy High-Frequency Trading execution engine. Designed lock-free structures leveraging kernel-bypass networking to deliver microsecond-scale latency.",
-      media: { fallback: "/assets/projects/hft.jpg", video: "/assets/showcase/showcase_final.mp4" }
+      media: { fallback: "/assets/projects/hft.jpg" }
     },
     {
       id: "proj_hybrid_hft",
@@ -129,7 +129,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Rust", "Java 22", "Python", "Aeron IPC"],
       architectureSummary: "Spearheaded an enterprise-grade stock trading platform utilizing Deep Reinforcement Learning. Implemented a robust Rust/Aeron IPC backbone to ensure resilient, real-time market data processing.",
-      media: { fallback: "/assets/projects/hybrid_hft.jpg", video: "/assets/showcase/showcase_final.mp4" }
+      media: { fallback: "/assets/projects/hybrid_hft.jpg" }
     },
     {
       id: "proj_swarm",
@@ -137,7 +137,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Java 21", "Spring AI", "Virtual Threads"],
       architectureSummary: "Engineered a highly concurrent, multi-agent microservice architecture. Delivered a scalable, self-healing communication graph and advanced RAG pipelines for fortune-500 enterprise deployment.",
-      media: { fallback: "/assets/projects/swarm.jpg", video: "/assets/showcase/showcase_final.mp4" }
+      media: { fallback: "/assets/projects/swarm.jpg" }
     },
     {
       id: "proj_job_apply",
@@ -145,7 +145,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Python", "CrewAI", "Selenium"],
       architectureSummary: "Designed an autonomous AI swarm framework to streamline human resource acquisition and compliance screening, optimizing enterprise recruitment pipelines.",
-      media: { fallback: "/assets/projects/job_apply.jpg", video: "/assets/showcase/showcase_final.mp4" }
+      media: { fallback: "/assets/projects/job_apply.jpg" }
     },
     {
       id: "proj_dashboard",
@@ -153,7 +153,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["React", "Vite", "Zustand", "LangGraph"],
       architectureSummary: "Built an executive visualization dashboard for monitoring complex AI state machines. Focused on real-time observability and robust UX engineering.",
-      media: { fallback: "/assets/projects/dashboard.jpg", video: "/assets/showcase/showcase_final.mp4" }
+      media: { fallback: "/assets/projects/dashboard.jpg" }
     },
 
     {
@@ -162,7 +162,7 @@ export const PORTFOLIO_CONFIG = {
       status: "WIP",
       techStack: ["C++", "Reinforcement Learning", "Physics Engine"],
       architectureSummary: "Leading research and development in physical simulation, training humanoid models using advanced Deep Reinforcement Learning.",
-      media: { fallback: "/assets/projects/parkour.jpg", video: "/assets/showcase/showcase_final.mp4" }
+      media: { fallback: "/assets/projects/parkour.jpg" }
     },
     {
       id: "proj_portfolio",

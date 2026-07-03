@@ -32,7 +32,14 @@ export default function OrbitalCanvas() {
         <pointLight position={[10, 10, 10]} intensity={1} />
         
         {activeThemeId === 'minimalist' ? (
-          <Sparkles count={5000} scale={100} size={5} speed={0.4} opacity={0.5} color="#000000" />
+          <>
+            <Sparkles count={1000} scale={100} size={5} speed={0.4} opacity={0.6} color="#ef4444" />
+            <Sparkles count={1000} scale={100} size={5} speed={0.4} opacity={0.6} color="#f97316" />
+            <Sparkles count={1000} scale={100} size={5} speed={0.4} opacity={0.6} color="#eab308" />
+            <Sparkles count={1000} scale={100} size={5} speed={0.4} opacity={0.6} color="#22c55e" />
+            <Sparkles count={1000} scale={100} size={5} speed={0.4} opacity={0.6} color="#3b82f6" />
+            <Sparkles count={1000} scale={100} size={5} speed={0.4} opacity={0.6} color="#a855f7" />
+          </>
         ) : (
           <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
         )}
