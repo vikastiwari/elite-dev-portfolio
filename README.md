@@ -61,3 +61,4 @@ Refined the video pipeline to automatically push to GitHub and explicitly close 
 ## Phase 12: Robust WebGL Stability and Cinematic Auto-Tour
 - **Zero-Dependency Fallback Materials:** Stripped texture-loading from the core Suspense boundaries to permanently prevent WebGL engine crashes. All 3D nodes now gracefully degrade to solid-colored Procedural Materials if media assets are missing.
 - **Cinematic Auto-Tour Subsystem:** Implemented a robust `?cinematic=true` controller in `CameraController.tsx` which executes an automated, 25-second, 3-phase GSAP timeline for stable, headless Playwright video recording.
+- **Hardware-Accelerated Headless Recording:** The automated Playwright pipeline has been hardened with native Linux/WSL EGL and Swiftshader overrides (`--use-gl=egl`), ensuring that the resulting video perfectly captures the rich WebGL canvas instead of a blank screen.

@@ -76,3 +76,7 @@ Refined the video pipeline to automatically push to GitHub and explicitly close 
 ## 12. Cinematic Auto-Tour for Video Generation
 **Issue:** Attempting to programmatically simulate GSAP pointer movements via Playwright `page.mouse.move()` is flaky and unstable when capturing UI videos, leading to jittery or blank recordings.
 **Mitigation:** Implemented a `?cinematic=true` URL parameter in `CameraController.tsx` that overrides default behaviors and triggers a 25-second, autonomous, buttery-smooth GSAP flight path showcasing the Swarm and AI Avatar. The Playwright script now simply navigates to this URL and records statically, guaranteeing 100% stable video captures.
+
+## 13. Playwright Headless WebGL Failure (Blank Video Generation)
+**Issue:** When Playwright's Chromium browser is launched in standard `headless: true` mode on WSL/Linux environments, WebGL is natively blocked or fails to initialize. This causes the entire `<Canvas>` to render as a transparent/blank layer. The resulting FFmpeg-generated video is completely black, and when hovered on the UI, it gives the illusion that "the video is not showing" because it plays a 32-second video of an empty screen.
+**Mitigation:** In `record_showcase.ts`, Playwright's launch configuration was hardened with explicit GPU overrides: `--use-gl=egl`, `--use-angle=swiftshader`, `--ignore-gpu-blocklist`, and `--enable-webgl`. This forces hardware acceleration in headless CI environments, successfully capturing the rich 3D WebGL output.
