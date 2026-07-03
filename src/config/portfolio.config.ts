@@ -21,6 +21,12 @@ export const PORTFOLIO_CONFIG = {
     email: "vikas@example.com",
     summary: "Accomplished technology executive and Principal Architect with a decade of experience engineering mission-critical, ultra-low-latency systems. Proven expertise in leading cross-functional teams to deliver scalable enterprise solutions across HFT, advanced AI Swarms, and Web3 infrastructures."
   },
+  resumeData: {
+    name: "Vikas Tiwari",
+    title: "Software Architect & Engineering Leader",
+    email: "vikas@example.com",
+    summary: "Accomplished technology executive and Software Architect with a decade of experience engineering mission-critical, ultra-low-latency systems. Proven expertise in leading cross-functional teams to deliver scalable enterprise solutions across HFT, advanced AI Swarms, and Web3 infrastructures."
+  },
   themeEngine: [
     {
       id: "cyberpunk",
