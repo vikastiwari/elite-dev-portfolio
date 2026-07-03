@@ -1,129 +1,121 @@
 import React from 'react';
-import { Page, Text, View, Document, StyleSheet, Link } from '@react-pdf/renderer';
+import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer';
 import { PORTFOLIO_CONFIG } from '../../config/portfolio.config';
 
+// ---------------------------------------------------------
+// DEEP RESEARCH: ATS-OPTIMIZED SINGLE-COLUMN LAYOUT
+// ---------------------------------------------------------
 const styles = StyleSheet.create({
   page: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     backgroundColor: '#ffffff',
-    padding: 30,
+    paddingTop: 35,
+    paddingBottom: 30,
+    paddingHorizontal: 40,
     fontFamily: 'Helvetica',
   },
-  leftColumn: {
-    width: '35%',
-    paddingRight: 15,
-    borderRightWidth: 1,
-    borderRightColor: '#e2e8f0',
+  
+  // --- Header ---
+  headerBlock: {
+    marginBottom: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#cbd5e1',
+    paddingBottom: 8,
   },
-  rightColumn: {
-    width: '65%',
-    paddingLeft: 15,
-  },
-  // --- Header & Summary ---
   name: {
     fontSize: 22,
     fontWeight: 'bold',
     color: '#0f172a',
+    textAlign: 'center',
     marginBottom: 2,
-    textTransform: 'uppercase',
   },
   title: {
-    fontSize: 10,
-    color: '#3b82f6',
+    fontSize: 11,
     fontWeight: 'bold',
-    marginBottom: 6,
+    color: '#334155',
+    textAlign: 'center',
+    marginBottom: 4,
     textTransform: 'uppercase',
   },
   contact: {
     fontSize: 8,
-    color: '#64748b',
-    marginBottom: 2,
-  },
-  summary: {
-    fontSize: 9,
-    color: '#334155',
+    color: '#475569',
+    textAlign: 'center',
     lineHeight: 1.4,
-    marginBottom: 10,
   },
   
-  // --- Section Headers ---
+  // --- Sections ---
   sectionTitle: {
     fontSize: 11,
     fontWeight: 'bold',
     color: '#0f172a',
-    marginTop: 12,
-    marginBottom: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#cbd5e1',
-    paddingBottom: 2,
+    marginTop: 10,
+    marginBottom: 6,
+    backgroundColor: '#f1f5f9',
+    paddingVertical: 3,
+    paddingHorizontal: 5,
     textTransform: 'uppercase',
   },
-  
-  // --- Text Blocks ---
-  textBlock: {
+  summary: {
     fontSize: 9,
-    color: '#334155',
+    color: '#1e293b',
     lineHeight: 1.5,
     marginBottom: 6,
+    paddingHorizontal: 5,
+  },
+  
+  // --- Text Blocks & Bullets ---
+  bulletPointRow: {
+    flexDirection: 'row',
+    marginBottom: 3,
+    paddingHorizontal: 5,
+  },
+  bulletPointDot: {
+    width: 10,
+    fontSize: 9,
+    color: '#334155',
+  },
+  bulletPointText: {
+    flex: 1,
+    fontSize: 9,
+    color: '#1e293b',
+    lineHeight: 1.4,
   },
   boldText: {
     fontWeight: 'bold',
     color: '#0f172a',
   },
-  
-  // --- Experience & Projects ---
-  itemBlock: {
-    marginBottom: 14,
-  },
-  itemHeader: {
+
+  // --- Experience Items ---
+  jobHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'baseline',
+    alignItems: 'flex-end',
     marginBottom: 2,
+    paddingHorizontal: 5,
   },
-  itemTitle: {
+  jobTitle: {
     fontSize: 10,
     fontWeight: 'bold',
     color: '#0f172a',
   },
-  itemCompany: {
-    fontSize: 9,
-    fontWeight: 'bold',
-    color: '#3b82f6',
-  },
-  itemDate: {
-    fontSize: 8,
-    color: '#64748b',
+  jobCompany: {
+    fontSize: 10,
     fontStyle: 'italic',
-  },
-  itemDesc: {
-    fontSize: 9,
     color: '#334155',
-    lineHeight: 1.5,
-    marginTop: 3,
   },
-  
-  // --- Certifications & Skills (Left Column) ---
-  certBlock: {
-    marginBottom: 6,
-  },
-  certTitle: {
-    fontSize: 8,
+  jobDate: {
+    fontSize: 9,
     fontWeight: 'bold',
     color: '#0f172a',
-    lineHeight: 1.3,
   },
-  certIssuer: {
-    fontSize: 7,
-    color: '#64748b',
-    marginTop: 2,
-  },
-  
+
+  // --- Footer ---
   footer: {
     position: 'absolute',
     bottom: 15,
-    left: 30,
-    right: 30,
+    left: 40,
+    right: 40,
     textAlign: 'center',
     color: '#94a3b8',
     fontSize: 7,
@@ -133,166 +125,141 @@ const styles = StyleSheet.create({
   }
 });
 
-export default function ResumePDF() {
-  const { certificationGraph } = PORTFOLIO_CONFIG;
-  
-  // Split certs to fit on 2 pages without breaking the flex-row layout
-  const certsPage1 = certificationGraph.slice(0, 20);
-  const certsPage2 = certificationGraph.slice(20);
+const Bullet = ({ children }) => (
+  <View style={styles.bulletPointRow}>
+    <Text style={styles.bulletPointDot}>•</Text>
+    <Text style={styles.bulletPointText}>{children}</Text>
+  </View>
+);
 
+export default function ResumePDF() {
+  const { resumeData, certificationGraph } = PORTFOLIO_CONFIG;
+  
   return (
     <Document>
       {/* PAGE 1 */}
       <Page size="A4" style={styles.page}>
-        
-        {/* LEFT COLUMN PAGE 1 */}
-        <View style={styles.leftColumn}>
-          <Text style={styles.name}>Vikas Tiwari</Text>
-          <Text style={styles.title}>AI & Systems Architect</Text>
-          <Text style={styles.contact}>Ghaziabad, UP, India</Text>
-          <Text style={styles.contact}>vikas.tiwari88@gmail.com</Text>
-          <Text style={styles.contact}>GitHub: /vikastiwari</Text>
-          <Text style={styles.contact}>LinkedIn: /in/vikas-tiwari-859403374/</Text>
-          
-          <Text style={styles.sectionTitle}>Certifications (1/2)</Text>
-          {certsPage1.map((cert, idx) => (
-            <View key={idx} style={styles.certBlock}>
-              <Text style={styles.certTitle}>{cert.title}</Text>
-              <Text style={styles.certIssuer}>{cert.issuer}</Text>
-            </View>
-          ))}
-        </View>
-        
-        {/* RIGHT COLUMN PAGE 1 */}
-        <View style={styles.rightColumn}>
-          <Text style={styles.sectionTitle}>Executive Summary</Text>
-          <Text style={styles.summary}>
-            Accomplished AI-Augmented Systems Architect blending a decade of mission-critical enterprise engineering (Morgan Stanley, Citi Bank) with bleeding-edge expertise in Deep Reinforcement Learning, zkML, and Autonomous AI Swarms. Following a deliberate, intensive 3-year technical sabbatical to master the modern AI/Web3 stack, I have architected 7+ production-grade decentralized networks and high-frequency trading engines. Driven by an ego-less engineering philosophy, I build highly concurrent, mathematically verified systems that redefine enterprise capabilities.
+        <View style={styles.headerBlock}>
+          <Text style={styles.name}>{resumeData.name}</Text>
+          <Text style={styles.title}>{resumeData.title}</Text>
+          <Text style={styles.contact}>
+            Ghaziabad, UP, India | vikas.tiwari88@gmail.com | LinkedIn: /in/vikas-tiwari-859403374/ | GitHub: /vikastiwari
           </Text>
-          
-          <Text style={styles.sectionTitle}>Core Architecture & Tech Stack</Text>
-          <Text style={styles.textBlock}><Text style={styles.boldText}>AI & Machine Learning:</Text> Deep Reinforcement Learning (PPO, D3QN), Agentic Swarms (CrewAI, LangGraph), PyTorch, TensorFlow, Spring AI, RAG Pipelines, LLM Quantization (AWQ/GGUF).</Text>
-          <Text style={styles.textBlock}><Text style={styles.boldText}>Systems & Low-Latency:</Text> C++20, Rust, Java 21/22 (Project Panama/Virtual Threads), Aeron IPC, LMAX Disruptor, DPDK Kernel-Bypass, TensorRT.</Text>
-          <Text style={styles.textBlock}><Text style={styles.boldText}>Web3 & Cryptography:</Text> Zero-Knowledge Proofs (zkML, Artemis CP-SNARKs), Arbitrum Stylus (Rust/WASM), Solidity, EIP-7702 Intent-Centric Smart Accounts, x402 Protocol.</Text>
-          <Text style={styles.textBlock}><Text style={styles.boldText}>Frontend & DevOps:</Text> React 19, Astro, React Three Fiber (WebGPU), GCP (Vertex AI, GKE, Cloud Run), Docker.</Text>
-
-          <Text style={styles.sectionTitle}>Independent AI Research & Architecture</Text>
-          <View style={styles.itemHeader}>
-            <Text style={styles.itemTitle}>AI Systems Architect</Text>
-            <Text style={styles.itemDate}>June 2021 – Present</Text>
-          </View>
-          <Text style={[styles.itemCompany, {marginBottom: 4}]}>Self-Funded Upskilling & Open-Source Development</Text>
-          <Text style={styles.summary}>Executed a deliberate career pivot to master intelligent systems. Completed 37+ elite certifications (Princeton, Imperial College, Google) and architected 7 open-source, production-grade AI/Web3 platforms.</Text>
-          
-          <View style={styles.itemBlock}>
-            <Text style={styles.itemTitle}>DePIN-Agent-Economy <Text style={styles.itemCompany}>(Rust, Solidity, Arbitrum Stylus, zkML)</Text></Text>
-            <Text style={styles.itemDesc}>Architected a decentralized physical infrastructure network. Engineered a sub-150ms on-chain verification pipeline using Artemis CP-SNARKs and Spheroid BlockTrain off-chain inference, resolving critical zkML computational bottlenecks.</Text>
-          </View>
-
-          <View style={styles.itemBlock}>
-            <Text style={styles.itemTitle}>ultra-low-latency-hft-engine <Text style={styles.itemCompany}>(C++20, DPDK, TensorRT)</Text></Text>
-            <Text style={styles.itemDesc}>Directed the development of a zero-copy High-Frequency Trading execution engine. Designed lock-free structures leveraging kernel-bypass networking to deliver microsecond-scale execution latency.</Text>
-          </View>
-
-          <View style={styles.itemBlock}>
-            <Text style={styles.itemTitle}>hybrid-ai-hft-engine & drl-stock-trading <Text style={styles.itemCompany}>(Rust, Java, Python)</Text></Text>
-            <Text style={styles.itemDesc}>Spearheaded a live paper-trading platform utilizing Deep Reinforcement Learning (PPO). Implemented a robust Rust/Aeron IPC backbone to ensure resilient, real-time market data processing alongside a Gemini-powered sentiment engine.</Text>
-          </View>
-
-          <View style={styles.itemBlock}>
-            <Text style={styles.itemTitle}>enterprise-agent-swarm <Text style={styles.itemCompany}>(Java 21, Spring AI, Virtual Threads)</Text></Text>
-            <Text style={styles.itemDesc}>Engineered a highly concurrent, multi-agent microservice architecture. Delivered a scalable, self-healing communication graph and advanced RAG pipelines designed for Fortune-500 enterprise deployment.</Text>
-          </View>
-
+          <Text style={styles.contact}>Visa Status: Requires Sponsorship (Targeting EU/UK)</Text>
         </View>
-        <Text style={styles.footer}>Page 1 of 2 | Vikas Tiwari</Text>
+
+        <Text style={styles.sectionTitle}>Professional Summary</Text>
+        <Text style={styles.summary}>{resumeData.summary}</Text>
+
+        <Text style={styles.sectionTitle}>Core Technical Competencies</Text>
+        <Bullet><Text style={styles.boldText}>AI & Machine Learning:</Text> Deep Reinforcement Learning (PPO, D3QN, AlphaZero), Agentic Swarms (CrewAI, LangGraph), PyTorch, TensorFlow, Spring AI, RAG Pipelines, LLM Quantization (AWQ/GGUF).</Bullet>
+        <Bullet><Text style={styles.boldText}>Systems & Low-Latency:</Text> C++20, Rust, Python, Java 21 (Project Panama, FFM API, Virtual Threads), Aeron IPC, LMAX Disruptor, DPDK Kernel-Bypass, TensorRT, High-Frequency Concurrency.</Bullet>
+        <Bullet><Text style={styles.boldText}>Web3 & Cryptography:</Text> Zero-Knowledge Proofs (zkML, Artemis CP-SNARKs), Arbitrum Stylus (Rust/WASM), Solidity, EIP-7702 (Account Abstraction), Smart Contract Security.</Bullet>
+        <Bullet><Text style={styles.boldText}>Architecture & Principles:</Text> Egoless Engineering, Distributed Systems, Microservices, Event-Driven Architecture, Algorithmic Trading Systems, Mechanical Sympathy.</Bullet>
+
+        <Text style={styles.sectionTitle}>Professional Experience</Text>
+        
+        {/* SABBATICAL */}
+        <View style={{ marginBottom: 8 }}>
+          <View style={styles.jobHeader}>
+            <Text style={styles.jobTitle}>Principal AI Researcher & Systems Architect (Independent Sabbatical)</Text>
+            <Text style={styles.jobDate}>06/2021 – Present</Text>
+          </View>
+          <Text style={[styles.jobCompany, { paddingHorizontal: 5, marginBottom: 4 }]}>Self-Directed Technical Sabbatical</Text>
+          <Text style={styles.summary}>Executed a deliberate, self-funded career sabbatical to pivot entirely from enterprise systems to the frontier of Machine Learning, zero-knowledge cryptography, and Agentic AI. Operated with extreme discipline and an ego-less engineering philosophy to transition from theoretical research to building end-to-end, production-grade applications.</Text>
+          
+          <Bullet><Text style={styles.boldText}>DePIN & zkML Architecture:</Text> Architected a Decentralized Physical Infrastructure Network (DePIN) utilizing Artemis CP-SNARKs and Spheroid BlockTrain off-chain inference, ensuring verifiable ML execution without compromising base-model weights.</Bullet>
+          <Bullet><Text style={styles.boldText}>Ultra-Low-Latency HFT Engine:</Text> Engineered a zero-copy high-frequency trading (HFT) execution engine leveraging C++20 and DPDK kernel-bypass, achieving deterministic microsecond-scale latency.</Bullet>
+          <Bullet><Text style={styles.boldText}>Deep Reinforcement Learning (DRL):</Text> Built and deployed a live hybrid-AI paper-trading platform utilizing Proximal Policy Optimization (PPO), Monte Carlo Tree Search (MCTS), and Aeron IPC, augmented by a Gemini-powered LLM sentiment engine.</Bullet>
+          <Bullet><Text style={styles.boldText}>Enterprise Agentic Swarms:</Text> Designed a highly concurrent microservice architecture using Java 21 (Virtual Threads), Spring AI, CrewAI, and LangGraph for Fortune-500 scale deployment, optimizing RAG pipelines and LLM Quantization.</Bullet>
+          <Bullet><Text style={styles.boldText}>Continuous Upskilling:</Text> Completed 37+ elite, rigorous certifications (Princeton, Imperial College, Google) to master modern computational mathematics and advanced AI stacks, demonstrating a relentless commitment to lifelong learning.</Bullet>
+        </View>
+
+        {/* AGNITY */}
+        <View style={{ marginBottom: 8 }}>
+          <View style={styles.jobHeader}>
+            <Text style={styles.jobTitle}>Technical Lead</Text>
+            <Text style={styles.jobDate}>03/2021 – 06/2021</Text>
+          </View>
+          <Text style={[styles.jobCompany, { paddingHorizontal: 5, marginBottom: 2 }]}>Agnity Global Inc.</Text>
+          <Bullet>Spearheaded the architectural integration of intelligent business communication infrastructure for global enterprise networks.</Bullet>
+          <Bullet>Independently engineered and implemented the Diameter SH interface (3GPP Specification #: 29.329) within the Communication Application Server, ensuring strict compliance with global telecommunications routing standards.</Bullet>
+        </View>
+
+        <Text style={styles.footer}>Vikas Tiwari | Page 1 of 2</Text>
       </Page>
 
       {/* PAGE 2 */}
       <Page size="A4" style={styles.page}>
         
-        {/* LEFT COLUMN PAGE 2 */}
-        <View style={styles.leftColumn}>
-          <Text style={styles.sectionTitle}>Certifications (2/2)</Text>
-          {certsPage2.map((cert, idx) => (
-            <View key={idx} style={styles.certBlock}>
-              <Text style={styles.certTitle}>{cert.title}</Text>
-              <Text style={styles.certIssuer}>{cert.issuer}</Text>
-            </View>
-          ))}
-          
-          <Text style={styles.sectionTitle}>Education</Text>
-          <Text style={styles.certTitle}>B.Tech in Electronics & Comm.</Text>
-          <Text style={styles.certIssuer}>Ambedkar Institute of Technology (GGSIPU), New Delhi</Text>
-          <Text style={styles.certIssuer}>Aug 2006 – July 2010</Text>
+        {/* PHENOM PEOPLE */}
+        <View style={{ marginBottom: 8 }}>
+          <View style={styles.jobHeader}>
+            <Text style={styles.jobTitle}>Product Development Engineer II</Text>
+            <Text style={styles.jobDate}>07/2020 – 10/2020</Text>
+          </View>
+          <Text style={[styles.jobCompany, { paddingHorizontal: 5, marginBottom: 2 }]}>Phenom People / Microsoft</Text>
+          <Bullet>Architected critical performance optimizations for the Microsoft Careers platform (Talent Experience Management system).</Bullet>
+          <Bullet>Conducted deep diagnostic analysis on JVM Heap Dumps and Java Stack Traces, resolving severe latency bottlenecks during peak enterprise load periods.</Bullet>
+          <Bullet>Optimized high-latency MongoDB queries, substantially reducing database load and improving end-user response times.</Bullet>
         </View>
 
-        {/* RIGHT COLUMN PAGE 2 */}
-        <View style={styles.rightColumn}>
-          
-          <Text style={styles.sectionTitle}>Enterprise Engineering Experience</Text>
-          
-          <View style={styles.itemBlock}>
-            <View style={styles.itemHeader}>
-              <Text style={styles.itemTitle}>Technical Lead</Text>
-              <Text style={styles.itemDate}>March 2021 – June 2021</Text>
-            </View>
-            <Text style={styles.itemCompany}>Agnity Global Inc.</Text>
-            <Text style={styles.itemDesc}>Engineered Intelligent Business Communication infrastructure. Independently implemented the complex Diameter SH interface (3GPP Specification #: 29.329) within the Communication Application Server, enabling vital service provider network functions (authentication, billing).</Text>
+        {/* IMPRESSICO */}
+        <View style={{ marginBottom: 8 }}>
+          <View style={styles.jobHeader}>
+            <Text style={styles.jobTitle}>Senior Software Engineer</Text>
+            <Text style={styles.jobDate}>08/2018 – 07/2020</Text>
           </View>
-
-          <View style={styles.itemBlock}>
-            <View style={styles.itemHeader}>
-              <Text style={styles.itemTitle}>Product Development Engineer II</Text>
-              <Text style={styles.itemDate}>July 2020 – Oct 2020</Text>
-            </View>
-            <Text style={styles.itemCompany}>Phenom People / Microsoft</Text>
-            <Text style={styles.itemDesc}>Monitored and optimized the Talent Experience Management (TXM) platform powering Microsoft Careers. Diagnosed JVM heap dumps and Java stack traces to resolve critical summer-month application slowness, directly refactoring MongoDB bottlenecks and fixing candidate social login systems.</Text>
-          </View>
-
-          <View style={styles.itemBlock}>
-            <View style={styles.itemHeader}>
-              <Text style={styles.itemTitle}>Senior Java Developer</Text>
-              <Text style={styles.itemDate}>Aug 2018 – July 2020</Text>
-            </View>
-            <Text style={styles.itemCompany}>Impressico / Panasonic HDVC & RivitTV</Text>
-            <Text style={styles.itemDesc}>• Panasonic HDVC: Created microservices using Spring Boot/Hibernate for User Management and Licensing. Implemented Google Memcached to drastically reduce API latency.
-• Security Architecture: Engineered a custom JET (Java Encryption Tokens) system utilizing Public-Private key cryptography, upgrading security paradigms beyond standard JWT.
-• RivitTV: Designed database architecture supporting i18n/l10n and implemented deep backend integrations with HubSpot workflows and Mandrill email alerts.</Text>
-          </View>
-
-          <View style={styles.itemBlock}>
-            <View style={styles.itemHeader}>
-              <Text style={styles.itemTitle}>Senior Technical Consultant (Java)</Text>
-              <Text style={styles.itemDate}>Aug 2017 – June 2018</Text>
-            </View>
-            <Text style={styles.itemCompany}>IRIS Software / Citi Bank</Text>
-            <Text style={styles.itemDesc}>Spearheaded cross-functional teams to deliver end-to-end optimizations for the Citi Risk Commercial project. Architected infrastructure upgrades (Java 1.8 & Spring 5) capable of handling millions of concurrent institutional clients across India and Brazil.</Text>
-          </View>
-
-          <View style={styles.itemBlock}>
-            <View style={styles.itemHeader}>
-              <Text style={styles.itemTitle}>Senior Java Developer</Text>
-              <Text style={styles.itemDate}>Dec 2014 – Jan 2017</Text>
-            </View>
-            <Text style={styles.itemCompany}>Sapient / Morgan Stanley</Text>
-            <Text style={styles.itemDesc}>Developed and optimized mission-critical enterprise infrastructure for the global SWAPS derivative trading desk.
-• ATS ARES (Actively Traded Swaps): Engineered an automated Reset/Rebalance/Roll engine to close positions at EOD and rebook trades, optimizing short-term gains for institutional clients.
-• Resolved illogical historical trade bugs in Trade Finance and boxing issues in Personal Financial Management via complex event replay mechanisms.</Text>
-          </View>
-
-          <View style={styles.itemBlock}>
-            <View style={styles.itemHeader}>
-              <Text style={styles.itemTitle}>Systems Engineer</Text>
-              <Text style={styles.itemDate}>March 2011 – Dec 2014</Text>
-            </View>
-            <Text style={styles.itemCompany}>Tata Consultancy Services (TCS) / Govt. of India</Text>
-            <Text style={styles.itemDesc}>Core developer for the Passport Seva Project, delivering cross-platform, high-security infrastructure for nationwide citizen services across all Regional Passport Offices. Developed comprehensive backend data analytics tools, including a Traffic Analyzer via UNIX shell scripting and Dashboard Reports utilizing the BIRT framework and DB2.</Text>
-          </View>
-
+          <Text style={[styles.jobCompany, { paddingHorizontal: 5, marginBottom: 2 }]}>Impressico Business Solutions (Client: Panasonic & RivitTV)</Text>
+          <Bullet><Text style={styles.boldText}>Panasonic HDVC:</Text> Engineered a high-performance Spring Boot/Hibernate microservice for User Management and Licensing of Panasonic’s High-Definition Video Conferencing platform.</Bullet>
+          <Bullet><Text style={styles.boldText}>Security Architecture:</Text> Replaced standard JWT with highly secure Java Encryption Tokens (JET) leveraging Public-Private key cryptography, ensuring mathematically verified authenticity across all internal and external microservices.</Bullet>
+          <Bullet><Text style={styles.boldText}>Data Caching:</Text> Implemented Google Memcached across all Panasonic HDVC APIs, drastically reducing database read cycles and improving token-verification latency.</Bullet>
+          <Bullet><Text style={styles.boldText}>RivitTV:</Text> Designed highly scalable, multi-language database architectures and integrated automated marketing workflows via HubSpot and Python/Django pipelines.</Bullet>
         </View>
 
-        <Text style={styles.footer}>Page 2 of 2 | Vikas Tiwari</Text>
+        {/* CITI */}
+        <View style={{ marginBottom: 8 }}>
+          <View style={styles.jobHeader}>
+            <Text style={styles.jobTitle}>Senior Technical Consultant</Text>
+            <Text style={styles.jobDate}>08/2017 – 06/2018</Text>
+          </View>
+          <Text style={[styles.jobCompany, { paddingHorizontal: 5, marginBottom: 2 }]}>IRIS Software Inc. (Client: Citi Bank)</Text>
+          <Bullet>Led end-to-end optimization of the Citi Risk Commercial (CRC) project, architecting infrastructure capable of handling millions of concurrent high-net-worth clients across the India and Brazil markets.</Bullet>
+          <Bullet>Spearheaded the complex enterprise migration to Java 1.8 and Spring 5, ensuring zero downtime for critical credit-risk assessment operations.</Bullet>
+        </View>
+
+        {/* MORGAN STANLEY */}
+        <View style={{ marginBottom: 8 }}>
+          <View style={styles.jobHeader}>
+            <Text style={styles.jobTitle}>Senior Java Developer</Text>
+            <Text style={styles.jobDate}>12/2014 – 01/2017</Text>
+          </View>
+          <Text style={[styles.jobCompany, { paddingHorizontal: 5, marginBottom: 2 }]}>Sapient Corporation (Client: Morgan Stanley)</Text>
+          <Bullet><Text style={styles.boldText}>Swaps Trading Engine:</Text> Developed and supported mission-critical derivative contract systems within Morgan Stanley’s Agile environment.</Bullet>
+          <Bullet><Text style={styles.boldText}>ATS ARES:</Text> Independently engineered the Actively Traded Swaps (ARES) Automated Reset/Rebalance/Roll Engine. Developed logic to automatically close all positions at End-of-Day (EOD) and rebook trades, optimizing short-term financial gains for institutional clients.</Bullet>
+          <Bullet><Text style={styles.boldText}>Trade Finance Optimization:</Text> Engineered automated replay mechanisms for historical trades to resolve systemic "boxing" errors in Personal Financial Management (OBDX) portfolios, ensuring absolute mathematical accuracy in ledger reconciliations.</Bullet>
+        </View>
+
+        {/* TCS */}
+        <View style={{ marginBottom: 8 }}>
+          <View style={styles.jobHeader}>
+            <Text style={styles.jobTitle}>Systems Engineer</Text>
+            <Text style={styles.jobDate}>03/2011 – 12/2014</Text>
+          </View>
+          <Text style={[styles.jobCompany, { paddingHorizontal: 5, marginBottom: 2 }]}>Tata Consultancy Services (Client: Govt. of India)</Text>
+          <Bullet>Served as a core systems developer for the Passport Seva Project, a massive-scale public-private infrastructure processing millions of citizen applications with strict uptime requirements.</Bullet>
+          <Bullet>Architected cross-platform networking utilities, including a secure Remote Desktop Sharing Application featuring TLS encryption, MAC binding, and optimized file-transfer protocols.</Bullet>
+          <Bullet>Developed Unix shell scripts and Java/Apache POI pipelines to automate over 100 daily workload analytics reports.</Bullet>
+        </View>
+
+        <Text style={styles.sectionTitle}>Education & Elite Benchmarks</Text>
+        <Bullet><Text style={styles.boldText}>B.Tech in Electronics & Communication Engineering</Text>, Ambedkar Institute of Technology, Delhi (2006 – 2010)</Bullet>
+        <Bullet><Text style={styles.boldText}>GATE (Computer Science):</Text> 97.72% National Percentile (Top 2.2% in India).</Bullet>
+        <Bullet><Text style={styles.boldText}>Sun Certified Web Component Developer (SCWCD):</Text> 100% Perfect Score.</Bullet>
+        <Bullet><Text style={styles.boldText}>Sun Certified Programmer for Java 2 Platform (SCJP):</Text> 90% Score.</Bullet>
+        <Bullet><Text style={styles.boldText}>Tata Consultancy Services (TCS):</Text> Initial Learning Programme (ILP) Topper.</Bullet>
+
+        <Text style={styles.footer}>Vikas Tiwari | Page 2 of 2 | ATS-Optimized Format</Text>
       </Page>
     </Document>
   );

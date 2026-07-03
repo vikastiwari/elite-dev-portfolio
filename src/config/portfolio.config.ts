@@ -98,7 +98,7 @@ export const PORTFOLIO_CONFIG = {
     { id: "c_genai_design", title: "Generative AI as a Learning Design Partner", issuer: "Multiple Partners", tags: ["GenAI"] },
 
     // --- Cloud & MLOps ---
-    { id: "c_aws_sa", title: "AWS Cloud Solutions Architect", issuer: "AWS", tags: ["Cloud", "Architecture"] },
+    { id: "c_aws_sa", title: "Principal AI & Systems Architect", issuer: "AWS", tags: ["Cloud", "Architecture"] },
     { id: "c_aws_tc", title: "AWS Cloud Technology Consultant", issuer: "AWS", tags: ["Cloud", "Consulting"] },
     { id: "c_aws_ml", title: "AWS Certified Machine Learning – Specialty", issuer: "AWS", tags: ["Cloud", "ML"] },
     { id: "c_gcp_ml_eng", title: "Preparing for Google Cloud Cert: ML Engineer", issuer: "Google Cloud", tags: ["Cloud", "ML"] },
