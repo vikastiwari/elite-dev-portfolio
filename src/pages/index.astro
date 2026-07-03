@@ -8,6 +8,7 @@ import KeyboardManager from '../components/KeyboardManager';
 import CinematicLoader from '../components/ui/CinematicLoader';
 import { ZKVault } from '../components/ui/ZKVault';
 import DynamicCursor from '../components/ui/DynamicCursor';
+import VideoModal from '../components/ui/VideoModal';
 
 import GlobalScripts from '../components/GlobalScripts.astro';
 import Navigation from '../components/sections/Navigation.astro';
@@ -70,6 +71,7 @@ if (activeThemeId === 'minimalist') {
   <KeyboardManager client:load />
   <HackerTerminal client:only="react" />
   <AIAvatar client:load />
+  <VideoModal client:load />
 
   <!-- WebGL Background and Graph -->
   <OrbitalCanvas client:only="react" />

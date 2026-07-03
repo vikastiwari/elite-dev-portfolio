@@ -113,7 +113,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Rust", "Solidity", "Arbitrum Stylus", "zkML"],
       architectureSummary: "Agentic DePIN powered by zkML and Intent-Centric Smart Accounts. Sub-150ms verification.",
-      media: { fallback: "/assets/projects/depin.jpg" }
+      media: { fallback: "/assets/projects/depin.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" }
     },
     {
       id: "proj_hft",
@@ -121,7 +121,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["C++20", "DPDK", "TensorRT", "Lock-free SPSC"],
       architectureSummary: "Zero-copy High-Frequency Trading execution engine for microsecond-scale deep learning inference.",
-      media: { fallback: "/assets/projects/hft.jpg" }
+      media: { fallback: "/assets/projects/hft.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" }
     },
     {
       id: "proj_hybrid_hft",
@@ -129,7 +129,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Rust", "Java 22", "Python", "Aeron IPC"],
       architectureSummary: "Ultra-low-latency DRL stock trading platform with Rust/Aeron backbone and Deep Q-Network.",
-      media: { fallback: "/assets/projects/hybrid_hft.jpg" }
+      media: { fallback: "/assets/projects/hybrid_hft.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" }
     },
     {
       id: "proj_swarm",
@@ -137,7 +137,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Java 21", "Spring AI", "Virtual Threads"],
       architectureSummary: "Production-grade multi-agent microservice featuring concurrent orchestration and RAG capabilities.",
-      media: { fallback: "/assets/projects/swarm.jpg" }
+      media: { fallback: "/assets/projects/swarm.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" }
     },
     {
       id: "proj_job_apply",
@@ -145,7 +145,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Python", "CrewAI", "Selenium"],
       architectureSummary: "Autonomous AI swarm optimized for European ATS bypassing and immigration compliance.",
-      media: { fallback: "/assets/projects/job_apply.jpg" }
+      media: { fallback: "/assets/projects/job_apply.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" }
     },
     {
       id: "proj_dashboard",
@@ -153,7 +153,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["React", "Vite", "Zustand", "LangGraph"],
       architectureSummary: "A 'God-Tier' AI Agent Dashboard with interactive LangGraph canvas visualizations.",
-      media: { fallback: "/assets/projects/dashboard.jpg" }
+      media: { fallback: "/assets/projects/dashboard.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" }
     },
     {
       id: "proj_youtube",
@@ -161,7 +161,7 @@ export const PORTFOLIO_CONFIG = {
       status: "WIP",
       techStack: ["React", "AI Video Processing"],
       architectureSummary: "The Crown Jewel of content creation automation.",
-      media: { fallback: "/assets/projects/youtube.jpg" }
+      media: { fallback: "/assets/projects/youtube.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" }
     },
     {
       id: "proj_parkour",
@@ -169,7 +169,7 @@ export const PORTFOLIO_CONFIG = {
       status: "WIP",
       techStack: ["C++", "Reinforcement Learning", "Physics Engine"],
       architectureSummary: "Training humanoid agents to perform complex parkour maneuvers using DRL.",
-      media: { fallback: "/assets/projects/parkour.jpg" }
+      media: { fallback: "/assets/projects/parkour.jpg", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" }
     },
     {
       id: "proj_portfolio",
@@ -177,7 +177,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Astro", "React Three Fiber", "Tailwind"],
       architectureSummary: "This very website. A config-driven, WebGL-powered portfolio architecture featuring audio-reactive AI Core geometries.",
-      media: { fallback: "/assets/showcase/torusknot.webp" }
+      media: { fallback: "/assets/showcase/torusknot.webp", video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" }
     }
   ],
   skills: [
