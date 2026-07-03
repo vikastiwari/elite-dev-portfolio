@@ -8,8 +8,8 @@ A state-of-the-art interactive portfolio showcasing elite software engineering c
 
 ## ✨ Features
 *   **WebGPU Compute Shaders:** A 1-million particle GitHub contribution globe rendered at 60fps using TSL (Three.js Shading Language).
-*   **Agentic 3D Core:** An audio-reactive, cursor-tracking humanoid AI Avatar built with React Three Fiber.
-*   **Interactive Hacker Terminal:** Press `CTRL+~` to access a fully functional xterm.js terminal with mock AI commands and theme switching capabilities.
+*   **Agentic 3D Core:** An audio-reactive, cursor-tracking humanoid AI Avatar that visually syncs with real-time Swarm processing states.
+*   **Live Autonomous Swarm Terminal:** Press `CTRL+~` to access a fully functional xterm.js terminal directly wired to a Python AI Agent Swarm backend (CEO and Researcher agents) for live interaction.
 *   **Zero-Knowledge Proof Vault:** A cryptographic showcase proving identity ownership via snarkjs.
 *   **Theme Engine:** Dynamic CSS variable injection supporting multiple themes (Cyberpunk, Matrix, Enterprise Light, Deep Space).
 *   **Island Architecture:** Built on Astro 7 to ensure only interactive components load JavaScript, achieving perfect Lighthouse scores.
