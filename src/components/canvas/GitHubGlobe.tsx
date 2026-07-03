@@ -177,13 +177,13 @@ export default function GitHubGlobe() {
 
   return (
     <div className="relative w-full h-[600px] bg-[var(--color-secondary)] border-t border-[var(--color-primary)]/10 flex items-center justify-center overflow-hidden">
-      <div className="absolute top-8 left-8 z-10 font-mono text-xs text-[var(--btn-text)] bg-[var(--bg-primary)]/80 p-4 rounded border border-[var(--color-primary)]/20 backdrop-blur-md">
+      <div className="absolute top-8 left-8 z-10 font-mono text-xs text-slate-300 bg-[var(--bg-primary)]/80 p-4 rounded border border-[var(--color-primary)]/20 backdrop-blur-md">
         <div className="text-[var(--color-primary)] mb-2 font-bold">{'>> ORBITAL_COMMAND_SYNC'}</div>
-        <div className="text-[var(--btn-text)]/80">MODULE: LIVE_GITHUB_COMMITS</div>
-        <div className="text-[var(--btn-text)]/80">RENDERER: WEBGPU</div>
-        <div className="text-[var(--btn-text)]/80">SHADER: TSL_COMPUTE</div>
-        <div className="text-[var(--btn-text)]/80">PARTICLES: 1,000,000</div>
-        <div className="mt-2 text-[var(--color-accent)] animate-pulse font-bold">STATUS: COMPUTE_SHADER_ACTIVE</div>
+        <div className="text-slate-300">MODULE: LIVE_GITHUB_COMMITS</div>
+        <div className="text-slate-300">RENDERER: WEBGPU</div>
+        <div className="text-slate-300">SHADER: TSL_COMPUTE</div>
+        <div className="text-slate-300">PARTICLES: 1,000,000</div>
+        <div className="mt-2 text-[var(--color-primary)] animate-pulse font-bold">STATUS: COMPUTE_SHADER_ACTIVE</div>
       </div>
       <div ref={containerRef} className="w-full h-full" />
     </div>

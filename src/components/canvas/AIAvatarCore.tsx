@@ -14,14 +14,21 @@ export default function AIAvatarCore() {
   const [headBone, setHeadBone] = useState<THREE.Bone | null>(null);
   const [neckBone, setNeckBone] = useState<THREE.Bone | null>(null);
 
+  const [jawBone, setJawBone] = useState<THREE.Bone | null>(null);
+  const [avatarMaterials, setAvatarMaterials] = useState<THREE.Material[]>([]);
+
   useEffect(() => {
     // Find the head and neck bones dynamically (works for Mixamo/Xbot)
     let foundHead = null;
     let foundNeck = null;
+    let foundJaw = null;
+    let mats: THREE.Material[] = [];
+
     scene.traverse((child: any) => {
       if (child.isBone) {
         if (child.name.toLowerCase().includes('head')) foundHead = child;
         if (child.name.toLowerCase().includes('neck')) foundNeck = child;
+        if (child.name.toLowerCase().includes('jaw')) foundJaw = child;
       }
       
       // Make the materials look cyberpunk/holographic safely
@@ -42,19 +49,19 @@ export default function AIAvatarCore() {
         
         // Set wireframe to false for a solid 3D look
         child.material.wireframe = false;
+        mats.push(child.material);
       }
     });
 
     setHeadBone(foundHead);
     setNeckBone(foundNeck);
+    setJawBone(foundJaw);
+    setAvatarMaterials(mats);
   }, [scene]);
 
   useFrame((state) => {
     if (!group.current) return;
     const time = state.clock.elapsedTime;
-
-    // Subtle floating
-    group.current.position.y = -2.5 + Math.sin(time * 2) * 0.05;
 
     // Audio Reactivity
     const freqData = audioEngine.getFrequencyData();
@@ -68,22 +75,41 @@ export default function AIAvatarCore() {
       audioForce = (sum / limit) / 255.0; // 0 to 1
     }
 
-    // 1. Digital Twin Cursor Tracking (Head/Neck bones)
-    if (neckBone && headBone) {
-      const targetX = -mouse.y * 0.8;
-      const targetY = mouse.x * 0.8;
-      
-      // Add audio force to the X rotation so the robot nods to the beat!
-      const nodAngle = audioForce * 0.5;
+    // Dynamic Hover & Bop
+    const bop = audioForce * 0.15;
+    group.current.position.y = -2.5 + Math.sin(time * 2) * 0.05 + bop;
+    
+    // Pulse Emissive Color based on Audio (Colorful beat!)
+    avatarMaterials.forEach((mat: any) => {
+        if (mat.emissiveIntensity !== undefined) {
+            mat.emissiveIntensity = 0.4 + (audioForce * 2.0); // Glows brightly on the beat!
+        }
+    });
 
-      neckBone.rotation.x = THREE.MathUtils.lerp(neckBone.rotation.x, targetX * 0.5 + nodAngle, 0.1);
-      neckBone.rotation.y = THREE.MathUtils.lerp(neckBone.rotation.y, targetY * 0.5, 0.1);
+    // 1. Digital Twin Cursor Tracking & Lip Sync
+    if (neckBone && headBone) {
+      // Amplified cursor tracking (X/Y follow)
+      const targetX = -mouse.y * 1.5;
+      const targetY = mouse.x * 2.0;
       
-      headBone.rotation.x = THREE.MathUtils.lerp(headBone.rotation.x, targetX * 0.5 + nodAngle, 0.1);
-      headBone.rotation.y = THREE.MathUtils.lerp(headBone.rotation.y, targetY * 0.5, 0.1);
+      // Robot nods to the beat!
+      const nodAngle = audioForce * 0.3;
+
+      neckBone.rotation.x = THREE.MathUtils.lerp(neckBone.rotation.x, targetX * 0.4 + nodAngle, 0.1);
+      neckBone.rotation.y = THREE.MathUtils.lerp(neckBone.rotation.y, targetY * 0.4, 0.1);
+      
+      headBone.rotation.x = THREE.MathUtils.lerp(headBone.rotation.x, targetX * 0.6 + nodAngle, 0.1);
+      headBone.rotation.y = THREE.MathUtils.lerp(headBone.rotation.y, targetY * 0.6, 0.1);
+      
+      // Lip sync / Jaw movement
+      if (jawBone) {
+          // Open jaw based on audio force
+          jawBone.rotation.x = THREE.MathUtils.lerp(jawBone.rotation.x, audioForce * 0.5, 0.2);
+      }
     } else {
-      // Fallback: rotate the whole body if bones aren't found
-      group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, mouse.x * 0.5, 0.1);
+      // Fallback: rotate the whole body if bones aren't found, tracking mouse aggressively
+      group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, mouse.x * 1.5, 0.1);
+      group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, -mouse.y * 0.5, 0.1);
     }
   });
 
