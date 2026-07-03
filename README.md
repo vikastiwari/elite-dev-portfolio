@@ -51,13 +51,3 @@ A state-of-the-art interactive portfolio showcasing elite software engineering c
 
 ## 📄 License
 This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Phase 11: Automated AI Cinematographer & CDN Pipeline
-Implemented a Playwright + Python pipeline (`scripts/generate_showcase.sh`) to automate UI video capturing, TTS voiceover generation, FFmpeg muxing, and deployment to a free GitHub Pages CDN repository (`elite-dev-cdn`). This pipeline seamlessly updates `portfolio.config.ts` with the live CDN video URL.
-Refined the video pipeline to automatically push to GitHub and explicitly close Playwright contexts to guarantee full-length video flushing without corruption.
-
----
-## Phase 12: Robust WebGL Stability and Cinematic Auto-Tour
-- **Zero-Dependency Asynchronous MediaMaterial:** Completely stripped `useVideoTexture` and `<Suspense>` boundaries to prevent WebGL engine crashes and infinite React deadlocks caused by strict browser autoplay policies. Engineered a bulletproof asynchronous `MediaMaterial` that manually loads videos and `.jpg` fallbacks in the background without ever throwing an error.
-- **Cinematic Auto-Tour Subsystem:** Implemented a robust `?cinematic=true` controller in `CameraController.tsx` which executes an automated, 25-second, 3-phase GSAP timeline for stable, headless Playwright video recording.
-- **Hardware-Accelerated Headless Recording:** The automated Playwright pipeline has been hardened with native Linux/WSL overrides (`--use-gl=swiftshader`), but we discovered a fundamental limitation where Playwright crashes when parsing WebGPU Compute Shaders (used by the GitHub Globe) in headless mode. To achieve true 3D recording, the cinematic generator must be run on a host machine with native GPU acceleration (e.g., Windows Host).
