@@ -103,8 +103,62 @@ export const PORTFOLIO_CONFIG = {
       issuer: "Duke University",
       date: "2024-02-15",
       tags: ["AI", "MLOps"]
+    },
+    {
+      id: "cert_scwcd",
+      title: "SCWCD (100% Score)",
+      issuer: "Sun Microsystems",
+      date: "Legacy",
+      tags: ["Java", "Enterprise", "Perfect Score"]
+    },
+    {
+      id: "cert_scjp",
+      title: "SCJP (90% Score)",
+      issuer: "Sun Microsystems",
+      date: "Legacy",
+      tags: ["Java", "Core", "Foundations"]
+    },
+    {
+      id: "cert_gate",
+      title: "GATE 2010 (97.72 Percentile)",
+      issuer: "Govt. of India",
+      date: "2010",
+      tags: ["Top 1%", "Computer Science"]
+    },
+    {
+      id: "cert_tcs_ilp",
+      title: "TCS ILP Topper",
+      issuer: "Tata Consultancy Services",
+      date: "Legacy",
+      tags: ["Top 1%", "Corporate Training"]
     }
-    // Note: The rest of the 37 certs can be added here easily
+    // Note: Plus 37 additional verified Coursera certifications in AI/ML & Systems.
+  ],
+  experienceTimeline: [
+    {
+      id: "exp_citi",
+      role: "Enterprise Systems Engineer",
+      company: "Citi Bank",
+      description: "Engineered high-throughput architecture for Citi Risk Commercial. Seamlessly handled transaction and risk processing for millions of clients, establishing a foundation capable of Web3 mainnet scale."
+    },
+    {
+      id: "exp_morgan_stanley",
+      role: "Infrastructure Engineer",
+      company: "Morgan Stanley",
+      description: "Developed and optimized mission-critical enterprise infrastructure, ensuring absolute reliability for legacy financial systems."
+    },
+    {
+      id: "exp_passport_seva",
+      role: "Core Developer",
+      company: "Passport Seva Project (Govt. of India)",
+      description: "Contributed to massive-scale, highly secure digital infrastructure for the Government of India."
+    },
+    {
+      id: "exp_panasonic",
+      role: "Software Developer",
+      company: "Panasonic",
+      description: "Delivered scalable enterprise software solutions and hardware-software integrations."
+    }
   ],
   projectMatrix: [
     {

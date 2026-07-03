@@ -10,19 +10,38 @@ import { PORTFOLIO_CONFIG } from '../../config/portfolio.config';
             <p class="text-slate-400 max-w-2xl mx-auto">A relentless pursuit of knowledge with 37+ verified certifications.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PORTFOLIO_CONFIG.certificationGraph.map((cert) => (
-                <div class="glass-card p-6 rounded-xl reveal hover:-translate-y-1 transition-transform border border-white/5 hover:border-brand-500/30 group">
-                    <div class="text-brand-400 font-mono text-xs mb-2">{cert.date}</div>
-                    <h3 class="font-display font-bold text-lg mb-1 leading-tight group-hover:text-white transition-colors">{cert.title}</h3>
-                    <p class="text-slate-400 text-sm mb-4">{cert.issuer}</p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                        {cert.tags.map(tag => (
-                            <span class="text-xs px-2 py-1 bg-white/5 rounded-full text-slate-300">{tag}</span>
-                        ))}
+        <div class="mb-20">
+            <h3 class="font-display text-2xl md:text-3xl font-bold mb-8 text-white text-center"><i class="fa-solid fa-building text-brand-500 mr-3"></i>Enterprise Pedigree</h3>
+            <div class="space-y-6 max-w-4xl mx-auto">
+                {PORTFOLIO_CONFIG.experienceTimeline.map((exp) => (
+                    <div class="glass-card p-8 rounded-xl reveal hover:-translate-y-1 transition-transform border border-white/5 hover:border-brand-500/30 group">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                            <h4 class="font-display font-bold text-xl md:text-2xl text-white group-hover:text-brand-400 transition-colors">{exp.role}</h4>
+                            <div class="text-brand-300 font-mono text-sm mt-2 md:mt-0 font-semibold">{exp.company}</div>
+                        </div>
+                        <p class="text-slate-400 text-sm md:text-base leading-relaxed">{exp.description}</p>
                     </div>
-                </div>
-            ))}
+                ))}
+            </div>
+        </div>
+
+        <div>
+            <h3 class="font-display text-2xl md:text-3xl font-bold mb-8 text-white text-center"><i class="fa-solid fa-certificate text-brand-500 mr-3"></i>Academics & Certifications</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {PORTFOLIO_CONFIG.certificationGraph.map((cert) => (
+                    <div class="glass-card p-6 rounded-xl reveal hover:-translate-y-1 transition-transform border border-white/5 hover:border-brand-500/30 group">
+                        <div class="text-brand-400 font-mono text-xs mb-2">{cert.date}</div>
+                        <h3 class="font-display font-bold text-lg mb-1 leading-tight group-hover:text-white transition-colors">{cert.title}</h3>
+                        <p class="text-slate-400 text-sm mb-4">{cert.issuer}</p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            {cert.tags.map(tag => (
+                                <span class="text-xs px-2 py-1 bg-white/5 rounded-full text-slate-300">{tag}</span>
+                            ))}
+                        </div>
+                    </div>
+                ))}
+            </div>
+            <p class="text-center text-slate-500 mt-8 font-mono text-sm">Plus 37+ verified Coursera certifications in AI/ML & Systems.</p>
         </div>
     </div>
 </section>
