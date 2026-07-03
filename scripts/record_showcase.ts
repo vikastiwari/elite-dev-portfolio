@@ -19,14 +19,14 @@ import path from 'path';
   console.log('Navigating to local portfolio...');
   await page.goto('http://localhost:4321');
   
-  console.log('Wait for Cinematic Loader (5s)...');
-  await page.waitForTimeout(5000);
+  console.log('Wait for Cinematic Loader to reach 100% (max 60s)...');
+  await page.waitForSelector('button', { timeout: 60000 });
 
   console.log('Clicking Initialize System...');
-  await page.click('button:has-text("Initialize System")');
+  await page.click('button');
 
   console.log('Wait a moment for transition...');
-  await page.waitForTimeout(2000);
+  await page.waitForTimeout(3000);
 
   console.log('Recording 25 seconds of beautiful orbital UI animation...');
   await page.waitForTimeout(25000);
