@@ -31,8 +31,8 @@ def main():
         run_cmd(f"ffmpeg -f lavfi -i anullsrc=r=44100:cl=stereo -t 15 -q:a 9 -acodec libmp3lame {temp_audio} -y")
 
     print(f"Muxing {input_video} and {temp_audio} into {output_mp4}...")
-    # Mix original UI audio from WebM with the generated TTS audio
-    run_cmd(f'ffmpeg -i {input_video} -i {temp_audio} -filter_complex "[0:a][1:a]amix=inputs=2:duration=first:dropout_transition=2[a]" -map 0:v -map "[a]" -c:v libx264 -c:a aac {output_mp4} -y')
+    # Mux the video with the generated TTS audio (headless WebM has no audio)
+    run_cmd(f'ffmpeg -i {input_video} -i {temp_audio} -c:v libx264 -c:a aac -map 0:v:0 -map 1:a:0 -shortest {output_mp4} -y')
 
     print(f"Video finalized successfully: {output_mp4}")
 

@@ -27,11 +27,23 @@ import path from 'path';
   page.on('console', msg => console.log(`[BROWSER]: ${msg.text()}`));
   page.on('pageerror', error => console.log(`[BROWSER ERROR]: ${error.message}`));
 
-  console.log('Navigating to local portfolio with cinematic auto-tour...');
-  await page.goto('http://localhost:4321/?cinematic=true');
+  console.log('Navigating to local portfolio...');
+  await page.goto('http://localhost:4321/?cinematic=true', { waitUntil: 'domcontentloaded', timeout: 60000 });
   
   console.log('Recording 25 seconds of beautiful orbital UI animation...');
   await page.waitForTimeout(25000);
+  
+  console.log('Scrolling to GitHub Globe to show 1M Commits...');
+  await page.evaluate(() => {
+    document.getElementById('github-globe')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  await page.waitForTimeout(10000);
+  
+  console.log('Scrolling to HTML Projects Section to demonstrate Hover Video Player...');
+  await page.evaluate(() => {
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  await page.waitForTimeout(10000);
 
   console.log('Closing context to save video...');
   await context.close();
