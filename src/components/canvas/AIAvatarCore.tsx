@@ -68,6 +68,7 @@ export default function AIAvatarCore() {
         
         // Accents based on body parts - stored in userData for theme updates
         child.material.userData.partName = child.name.toLowerCase();
+        child.material.userData.materialName = child.material.name.toLowerCase();
         
         if (child.material.emissive) {
             child.material.emissiveIntensity = 0.5;
@@ -89,43 +90,51 @@ export default function AIAvatarCore() {
     
     avatarMaterials.forEach(mat => {
         const name = mat.userData.partName || '';
-        let baseColor = 0x64748b; // Slate grey default
-        let emissiveColor = 0x38bdf8; // Cyan default
+        const matName = mat.userData.materialName || ''; // 'main', 'grey', 'black'
+        
+        let baseColor = 0x64748b;
+        let emissiveColor = 0x38bdf8;
+        
+        const isScreen = matName === 'black';
+        const isJoint = matName === 'grey';
         
         if (activeThemeId === 'cyberpunk') {
-            baseColor = 0x1e293b; // Darker metallic
-            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0x00ff9f; // Neon green eyes
-            else if (name.includes('brow')) emissiveColor = 0xf50057; // Pink brows
-            else if (name.includes('head') || name.includes('face')) emissiveColor = 0x8b5cf6; // Purple face
-            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0x0ea5e9; // Blue torso
+            baseColor = isScreen ? 0x000000 : (isJoint ? 0x334155 : 0x1e293b);
+            if (isScreen) emissiveColor = 0x00ff9f; // Neon green face screen
+            else if (isJoint) emissiveColor = 0x8b5cf6; // Purple joints
+            else if (name.includes('head')) emissiveColor = 0xf50057; // Pink head shell
             else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0xf59e0b; // Gold arms
             else if (name.includes('leg') || name.includes('foot')) emissiveColor = 0xf50057; // Pink legs
+            else emissiveColor = 0x0ea5e9; // Blue torso
+            
         } else if (activeThemeId === 'matrix') {
-            baseColor = 0x022c22; // Very dark green metallic
-            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0x00ffcc; // Bright cyan-green eyes
-            else if (name.includes('brow')) emissiveColor = 0xffffff; // Pure white brows
-            else if (name.includes('head') || name.includes('face')) emissiveColor = 0x22c55e; // Bright green face
-            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0xeab308; // Vibrant yellow torso
+            baseColor = isScreen ? 0x000000 : (isJoint ? 0x064e3b : 0x022c22);
+            if (isScreen) emissiveColor = 0xffffff; // Pure white facial screen
+            else if (isJoint) emissiveColor = 0x10b981; // Green joints
+            else if (name.includes('head')) emissiveColor = 0x22c55e; // Bright green head shell
+            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0xeab308; // Yellow torso
             else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0x10b981; // Emerald arms
             else if (name.includes('leg') || name.includes('foot')) emissiveColor = 0x22c55e; // Green legs
             else emissiveColor = 0x00ff00;
+            
         } else if (activeThemeId === 'minimalist') {
-            baseColor = 0xffffff; // Pure white metallic
-            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0xf59e0b; // Vibrant amber eyes
-            else if (name.includes('brow')) emissiveColor = 0xef4444; // Vibrant red brows
-            else if (name.includes('head') || name.includes('face')) emissiveColor = 0x3b82f6; // Vibrant blue face
+            baseColor = isScreen ? 0x0f172a : (isJoint ? 0x94a3b8 : 0xffffff);
+            if (isScreen) emissiveColor = 0xf59e0b; // Vibrant amber face screen (eyes/brows)
+            else if (isJoint) emissiveColor = 0x64748b; // Subtle grey joints
+            else if (name.includes('head')) emissiveColor = 0x3b82f6; // Vibrant blue head shell
             else if (name.includes('body') || name.includes('torso')) emissiveColor = 0x8b5cf6; // Vibrant purple torso
             else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0x10b981; // Vibrant green arms
             else if (name.includes('leg') || name.includes('foot')) emissiveColor = 0x0ea5e9; // Vibrant sky blue legs
-            else emissiveColor = 0xf59e0b; // Amber default
+            else emissiveColor = 0xf59e0b;
+            
         } else if (activeThemeId === 'deepspace') {
-            baseColor = 0x0f172a; // Midnight blue metallic
-            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0xff007f; // Magenta eyes
-            else if (name.includes('brow')) emissiveColor = 0x00d2ff; // Cyan brows
-            else if (name.includes('head') || name.includes('face')) emissiveColor = 0x6366f1; // Indigo face
-            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0x312e81; // Deep indigo torso
+            baseColor = isScreen ? 0x000000 : (isJoint ? 0x1e1b4b : 0x0f172a);
+            if (isScreen) emissiveColor = 0xff007f; // Magenta face screen
+            else if (isJoint) emissiveColor = 0x4f46e5; // Indigo joints
+            else if (name.includes('head')) emissiveColor = 0x6366f1; // Indigo head shell
             else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0x00d2ff; // Cyan arms
             else if (name.includes('leg') || name.includes('foot')) emissiveColor = 0xff007f; // Magenta legs
+            else emissiveColor = 0x312e81; // Deep indigo torso
         }
         
         if (mat.color) mat.color.setHex(baseColor);
