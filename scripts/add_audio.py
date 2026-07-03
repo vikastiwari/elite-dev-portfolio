@@ -24,7 +24,7 @@ def main():
     print("Generating voiceover using gTTS (or fallback to dummy audio if not installed)...")
     try:
         from gtts import gTTS
-        text = "Welcome to my Elite Developer Portfolio. This is an automated UI showcase. Notice the WebGPU globe, the AI avatar, and the interactive terminal."
+        text = "Welcome to the Elite Developer Portfolio. This is an automated UI demonstration. Notice the Web GPU globe, the fully rigged 3D AI avatar with cursor tracking, the zero-knowledge vault, and the interactive swarm terminal. Hovering over a project dynamically loads high quality video textures."
         tts = gTTS(text=text, lang='en')
         tts.save(temp_audio)
     except ImportError:
@@ -32,8 +32,9 @@ def main():
         run_cmd(f"ffmpeg -f lavfi -i anullsrc=r=44100:cl=stereo -t 15 -q:a 9 -acodec libmp3lame {temp_audio} -y")
 
     print(f"Muxing {input_video} and {temp_audio} into {output_mp4}...")
-    # Map video from input 0, audio from input 1. Shortest ends the encoding.
-    run_cmd(f"ffmpeg -i {input_video} -i {temp_audio} -c:v libx264 -c:a aac -shortest {output_mp4} -y")
+    # Map video from input 0, audio from input 1.
+    # Removed -shortest so the full video plays even if the audio finishes early.
+    run_cmd(f"ffmpeg -i {input_video} -i {temp_audio} -c:v libx264 -c:a aac {output_mp4} -y")
 
     print(f"Video finalized successfully: {output_mp4}")
 

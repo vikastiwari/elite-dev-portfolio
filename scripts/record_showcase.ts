@@ -17,8 +17,13 @@ import path from 'path';
   const page = await context.newPage();
   
   console.log('Navigating to local portfolio...');
-  console.log('Recording 20 seconds of beautiful UI animation...');
-  await page.waitForTimeout(20000);
+  await page.goto('http://localhost:4321');
+  
+  console.log('Wait for Cinematic Loader (5s)...');
+  await page.waitForTimeout(5000);
+
+  console.log('Recording 15 seconds of beautiful orbital UI animation...');
+  await page.waitForTimeout(15000);
 
   console.log('Closing context to save video...');
   await context.close();

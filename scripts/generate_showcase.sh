@@ -26,29 +26,24 @@ echo "Recording UI..."
 npx tsx scripts/record_showcase.ts
 
 # 4. Stop the dev server
-kill $SERVER_PID
+kill $SERVER_PID || true
 
 # 5. Add audio and mux
 echo "Adding Audio..."
 python3 scripts/add_audio.py
 
-# 6. Upload to external CDN (GitHub Pages / elite-dev-cdn)
-echo "Deploying to GitHub Pages CDN..."
-cp scripts/output_videos/showcase_final.mp4 ../elite-dev-cdn/
-cd ../elite-dev-cdn
-git add showcase_final.mp4
-git commit -m "Add updated showcase video" || true
-git push origin master
-cd ../elite-dev-portfolio
+# 6. Deploy locally to public assets
+echo "Deploying to local public assets..."
+cp scripts/output_videos/showcase_final.mp4 public/assets/showcase/
 
-DIRECT_URL="https://vikastiwari.github.io/elite-dev-cdn/showcase_final.mp4"
+LOCAL_URL="/assets/showcase/showcase_final.mp4"
 
-echo "External Video URL: $DIRECT_URL"
+echo "Local Video URL: $LOCAL_URL"
 
 # 7. Inject URL into portfolio config
 echo "Updating portfolio.config.ts..."
-sed -i "s|https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|$DIRECT_URL|g" src/config/portfolio.config.ts
-sed -i "s|https://tmpfiles.org/.*|$DIRECT_URL|g" src/config/portfolio.config.ts
+sed -i "s|https://vikastiwari.github.io/elite-dev-cdn/showcase_final.mp4|$LOCAL_URL|g" src/config/portfolio.config.ts
+sed -i "s|https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4|$LOCAL_URL|g" src/config/portfolio.config.ts
 
 echo "Pipeline complete! The UI is now successfully linked to the external video."
 echo "CRITICAL: Remember to push the elite-dev-cdn repository to GitHub to make the video live!"
