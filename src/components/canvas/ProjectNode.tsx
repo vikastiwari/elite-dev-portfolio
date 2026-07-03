@@ -7,13 +7,68 @@ import * as THREE from 'three';
 
 const GRAVITY_CONSTANT = 0.5;
 
-function VideoMaterial({ url }: { url: string }) {
-  // We only load the video texture if hovered to save bandwidth and GPU
-  const texture = useVideoTexture(url, { muted: true, loop: true, start: true });
-  return <meshBasicMaterial map={texture} toneMapped={false} />;
-}
+function MediaMaterial({ theme, isLight, videoUrl, imageUrl, hovered }: { theme: any, isLight: boolean, videoUrl?: string, imageUrl?: string, hovered: boolean }) {
+  const [videoTex, setVideoTex] = useState<THREE.VideoTexture | null>(null);
+  const [imageTex, setImageTex] = useState<THREE.Texture | null>(null);
 
-function FallbackMaterial({ theme, isLight }: { theme: any, isLight: boolean }) {
+  // Load Image Texture safely without Suspense
+  useEffect(() => {
+    if (imageUrl) {
+      const loader = new THREE.TextureLoader();
+      loader.load(
+        imageUrl, 
+        (tex) => setImageTex(tex),
+        undefined,
+        (err) => console.warn("Failed to load fallback image:", imageUrl) // Fails silently, no crash!
+      );
+    }
+  }, [imageUrl]);
+
+  // Load Video Texture safely without Suspense
+  useEffect(() => {
+    if (hovered && videoUrl) {
+      const vid = document.createElement("video");
+      vid.src = videoUrl;
+      vid.crossOrigin = "Anonymous";
+      vid.loop = true;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.autoplay = true;
+      
+      vid.play().catch(e => console.warn("Video autoplay blocked:", e));
+      
+      const tex = new THREE.VideoTexture(vid);
+      setVideoTex(tex);
+
+      return () => {
+        vid.pause();
+        vid.removeAttribute('src');
+        vid.load();
+        tex.dispose();
+      };
+    } else {
+      setVideoTex(null);
+    }
+  }, [hovered, videoUrl]);
+
+  if (hovered && videoTex) {
+    return <meshBasicMaterial map={videoTex} toneMapped={false} />;
+  }
+
+  if (imageTex) {
+    return (
+      <meshPhysicalMaterial 
+        map={imageTex}
+        color={isLight ? '#ffffff' : theme.primary} 
+        emissive={isLight ? '#ffffff' : '#000000'}
+        emissiveIntensity={isLight ? 0.2 : 0}
+        roughness={0.2} 
+        metalness={0.8} 
+        clearcoat={isLight ? 1.0 : 0.0}
+      />
+    );
+  }
+
   return (
     <meshPhysicalMaterial 
       color={isLight ? '#ffffff' : theme.primary} 
@@ -72,13 +127,13 @@ export default function ProjectNode({ project, initialPosition, theme, isLight }
         {/* Use a Box instead of Sphere for better video aspect ratio mapping */}
         <boxGeometry args={[1.6, 0.9, 0.2]} />
         
-        <Suspense fallback={<FallbackMaterial theme={theme} isLight={isLight} />}>
-          {hovered && project.media.video ? (
-            <VideoMaterial url={project.media.video} />
-          ) : (
-            <FallbackMaterial theme={theme} isLight={isLight} />
-          )}
-        </Suspense>
+        <MediaMaterial 
+          theme={theme} 
+          isLight={isLight} 
+          videoUrl={project.media?.video} 
+          imageUrl={project.media?.fallback} 
+          hovered={hovered} 
+        />
         
         {hovered && (
           <Html center position={[0, -0.8, 0]}>

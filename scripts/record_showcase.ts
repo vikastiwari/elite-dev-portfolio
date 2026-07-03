@@ -6,8 +6,7 @@ import path from 'path';
   const browser = await chromium.launch({ 
     headless: true,
     args: [
-      '--use-gl=egl',
-      '--use-angle=swiftshader',
+      '--use-gl=swiftshader',
       '--ignore-gpu-blocklist',
       '--enable-webgl',
       '--hide-scrollbars'
@@ -25,6 +24,9 @@ import path from 'path';
 
   const page = await context.newPage();
   
+  page.on('console', msg => console.log(`[BROWSER]: ${msg.text()}`));
+  page.on('pageerror', error => console.log(`[BROWSER ERROR]: ${error.message}`));
+
   console.log('Navigating to local portfolio with cinematic auto-tour...');
   await page.goto('http://localhost:4321/?cinematic=true');
   
