@@ -1,0 +1,256 @@
+"use strict";
+export const PORTFOLIO_CONFIG = {
+  globalMetadata: {
+    siteName: "Vikas | AI-Augmented Systems Engineer",
+    seoDescription: "Top 1% competitive programmer specializing in C++20 HFT, Rust zkML, and Python AI Swarms.",
+    ogImage: "/assets/og-image.webp"
+  },
+  personalProfile: {
+    name: "Vikas Tiwari",
+    titles: ["Software Architect", "Director of Engineering", "AI Systems Expert"],
+    bio: [
+      "I am an Elite Software Architect specializing in designing and deploying massively scalable, highly available enterprise architectures.",
+      "With a decade of hands-on experience, I bridge the gap between traditional enterprise systems, bleeding-edge Web3 protocols, and autonomous AI agents.",
+      "My mission is to architect systems that are robust, highly performant, and future-proof."
+    ],
+    contact: {
+      email: "your.email@example.com",
+      github: "https://github.com/vikastiwari/",
+      linkedin: "https://linkedin.com/in/yourprofile"
+    },
+    title: "Software Architect & Engineering Leader",
+    email: "vikas@example.com",
+    summary: "Accomplished technology executive and Principal Architect with a decade of experience engineering mission-critical, ultra-low-latency systems. Proven expertise in leading cross-functional teams to deliver scalable enterprise solutions across HFT, advanced AI Swarms, and Web3 infrastructures."
+  },
+  resumeData: {
+    name: "Vikas Tiwari",
+    title: "Software Architect & Engineering Leader",
+    email: "vikas@example.com",
+    summary: "Accomplished technology executive and Software Architect with a decade of experience engineering mission-critical, ultra-low-latency systems. Proven expertise in leading cross-functional teams to deliver scalable enterprise solutions across HFT, advanced AI Swarms, and Web3 infrastructures."
+  },
+  themeEngine: [
+    {
+      id: "cyberpunk",
+      name: "Neon Grid",
+      tokens: {
+        primary: "#00ff9f",
+        background: "#0b0c10",
+        surface: "#1f2833",
+        accent: "#f50057"
+      }
+    },
+    {
+      id: "minimalist",
+      name: "Enterprise Light",
+      tokens: {
+        primary: "#2563eb",
+        background: "#ffffff",
+        surface: "#f1f5f9",
+        accent: "#0f172a"
+      }
+    },
+    {
+      id: "matrix",
+      name: "Matrix Hacker",
+      tokens: {
+        primary: "#00ff00",
+        background: "#000000",
+        surface: "#111111",
+        accent: "#ffffff"
+      }
+    },
+    {
+      id: "deepspace",
+      name: "Deep Space",
+      tokens: {
+        primary: "#00d2ff",
+        background: "#030014",
+        surface: "#0a0a2a",
+        accent: "#ff007f"
+      }
+    }
+  ],
+  certificationGraph: [
+    // --- AI, ML & Data Science ---
+    { id: "c_dl", title: "Deep Learning Specialization", issuer: "DeepLearning.AI", tags: ["AI", "Neural Networks", "Core"] },
+    { id: "c_rl", title: "Reinforcement Learning Specialization", issuer: "Multiple Partners", tags: ["AI", "RL"] },
+    { id: "c_math_ml", title: "Mathematics for Machine Learning", issuer: "Imperial College London", tags: ["AI", "Math"] },
+    { id: "c_nlp", title: "Natural Language Processing", issuer: "DeepLearning.AI", tags: ["AI", "NLP"] },
+    { id: "c_ml_alberta", title: "Machine Learning: Algorithms in the Real World", issuer: "Alberta Machine Intelligence Institute", tags: ["ML"] },
+    { id: "c_ml_uw", title: "Machine Learning", issuer: "University of Washington", tags: ["ML"] },
+    { id: "c_tf2", title: "TensorFlow 2", issuer: "Imperial College London", tags: ["ML", "Frameworks"] },
+    { id: "c_ibm_ml", title: "IBM Machine Learning", issuer: "IBM", tags: ["ML"] },
+    { id: "c_ms_ai_ml", title: "MS AI and ML Engineering", issuer: "Microsoft", tags: ["AI", "Engineering"] },
+    { id: "c_google_ai_pro", title: "Google AI Professional Certificate", issuer: "Google", tags: ["AI", "Professional"] },
+    { id: "c_google_ai_ess", title: "Google AI Essentials", issuer: "Google", tags: ["AI", "Foundations"] },
+    // --- Generative AI & LLMs ---
+    { id: "c_genai_ldr", title: "Generative AI Leader", issuer: "Google", tags: ["GenAI", "Leadership"] },
+    { id: "c_genai_bedrock", title: "AWS GenAI & AI Agents with Amazon Bedrock", issuer: "AWS", tags: ["GenAI", "Agents"] },
+    { id: "c_ms_genai", title: "MS Generative AI", issuer: "Microsoft", tags: ["GenAI"] },
+    { id: "c_ms_agents", title: "MS AI Agents", issuer: "Microsoft", tags: ["AI Agents"] },
+    { id: "c_ibm_genai_swe", title: "Generative AI for Software Developers", issuer: "IBM", tags: ["GenAI", "Development"] },
+    { id: "c_ibm_genai_de", title: "Generative AI for Data Engineers", issuer: "IBM", tags: ["GenAI", "Data"] },
+    { id: "c_ibm_genai_ds", title: "Generative AI for Data Scientists", issuer: "IBM", tags: ["GenAI", "Data"] },
+    { id: "c_ibm_genai_da", title: "Generative AI for Data Analysts", issuer: "IBM", tags: ["GenAI", "Data"] },
+    { id: "c_ibm_genai_sec", title: "Generative AI for Cybersecurity", issuer: "IBM", tags: ["GenAI", "Security"] },
+    { id: "c_ibm_genai_fun", title: "Generative AI Fundamentals", issuer: "IBM", tags: ["GenAI"] },
+    { id: "c_agentic_ldr", title: "Agentic AI and AI Agents for Leaders", issuer: "Multiple Partners", tags: ["AI Agents"] },
+    { id: "c_genai_design", title: "Generative AI as a Learning Design Partner", issuer: "Multiple Partners", tags: ["GenAI"] },
+    // --- Cloud & MLOps ---
+    { id: "c_aws_sa", title: "AWS Cloud Solutions Architect", issuer: "AWS", tags: ["Cloud", "Architecture"] },
+    { id: "c_aws_tc", title: "AWS Cloud Technology Consultant", issuer: "AWS", tags: ["Cloud", "Consulting"] },
+    { id: "c_aws_ml", title: "AWS Certified Machine Learning \u2013 Specialty", issuer: "AWS", tags: ["Cloud", "ML"] },
+    { id: "c_gcp_ml_eng", title: "Preparing for Google Cloud Cert: ML Engineer", issuer: "Google Cloud", tags: ["Cloud", "ML"] },
+    { id: "c_gcp_ml", title: "Machine Learning on Google Cloud", issuer: "Google Cloud", tags: ["Cloud", "ML"] },
+    { id: "c_gcp_adv_ml", title: "Advance ML on GCP", issuer: "Google Cloud", tags: ["Cloud", "Advanced ML"] },
+    { id: "c_duke_mlops", title: "MLOps Specialization", issuer: "Duke University", tags: ["MLOps"] },
+    { id: "c_duke_cloud", title: "Building Cloud Computing Solutions at Scale", issuer: "Duke University", tags: ["Cloud", "Scale"] },
+    // --- Core Systems, Architecture & Web3 ---
+    { id: "c_meta_db", title: "Meta Database Engineer", issuer: "Meta", tags: ["Systems", "Database"] },
+    { id: "c_meta_fe", title: "Meta Front-End Developer", issuer: "Meta", tags: ["Systems", "Frontend"] },
+    { id: "c_meta_rn", title: "React Native", issuer: "Meta", tags: ["Systems", "Mobile"] },
+    { id: "c_ucsd_dsa", title: "Data Structures and Algorithms", issuer: "UC San Diego", tags: ["Core CS"] },
+    { id: "c_alberta_arch", title: "Software Design and Architecture", issuer: "University of Alberta", tags: ["Architecture"] },
+    { id: "c_duke_oop", title: "Object Oriented Programming in Java", issuer: "Duke University & UCSD", tags: ["Core CS"] },
+    { id: "c_suny_web3", title: "Blockchain", issuer: "SUNY", tags: ["Web3", "Blockchain"] },
+    // --- Uncertified Advanced Learning ---
+    { id: "c_algo_princeton", title: "Algorithms (Part I, Part II & Analysis)", issuer: "Princeton University", tags: ["Core CS", "Audited"] },
+    // --- Legacy & Honors ---
+    { id: "c_scwcd", title: "SCWCD (100% Score)", issuer: "Sun Microsystems", tags: ["Java", "Perfect Score"] },
+    { id: "c_scjp", title: "SCJP (90% Score)", issuer: "Sun Microsystems", tags: ["Java"] },
+    { id: "c_gate", title: "GATE 2010 (97.72 Percentile)", issuer: "Govt. of India", tags: ["Top 1%", "CS"] },
+    { id: "c_tcs_ilp", title: "TCS ILP Topper", issuer: "Tata Consultancy Services", tags: ["Honors"] }
+  ],
+  experienceTimeline: [
+    {
+      id: "exp_agnity",
+      role: "Technical Lead",
+      company: "Agnity Inc",
+      description: "Implemented complex Diameter SH interfaces (3GPP Specification #: 29.329) for Communication Application Servers, enabling essential service provider network functions for global telecommunications."
+    },
+    {
+      id: "exp_phenom",
+      role: "Product Development Engineer II",
+      company: "Phenom People / Microsoft",
+      description: "Optimized the Microsoft Careers platform by diagnosing JVM heap dumps, stack traces, and resolving MongoDB performance bottlenecks to handle peak summer applicant loads."
+    },
+    {
+      id: "exp_citi",
+      role: "Enterprise Systems Engineer",
+      company: "Citi Bank (via IRIS Software)",
+      description: "Engineered high-throughput architecture for Citi Risk Commercial. Seamlessly handled transaction and risk processing for millions of clients, establishing a foundation capable of Web3 mainnet scale."
+    },
+    {
+      id: "exp_morgan_stanley",
+      role: "Senior Java Developer",
+      company: "Morgan Stanley (via Sapient)",
+      description: "Developed and optimized mission-critical enterprise infrastructure, ensuring absolute reliability for legacy financial systems. Created and prioritized agile tasks and supplied critical production support."
+    },
+    {
+      id: "exp_panasonic",
+      role: "Senior Java Developer",
+      company: "Panasonic HDVC (via Impressico)",
+      description: "Created microservices on Spring Boot for User Management and Licensing of Panasonic HDVC. Implemented Google Memcached and localized RivitTV.com."
+    },
+    {
+      id: "exp_passport_seva",
+      role: "Systems Engineer",
+      company: "Passport Seva Project (via TCS)",
+      description: "Contributed to massive-scale, highly secure digital infrastructure for the Government of India across all Regional Passport Offices. Developed cross-platform applications and managed database operations."
+    }
+  ],
+  projectMatrix: [
+    {
+      id: "proj_depin",
+      title: "DePIN-Agent-Economy",
+      status: "Production",
+      techStack: ["Rust", "Solidity", "Arbitrum Stylus", "zkML"],
+      architectureSummary: "Architected a decentralized physical infrastructure network integrating zkML verification. Led the engineering effort to achieve sub-150ms verification times for enterprise blockchain solutions.",
+      media: { fallback: "/assets/projects/depin.jpg" }
+    },
+    {
+      id: "proj_hft",
+      title: "ultra-low-latency-hft-engine",
+      status: "Production",
+      techStack: ["C++20", "DPDK", "TensorRT", "Lock-free SPSC"],
+      architectureSummary: "Directed the development of a zero-copy High-Frequency Trading execution engine. Designed lock-free structures leveraging kernel-bypass networking to deliver microsecond-scale latency.",
+      media: { fallback: "/assets/projects/hft.jpg" }
+    },
+    {
+      id: "proj_hybrid_hft",
+      title: "hybrid-ai-hft-engine & drl-stock-trading-app",
+      status: "Production",
+      techStack: ["Rust", "Java 22", "Python", "Aeron IPC"],
+      architectureSummary: "Spearheaded an enterprise-grade stock trading platform utilizing Deep Reinforcement Learning. Implemented a robust Rust/Aeron IPC backbone to ensure resilient, real-time market data processing.",
+      media: { fallback: "/assets/projects/hybrid_hft.jpg" }
+    },
+    {
+      id: "proj_swarm",
+      title: "enterprise-agent-swarm",
+      status: "Production",
+      techStack: ["Java 21", "Spring AI", "Virtual Threads"],
+      architectureSummary: "Engineered a highly concurrent, multi-agent microservice architecture. Delivered a scalable, self-healing communication graph and advanced RAG pipelines for fortune-500 enterprise deployment.",
+      media: { fallback: "/assets/projects/swarm.jpg" }
+    },
+    {
+      id: "proj_job_apply",
+      title: "multi-agent-job-apply-eu",
+      status: "Production",
+      techStack: ["Python", "CrewAI", "Selenium"],
+      architectureSummary: "Designed an autonomous AI swarm framework to streamline human resource acquisition and compliance screening, optimizing enterprise recruitment pipelines.",
+      media: { fallback: "/assets/projects/job_apply.jpg" }
+    },
+    {
+      id: "proj_dashboard",
+      title: "ai-studio-dashboard",
+      status: "Production",
+      techStack: ["React", "Vite", "Zustand", "LangGraph"],
+      architectureSummary: "Built an executive visualization dashboard for monitoring complex AI state machines. Focused on real-time observability and robust UX engineering.",
+      media: { fallback: "/assets/projects/dashboard.jpg" }
+    },
+    {
+      id: "proj_parkour",
+      title: "Humanoid Parkour- apex",
+      status: "WIP",
+      techStack: ["C++", "Reinforcement Learning", "Physics Engine"],
+      architectureSummary: "Leading research and development in physical simulation, training humanoid models using advanced Deep Reinforcement Learning.",
+      media: { fallback: "/assets/projects/parkour.jpg" }
+    },
+    {
+      id: "proj_portfolio",
+      title: "elite-dev-portfolio",
+      status: "Production",
+      techStack: ["Astro", "React Three Fiber", "Tailwind"],
+      architectureSummary: "A comprehensive digital presentation of a decade-long software engineering career. Features config-driven content and a robust WebGL-powered infrastructure.",
+      media: { fallback: "/assets/projects/elite_dev_portfolio.jpg", video: "/assets/projects/elite_dev_portfolio.mp4" }
+    },
+    {
+      id: "proj_ats_ares",
+      title: "ats-ares-swap-engine",
+      status: "Production",
+      techStack: ["Java", "Financial Engineering", "Trading"],
+      architectureSummary: "Developed the Automated Reset, Rebalance, and Roll Engine for Swaps (ATS ARES) to close EOD positions and rebook trades seamlessly for institutional clients.",
+      media: { fallback: "/assets/projects/dashboard.jpg" }
+    },
+    {
+      id: "proj_gameloft",
+      title: "ball-breaker-physics",
+      status: "Production",
+      techStack: ["Java Swing", "Physics Engine", "Game Dev"],
+      architectureSummary: "Engineered a robust physics-based 2D game from scratch. The architectural design and performance optimizations directly resulted in an engineering job offer from Gameloft.",
+      media: { fallback: "/assets/projects/parkour.jpg" }
+    }
+  ],
+  skills: [
+    { id: "cpp", name: "C++20", category: "Language" },
+    { id: "rust", name: "Rust", category: "Language" },
+    { id: "python", name: "Python", category: "Language" },
+    { id: "java", name: "Java 21/22", category: "Language" },
+    { id: "hft", name: "High-Frequency Trading", category: "Domain" },
+    { id: "zkml", name: "zkML", category: "Domain" },
+    { id: "ai_swarm", name: "AI Swarms", category: "Domain" },
+    { id: "react", name: "React 19", category: "Frontend" },
+    { id: "threejs", name: "WebGPU / Three.js", category: "Frontend" },
+    { id: "astro", name: "Astro", category: "Frontend" }
+  ]
+};

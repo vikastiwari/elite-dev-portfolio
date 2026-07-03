@@ -70,78 +70,62 @@ export const PORTFOLIO_CONFIG = {
     }
   ],
   certificationGraph: [
-    {
-      id: "cert_aws_ml",
-      title: "AWS Certified Machine Learning – Specialty",
-      issuer: "Amazon Web Services",
-      date: "2025-10-12",
-      tags: ["Cloud", "AI", "Infrastructure"]
-    },
-    {
-      id: "cert_princeton_algos",
-      title: "Algorithms, Part I & II",
-      issuer: "Princeton University",
-      date: "2024-05-10",
-      tags: ["Algorithms", "Data Structures"]
-    },
-    {
-      id: "cert_deeplearning",
-      title: "Deep Learning Specialization",
-      issuer: "DeepLearning.AI",
-      date: "2023-11-20",
-      tags: ["AI", "Neural Networks"]
-    },
-    {
-      id: "cert_imperial_math",
-      title: "Mathematics for Machine Learning",
-      issuer: "Imperial College London",
-      date: "2023-08-15",
-      tags: ["AI", "Math"]
-    },
-    {
-      id: "cert_meta_db",
-      title: "Meta Database Engineer",
-      issuer: "Meta",
-      date: "2023-12-01",
-      tags: ["Database", "Infrastructure"]
-    },
-    {
-      id: "cert_duke_mlops",
-      title: "MLOps Specialization",
-      issuer: "Duke University",
-      date: "2024-02-15",
-      tags: ["AI", "MLOps"]
-    },
-    {
-      id: "cert_scwcd",
-      title: "SCWCD (100% Score)",
-      issuer: "Sun Microsystems",
-      date: "Legacy",
-      tags: ["Java", "Enterprise", "Perfect Score"]
-    },
-    {
-      id: "cert_scjp",
-      title: "SCJP (90% Score)",
-      issuer: "Sun Microsystems",
-      date: "Legacy",
-      tags: ["Java", "Core", "Foundations"]
-    },
-    {
-      id: "cert_gate",
-      title: "GATE 2010 (97.72 Percentile)",
-      issuer: "Govt. of India",
-      date: "2010",
-      tags: ["Top 1%", "Computer Science"]
-    },
-    {
-      id: "cert_tcs_ilp",
-      title: "TCS ILP Topper",
-      issuer: "Tata Consultancy Services",
-      date: "Legacy",
-      tags: ["Top 1%", "Corporate Training"]
-    }
-    // Note: Plus 37 additional verified Coursera certifications in AI/ML & Systems.
+    // --- AI, ML & Data Science ---
+    { id: "c_dl", title: "Deep Learning Specialization", issuer: "DeepLearning.AI", tags: ["AI", "Neural Networks", "Core"] },
+    { id: "c_rl", title: "Reinforcement Learning Specialization", issuer: "Multiple Partners", tags: ["AI", "RL"] },
+    { id: "c_math_ml", title: "Mathematics for Machine Learning", issuer: "Imperial College London", tags: ["AI", "Math"] },
+    { id: "c_nlp", title: "Natural Language Processing", issuer: "DeepLearning.AI", tags: ["AI", "NLP"] },
+    { id: "c_ml_alberta", title: "Machine Learning: Algorithms in the Real World", issuer: "Alberta Machine Intelligence Institute", tags: ["ML"] },
+    { id: "c_ml_uw", title: "Machine Learning", issuer: "University of Washington", tags: ["ML"] },
+    { id: "c_tf2", title: "TensorFlow 2", issuer: "Imperial College London", tags: ["ML", "Frameworks"] },
+    { id: "c_ibm_ml", title: "IBM Machine Learning", issuer: "IBM", tags: ["ML"] },
+    { id: "c_ms_ai_ml", title: "MS AI and ML Engineering", issuer: "Microsoft", tags: ["AI", "Engineering"] },
+    { id: "c_google_ai_pro", title: "Google AI Professional Certificate", issuer: "Google", tags: ["AI", "Professional"] },
+    { id: "c_google_ai_ess", title: "Google AI Essentials", issuer: "Google", tags: ["AI", "Foundations"] },
+
+    // --- Generative AI & LLMs ---
+    { id: "c_genai_ldr", title: "Generative AI Leader", issuer: "Google", tags: ["GenAI", "Leadership"] },
+    { id: "c_genai_bedrock", title: "AWS GenAI & AI Agents with Amazon Bedrock", issuer: "AWS", tags: ["GenAI", "Agents"] },
+    { id: "c_ms_genai", title: "MS Generative AI", issuer: "Microsoft", tags: ["GenAI"] },
+    { id: "c_ms_agents", title: "MS AI Agents", issuer: "Microsoft", tags: ["AI Agents"] },
+    { id: "c_ibm_genai_swe", title: "Generative AI for Software Developers", issuer: "IBM", tags: ["GenAI", "Development"] },
+    { id: "c_ibm_genai_de", title: "Generative AI for Data Engineers", issuer: "IBM", tags: ["GenAI", "Data"] },
+    { id: "c_ibm_genai_ds", title: "Generative AI for Data Scientists", issuer: "IBM", tags: ["GenAI", "Data"] },
+    { id: "c_ibm_genai_da", title: "Generative AI for Data Analysts", issuer: "IBM", tags: ["GenAI", "Data"] },
+    { id: "c_ibm_genai_sec", title: "Generative AI for Cybersecurity", issuer: "IBM", tags: ["GenAI", "Security"] },
+    { id: "c_ibm_genai_fun", title: "Generative AI Fundamentals", issuer: "IBM", tags: ["GenAI"] },
+    { id: "c_agentic_ldr", title: "Agentic AI and AI Agents for Leaders", issuer: "Multiple Partners", tags: ["AI Agents"] },
+    { id: "c_genai_design", title: "Generative AI as a Learning Design Partner", issuer: "Multiple Partners", tags: ["GenAI"] },
+
+    // --- Cloud & MLOps ---
+    { id: "c_aws_sa", title: "AWS Cloud Solutions Architect", issuer: "AWS", tags: ["Cloud", "Architecture"] },
+    { id: "c_aws_tc", title: "AWS Cloud Technology Consultant", issuer: "AWS", tags: ["Cloud", "Consulting"] },
+    { id: "c_aws_ml", title: "AWS Certified Machine Learning – Specialty", issuer: "AWS", tags: ["Cloud", "ML"] },
+    { id: "c_gcp_ml_eng", title: "Preparing for Google Cloud Cert: ML Engineer", issuer: "Google Cloud", tags: ["Cloud", "ML"] },
+    { id: "c_gcp_ml", title: "Machine Learning on Google Cloud", issuer: "Google Cloud", tags: ["Cloud", "ML"] },
+    { id: "c_gcp_adv_ml", title: "Advance ML on GCP", issuer: "Google Cloud", tags: ["Cloud", "Advanced ML"] },
+    { id: "c_duke_mlops", title: "MLOps Specialization", issuer: "Duke University", tags: ["MLOps"] },
+    { id: "c_duke_cloud", title: "Building Cloud Computing Solutions at Scale", issuer: "Duke University", tags: ["Cloud", "Scale"] },
+
+    // --- Core Systems, Architecture & Web3 ---
+    { id: "c_meta_db", title: "Meta Database Engineer", issuer: "Meta", tags: ["Systems", "Database"] },
+    { id: "c_meta_fe", title: "Meta Front-End Developer", issuer: "Meta", tags: ["Systems", "Frontend"] },
+    { id: "c_meta_rn", title: "React Native", issuer: "Meta", tags: ["Systems", "Mobile"] },
+    { id: "c_ucsd_dsa", title: "Data Structures and Algorithms", issuer: "UC San Diego", tags: ["Core CS"] },
+    { id: "c_alberta_arch", title: "Software Design and Architecture", issuer: "University of Alberta", tags: ["Architecture"] },
+    { id: "c_duke_oop", title: "Object Oriented Programming in Java", issuer: "Duke University & UCSD", tags: ["Core CS"] },
+    { id: "c_suny_web3", title: "Blockchain", issuer: "SUNY", tags: ["Web3", "Blockchain"] },
+    
+    // --- Uncertified Advanced Learning ---
+    { id: "c_algo_princeton", title: "Algorithms (Part I, Part II & Analysis)", issuer: "Princeton University", tags: ["Core CS", "Audited"] },
+
+    // --- Legacy & Honors ---
+    { id: "c_scwcd", title: "SCWCD (100% Score)", issuer: "Sun Microsystems", tags: ["Java", "Perfect Score"] },
+    { id: "c_scjp", title: "SCJP (90% Score)", issuer: "Sun Microsystems", tags: ["Java"] },
+    { id: "c_gate", title: "GATE 2010 (97.72 Percentile)", issuer: "Govt. of India", tags: ["Top 1%", "CS"] },
+    { id: "c_tcs_ilp", title: "TCS ILP Topper", issuer: "Tata Consultancy Services", tags: ["Honors"] }
   ],
+
   experienceTimeline: [
     {
       id: "exp_agnity",
@@ -158,28 +142,29 @@ export const PORTFOLIO_CONFIG = {
     {
       id: "exp_citi",
       role: "Enterprise Systems Engineer",
-      company: "Citi Bank",
+      company: "Citi Bank (via IRIS Software)",
       description: "Engineered high-throughput architecture for Citi Risk Commercial. Seamlessly handled transaction and risk processing for millions of clients, establishing a foundation capable of Web3 mainnet scale."
     },
     {
       id: "exp_morgan_stanley",
-      role: "Infrastructure Engineer",
-      company: "Morgan Stanley",
-      description: "Developed and optimized mission-critical enterprise infrastructure, ensuring absolute reliability for legacy financial systems."
-    },
-    {
-      id: "exp_passport_seva",
-      role: "Core Developer",
-      company: "Passport Seva Project (Govt. of India)",
-      description: "Contributed to massive-scale, highly secure digital infrastructure for the Government of India."
+      role: "Senior Java Developer",
+      company: "Morgan Stanley (via Sapient)",
+      description: "Developed and optimized mission-critical enterprise infrastructure, ensuring absolute reliability for legacy financial systems. Created and prioritized agile tasks and supplied critical production support."
     },
     {
       id: "exp_panasonic",
-      role: "Software Developer",
-      company: "Panasonic",
-      description: "Delivered scalable enterprise software solutions and hardware-software integrations."
+      role: "Senior Java Developer",
+      company: "Panasonic HDVC (via Impressico)",
+      description: "Created microservices on Spring Boot for User Management and Licensing of Panasonic HDVC. Implemented Google Memcached and localized RivitTV.com."
+    },
+    {
+      id: "exp_passport_seva",
+      role: "Systems Engineer",
+      company: "Passport Seva Project (via TCS)",
+      description: "Contributed to massive-scale, highly secure digital infrastructure for the Government of India across all Regional Passport Offices. Developed cross-platform applications and managed database operations."
     }
   ],
+
   projectMatrix: [
     {
       id: "proj_depin",
