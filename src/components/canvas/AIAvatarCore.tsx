@@ -16,9 +16,21 @@ export default function AIAvatarCore() {
 
   const [jawBone, setJawBone] = useState<THREE.Bone | null>(null);
   const [avatarMaterials, setAvatarMaterials] = useState<THREE.Material[]>([]);
+  
+  // Track global mouse position regardless of canvas bounds
+  const globalMouse = useRef({ x: 0, y: 0 });
+  const lipLightRef = useRef<THREE.PointLight | null>(null);
 
   useEffect(() => {
-    // Find the head and neck bones dynamically (works for Mixamo/Xbot)
+    const handleMouseMove = (e: MouseEvent) => {
+      globalMouse.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      globalMouse.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  useEffect(() => {
     let foundHead = null;
     let foundNeck = null;
     let foundJaw = null;
@@ -28,26 +40,29 @@ export default function AIAvatarCore() {
       if (child.isBone) {
         if (child.name.toLowerCase().includes('head')) foundHead = child;
         if (child.name.toLowerCase().includes('neck')) foundNeck = child;
-        if (child.name.toLowerCase().includes('jaw')) foundJaw = child;
+        if (child.name.toLowerCase().includes('jaw')) {
+            foundJaw = child;
+            // Attach a neon light directly to the jaw bone for the lips!
+            if (!lipLightRef.current) {
+                const pl = new THREE.PointLight(0xff00ff, 0, 1.5);
+                pl.position.set(0, 0.05, 0.1); // Slightly forward to illuminate lips
+                child.add(pl);
+                lipLightRef.current = pl;
+            }
+        }
       }
       
-      // Make the materials look cyberpunk/holographic safely
       if (child.isMesh && child.material) {
-        // Must clone to avoid modifying the cached GLTF material globally
         child.material = child.material.clone();
-        
-        // Enhance the existing material instead of replacing it
         child.material.transparent = true;
-        child.material.opacity = 0.95; // More opaque for a solid look
+        child.material.opacity = 0.95;
         
-        // Give it a cool cyan base with a purple emissive glow
         if (child.material.color) child.material.color.setHex(0x06b6d4);
         if (child.material.emissive) {
             child.material.emissive.setHex(0x8b5cf6);
             child.material.emissiveIntensity = 0.5;
         }
         
-        // Set wireframe to false for a solid 3D look
         child.material.wireframe = false;
         mats.push(child.material);
       }
@@ -63,7 +78,6 @@ export default function AIAvatarCore() {
     if (!group.current) return;
     const time = state.clock.elapsedTime;
 
-    // Audio Reactivity
     const freqData = audioEngine.getFrequencyData();
     let audioForce = 0;
     if (freqData) {
@@ -75,41 +89,48 @@ export default function AIAvatarCore() {
       audioForce = (sum / limit) / 255.0; // 0 to 1
     }
 
-    // Dynamic Hover & Bop
+    // Dynamic Hover & Aggressive Pulse (Scaling)
     const bop = audioForce * 0.15;
     group.current.position.y = -2.5 + Math.sin(time * 2) * 0.05 + bop;
+    group.current.scale.setScalar(1.2 + audioForce * 0.25); // Aggressive scaling pulse
     
-    // Pulse Emissive Color based on Audio (Colorful beat!)
+    // Colorful Cyberpunk Rainbow cycling!
+    const hue = (time * 0.2) % 1;
     avatarMaterials.forEach((mat: any) => {
+        if (mat.emissive) {
+            mat.emissive.setHSL(hue, 1.0, 0.6);
+        }
         if (mat.emissiveIntensity !== undefined) {
-            mat.emissiveIntensity = 0.4 + (audioForce * 2.0); // Glows brightly on the beat!
+            mat.emissiveIntensity = 0.5 + (audioForce * 3.5); // Very bright aggressive glow on beat
         }
     });
 
-    // 1. Digital Twin Cursor Tracking & Lip Sync
-    if (neckBone && headBone) {
-      // Amplified cursor tracking (X/Y follow)
-      const targetX = -mouse.y * 1.5;
-      const targetY = mouse.x * 2.0;
-      
-      // Robot nods to the beat!
-      const nodAngle = audioForce * 0.3;
+    // Animate the neon lip light
+    if (lipLightRef.current) {
+        lipLightRef.current.intensity = audioForce * 8.0; // Very bright flash on audio
+        lipLightRef.current.color.setHSL((hue + 0.5) % 1, 1.0, 0.5); // Complementary color to the body
+    }
 
-      neckBone.rotation.x = THREE.MathUtils.lerp(neckBone.rotation.x, targetX * 0.4 + nodAngle, 0.1);
-      neckBone.rotation.y = THREE.MathUtils.lerp(neckBone.rotation.y, targetY * 0.4, 0.1);
+    // 1. Digital Twin Cursor Tracking (Global Mouse) & Lip Sync
+    if (neckBone && headBone) {
+      const targetX = -globalMouse.current.y * 1.5;
+      const targetY = globalMouse.current.x * 2.0;
       
-      headBone.rotation.x = THREE.MathUtils.lerp(headBone.rotation.x, targetX * 0.6 + nodAngle, 0.1);
-      headBone.rotation.y = THREE.MathUtils.lerp(headBone.rotation.y, targetY * 0.6, 0.1);
+      const nodAngle = audioForce * 0.4;
+
+      neckBone.rotation.x = THREE.MathUtils.lerp(neckBone.rotation.x, targetX * 0.4 + nodAngle, 0.15);
+      neckBone.rotation.y = THREE.MathUtils.lerp(neckBone.rotation.y, targetY * 0.4, 0.15);
       
-      // Lip sync / Jaw movement
+      headBone.rotation.x = THREE.MathUtils.lerp(headBone.rotation.x, targetX * 0.6 + nodAngle, 0.15);
+      headBone.rotation.y = THREE.MathUtils.lerp(headBone.rotation.y, targetY * 0.6, 0.15);
+      
       if (jawBone) {
-          // Open jaw based on audio force
-          jawBone.rotation.x = THREE.MathUtils.lerp(jawBone.rotation.x, audioForce * 0.5, 0.2);
+          // Open jaw dramatically based on audio force for lip sync
+          jawBone.rotation.x = THREE.MathUtils.lerp(jawBone.rotation.x, audioForce * 0.8, 0.25);
       }
     } else {
-      // Fallback: rotate the whole body if bones aren't found, tracking mouse aggressively
-      group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, mouse.x * 1.5, 0.1);
-      group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, -mouse.y * 0.5, 0.1);
+      group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, globalMouse.current.x * 1.5, 0.15);
+      group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, -globalMouse.current.y * 0.5, 0.15);
     }
   });
 
