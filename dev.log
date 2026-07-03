@@ -18,3 +18,4 @@ Run `astro dev stop` to stop it, or use `astro dev --force` to replace it.
 04:17:38 [vite] [vite] program reload
 04:17:54 [vite] [vite] program reload
 04:18:06 [vite] [vite] program reload
+04:22:47 [watch] /src/styles/global.css, /src/components/canvas/ProjectNode.tsx
