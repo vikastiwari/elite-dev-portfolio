@@ -172,7 +172,7 @@ export default function ResumePDF() {
           <Bullet><Text style={styles.boldText}>Ultra-Low-Latency HFT Engine:</Text> Engineered a zero-copy high-frequency trading (HFT) execution engine leveraging C++20 and DPDK kernel-bypass, achieving deterministic microsecond-scale latency.</Bullet>
           <Bullet><Text style={styles.boldText}>Deep Reinforcement Learning (DRL):</Text> Built and deployed a live hybrid-AI paper-trading platform utilizing Proximal Policy Optimization (PPO), Monte Carlo Tree Search (MCTS), and Aeron IPC, augmented by a Gemini-powered LLM sentiment engine.</Bullet>
           <Bullet><Text style={styles.boldText}>Enterprise Agentic Swarms:</Text> Designed a highly concurrent microservice architecture using Java 21 (Virtual Threads), Spring AI, CrewAI, and LangGraph for Fortune-500 scale deployment, optimizing RAG pipelines and LLM Quantization.</Bullet>
-          <Bullet><Text style={styles.boldText}>Continuous Upskilling:</Text> Completed 37+ elite, rigorous certifications (Princeton, Imperial College, Google) to master modern computational mathematics and advanced AI stacks, demonstrating a relentless commitment to lifelong learning.</Bullet>
+          <Bullet><Text style={styles.boldText}>Continuous Upskilling (37+ Coursera Specializations):</Text> Mastered the modern AI stack via elite programs including AWS Cloud Solutions Architect, DeepLearning.AI Deep Learning, IBM Generative AI, and Imperial College Mathematics for Machine Learning. (Full verified list available on vikas-orbital.dev).</Bullet>
         </View>
 
         {/* AGNITY */}
