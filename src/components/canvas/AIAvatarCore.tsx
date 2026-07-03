@@ -10,6 +10,7 @@ export default function AIAvatarCore() {
   const { scene, nodes } = useGLTF('/RobotExpressive.glb') as any;
   const { mouse } = useThree();
   const toggleHackerMode = useStore(state => state.toggleHackerMode);
+  const activeThemeId = useStore(state => state.activeThemeId);
   
   const [headBone, setHeadBone] = useState<THREE.Bone | null>(null);
   const [neckBone, setNeckBone] = useState<THREE.Bone | null>(null);
@@ -63,16 +64,10 @@ export default function AIAvatarCore() {
         
         if (child.material.color) child.material.color.setHex(0x64748b); // Slate grey base
         
-        // Accents based on body parts
-        let emissiveColor = 0x38bdf8; // Default cyan
-        const name = child.name.toLowerCase();
-        if (name.includes('head') || name.includes('eye')) emissiveColor = 0xa855f7; // Purple
-        else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0xf59e0b; // Amber
-        else if (name.includes('leg') || name.includes('foot')) emissiveColor = 0x10b981; // Emerald
-        else if (name.includes('body') || name.includes('spine') || name.includes('torso')) emissiveColor = 0xef4444; // Red
+        // Accents based on body parts - stored in userData for theme updates
+        child.material.userData.partName = child.name.toLowerCase();
         
         if (child.material.emissive) {
-            child.material.emissive.setHex(emissiveColor);
             child.material.emissiveIntensity = 0.5;
         }
         
@@ -86,6 +81,56 @@ export default function AIAvatarCore() {
     setJawBone(foundJaw);
     setAvatarMaterials(mats);
   }, [scene]);
+
+  useEffect(() => {
+    if (avatarMaterials.length === 0) return;
+    
+    avatarMaterials.forEach(mat => {
+        const name = mat.userData.partName || '';
+        let baseColor = 0x64748b; // Slate grey default
+        let emissiveColor = 0x38bdf8; // Cyan default
+        
+        if (activeThemeId === 'cyberpunk') {
+            baseColor = 0x1e293b; // Darker metallic
+            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0x00ff9f; // Neon green eyes
+            else if (name.includes('brow')) emissiveColor = 0xf50057; // Pink brows
+            else if (name.includes('head') || name.includes('face')) emissiveColor = 0x8b5cf6; // Purple face
+            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0x0ea5e9; // Blue torso
+            else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0xf59e0b; // Gold arms
+            else if (name.includes('leg') || name.includes('foot')) emissiveColor = 0xf50057; // Pink legs
+        } else if (activeThemeId === 'matrix') {
+            baseColor = 0x000000; // Black metallic
+            emissiveColor = 0x00ff00; // Matrix green
+            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0xffffff; // White eyes
+            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0x047857; // Dark green body
+        } else if (activeThemeId === 'minimalist') {
+            baseColor = 0xe2e8f0; // Bright silver metallic
+            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0x2563eb; // Blue eyes
+            else if (name.includes('brow')) emissiveColor = 0x0f172a; // Dark brows
+            else if (name.includes('head') || name.includes('face')) emissiveColor = 0x38bdf8; // Light blue face
+            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0xf8fafc; // White torso
+            else emissiveColor = 0x94a3b8; // Grey limbs
+        } else if (activeThemeId === 'deepspace') {
+            baseColor = 0x0f172a; // Midnight blue metallic
+            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0xff007f; // Magenta eyes
+            else if (name.includes('brow')) emissiveColor = 0x00d2ff; // Cyan brows
+            else if (name.includes('head') || name.includes('face')) emissiveColor = 0x6366f1; // Indigo face
+            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0x312e81; // Deep indigo torso
+            else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0x00d2ff; // Cyan arms
+            else if (name.includes('leg') || name.includes('foot')) emissiveColor = 0xff007f; // Magenta legs
+        }
+        
+        if (mat.color) mat.color.setHex(baseColor);
+        if (mat.emissive) mat.emissive.setHex(emissiveColor);
+    });
+    
+    if (lipLightRef.current) {
+        if (activeThemeId === 'cyberpunk') lipLightRef.current.color.setHex(0xf50057);
+        else if (activeThemeId === 'matrix') lipLightRef.current.color.setHex(0x00ff00);
+        else if (activeThemeId === 'minimalist') lipLightRef.current.color.setHex(0x2563eb);
+        else if (activeThemeId === 'deepspace') lipLightRef.current.color.setHex(0xff007f);
+    }
+  }, [activeThemeId, avatarMaterials]);
 
   useFrame((state) => {
     if (!group.current) return;
@@ -116,7 +161,6 @@ export default function AIAvatarCore() {
     // Animate the neon lip light
     if (lipLightRef.current) {
         lipLightRef.current.intensity = audioForce * 8.0; // Very bright flash on audio
-        lipLightRef.current.color.setHSL((hue + 0.5) % 1, 1.0, 0.5); // Complementary color to the body
     }
 
     // 1. Digital Twin Cursor Tracking (Global Mouse) & Lip Sync
