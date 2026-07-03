@@ -100,7 +100,7 @@ export default function AIAvatarCore() {
         
         if (activeThemeId === 'cyberpunk') {
             baseColor = isScreen ? 0x000000 : (isJoint ? 0x334155 : 0x1e293b);
-            if (isScreen) emissiveColor = 0x000000; // Solid black facial features
+            if (isScreen) emissiveColor = 0x00ff9f; // Neon green face screen
             else if (isJoint) emissiveColor = 0x8b5cf6; // Purple joints
             else if (name.includes('head')) emissiveColor = 0xf50057; // Pink head shell
             else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0xf59e0b; // Gold arms
@@ -109,7 +109,7 @@ export default function AIAvatarCore() {
             
         } else if (activeThemeId === 'matrix') {
             baseColor = isScreen ? 0x000000 : (isJoint ? 0x064e3b : 0x022c22);
-            if (isScreen) emissiveColor = 0x000000; // Solid black facial features
+            if (isScreen) emissiveColor = 0xffffff; // Pure white facial screen
             else if (isJoint) emissiveColor = 0x10b981; // Green joints
             else if (name.includes('head')) emissiveColor = 0x22c55e; // Bright green head shell
             else if (name.includes('body') || name.includes('torso')) emissiveColor = 0xeab308; // Yellow torso
@@ -118,8 +118,8 @@ export default function AIAvatarCore() {
             else emissiveColor = 0x00ff00;
             
         } else if (activeThemeId === 'minimalist') {
-            baseColor = isScreen ? 0x000000 : (isJoint ? 0x94a3b8 : 0xffffff);
-            if (isScreen) emissiveColor = 0x000000; // Solid black facial features
+            baseColor = isScreen ? 0x0f172a : (isJoint ? 0x94a3b8 : 0xffffff);
+            if (isScreen) emissiveColor = 0xf59e0b; // Vibrant amber face screen (eyes/brows)
             else if (isJoint) emissiveColor = 0x64748b; // Subtle grey joints
             else if (name.includes('head')) emissiveColor = 0x3b82f6; // Vibrant blue head shell
             else if (name.includes('body') || name.includes('torso')) emissiveColor = 0x8b5cf6; // Vibrant purple torso
@@ -129,7 +129,7 @@ export default function AIAvatarCore() {
             
         } else if (activeThemeId === 'deepspace') {
             baseColor = isScreen ? 0x000000 : (isJoint ? 0x1e1b4b : 0x0f172a);
-            if (isScreen) emissiveColor = 0x000000; // Solid black facial features
+            if (isScreen) emissiveColor = 0xff007f; // Magenta face screen
             else if (isJoint) emissiveColor = 0x4f46e5; // Indigo joints
             else if (name.includes('head')) emissiveColor = 0x6366f1; // Indigo head shell
             else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0x00d2ff; // Cyan arms
