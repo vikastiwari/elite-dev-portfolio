@@ -36,7 +36,7 @@ python3 scripts/add_audio.py
 echo "Deploying to local public assets..."
 cp scripts/output_videos/showcase_final.mp4 public/assets/showcase/
 
-LOCAL_URL="/assets/showcase/showcase_final.mp4"
+LOCAL_URL="/assets/showcase/showcase_final.mp4?v=2"
 
 echo "Local Video URL: $LOCAL_URL"
 

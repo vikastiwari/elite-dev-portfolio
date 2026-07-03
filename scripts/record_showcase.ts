@@ -22,8 +22,14 @@ import path from 'path';
   console.log('Wait for Cinematic Loader (5s)...');
   await page.waitForTimeout(5000);
 
-  console.log('Recording 15 seconds of beautiful orbital UI animation...');
-  await page.waitForTimeout(15000);
+  console.log('Clicking Initialize System...');
+  await page.click('button:has-text("Initialize System")');
+
+  console.log('Wait a moment for transition...');
+  await page.waitForTimeout(2000);
+
+  console.log('Recording 25 seconds of beautiful orbital UI animation...');
+  await page.waitForTimeout(25000);
 
   console.log('Closing context to save video...');
   await context.close();
