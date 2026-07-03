@@ -16,8 +16,8 @@ import path from 'path';
 
   const page = await context.newPage();
   
-  console.log('Navigating to local portfolio...');
-  await page.goto('http://localhost:4321');
+  console.log('Navigating to local portfolio with cinematic auto-tour...');
+  await page.goto('http://localhost:4321/?cinematic=true');
   
   console.log('Recording 25 seconds of beautiful orbital UI animation...');
   await page.waitForTimeout(25000);
