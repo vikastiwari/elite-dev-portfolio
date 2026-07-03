@@ -47,37 +47,23 @@ const meshColor = isLight ? '#94a3b8' : activeTheme.primary;
 
 <Layout title={PORTFOLIO_CONFIG.globalMetadata.siteName} data-theme={activeThemeId}>
   <!-- Theme Injection -->
-  <style is:global define:vars={{
-    bgPrimary: activeTheme.background,
-    primary: activeTheme.primary,
-    secondary: activeTheme.surface,
-    accent: activeTheme.accent,
-    btnBgInit,
-    btnTextInit,
-    textPrimary,
-    textSecondary,
-    textMuted,
-    glassBg,
-    glassBorder,
-    glassCardBg,
-    meshColor
-  }}>
+  <style is:inline set:html={`
     :root {
-      --bg-primary: var(--bgPrimary);
-      --color-primary: var(--primary);
-      --color-secondary: var(--secondary);
-      --color-accent: var(--accent);
-      --btn-bg: var(--btnBgInit);
-      --btn-text: var(--btnTextInit);
-      --text-primary: var(--textPrimary);
-      --text-secondary: var(--textSecondary);
-      --text-muted: var(--textMuted);
-      --glass-bg: var(--glassBg);
-      --glass-border: var(--glassBorder);
-      --glass-card-bg: var(--glassCardBg);
-      --mesh-color: var(--meshColor);
+      --bg-primary: ${activeTheme.background};
+      --color-primary: ${activeTheme.primary};
+      --color-secondary: ${activeTheme.surface};
+      --color-accent: ${activeTheme.accent};
+      --btn-bg: ${btnBgInit};
+      --btn-text: ${btnTextInit};
+      --text-primary: ${textPrimary};
+      --text-secondary: ${textSecondary};
+      --text-muted: ${textMuted};
+      --glass-bg: ${glassBg};
+      --glass-border: ${glassBorder};
+      --glass-card-bg: ${glassCardBg};
+      --mesh-color: ${meshColor};
     }
-  </style>
+  `} />
 
   <!-- Background Mesh -->
   <div class="bg-mesh pointer-events-none">
