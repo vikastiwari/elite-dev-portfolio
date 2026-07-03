@@ -136,6 +136,18 @@ export const PORTFOLIO_CONFIG = {
   ],
   experienceTimeline: [
     {
+      id: "exp_agnity",
+      role: "Technical Lead",
+      company: "Agnity Inc",
+      description: "Implemented complex Diameter SH interfaces (3GPP Specification #: 29.329) for Communication Application Servers, enabling essential service provider network functions for global telecommunications."
+    },
+    {
+      id: "exp_phenom",
+      role: "Product Development Engineer II",
+      company: "Phenom People / Microsoft",
+      description: "Optimized the Microsoft Careers platform by diagnosing JVM heap dumps, stack traces, and resolving MongoDB performance bottlenecks to handle peak summer applicant loads."
+    },
+    {
       id: "exp_citi",
       role: "Enterprise Systems Engineer",
       company: "Citi Bank",
@@ -225,6 +237,22 @@ export const PORTFOLIO_CONFIG = {
       techStack: ["Astro", "React Three Fiber", "Tailwind"],
       architectureSummary: "A comprehensive digital presentation of a decade-long software engineering career. Features config-driven content and a robust WebGL-powered infrastructure.",
       media: { fallback: "/assets/projects/elite_dev_portfolio.jpg", video: "/assets/projects/elite_dev_portfolio.mp4" }
+    },
+    {
+      id: "proj_ats_ares",
+      title: "ats-ares-swap-engine",
+      status: "Production",
+      techStack: ["Java", "Financial Engineering", "Trading"],
+      architectureSummary: "Developed the Automated Reset, Rebalance, and Roll Engine for Swaps (ATS ARES) to close EOD positions and rebook trades seamlessly for institutional clients.",
+      media: { fallback: "/assets/projects/dashboard.jpg" }
+    },
+    {
+      id: "proj_gameloft",
+      title: "ball-breaker-physics",
+      status: "Production",
+      techStack: ["Java Swing", "Physics Engine", "Game Dev"],
+      architectureSummary: "Engineered a robust physics-based 2D game from scratch. The architectural design and performance optimizations directly resulted in an engineering job offer from Gameloft.",
+      media: { fallback: "/assets/projects/parkour.jpg" }
     }
   ],
   skills: [
