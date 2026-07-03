@@ -17,21 +17,8 @@ import path from 'path';
   const page = await context.newPage();
   
   console.log('Navigating to local portfolio...');
-  await page.goto('http://localhost:4321', { waitUntil: 'networkidle' });
+  await page.goto('http://localhost:4321');
   
-  console.log('Forcefully removing Cinematic Loader for headless recording...');
-  await page.waitForTimeout(2000); // Wait for DOM to render it
-  try {
-    await page.evaluate(() => {
-      const loader = document.querySelector('[data-testid="cinematic-loader"]');
-      if (loader) {
-        loader.remove();
-      }
-    });
-  } catch (e) {
-    console.log('Evaluation error (ignoring):', e);
-  }
-
   console.log('Recording 25 seconds of beautiful orbital UI animation...');
   await page.waitForTimeout(25000);
 
