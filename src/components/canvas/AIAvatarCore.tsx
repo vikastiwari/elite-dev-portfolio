@@ -55,12 +55,16 @@ export default function AIAvatarCore() {
       if (child.isMesh && child.material) {
         child.material = child.material.clone();
         child.material.transparent = true;
-        child.material.opacity = 0.95;
+        child.material.opacity = 1.0;
         
-        if (child.material.color) child.material.color.setHex(0x06b6d4);
+        // Give each mesh a unique hue offset for different body part colors
+        const offset = Math.random();
+        child.material.userData.hueOffset = offset;
+        
+        if (child.material.color) child.material.color.setHex(0xffffff);
         if (child.material.emissive) {
-            child.material.emissive.setHex(0x8b5cf6);
-            child.material.emissiveIntensity = 0.5;
+            child.material.emissive.setHSL(offset, 1.0, 0.7);
+            child.material.emissiveIntensity = 1.2;
         }
         
         child.material.wireframe = false;
@@ -98,10 +102,11 @@ export default function AIAvatarCore() {
     const hue = (time * 0.2) % 1;
     avatarMaterials.forEach((mat: any) => {
         if (mat.emissive) {
-            mat.emissive.setHSL(hue, 1.0, 0.6);
+            const offset = mat.userData.hueOffset || 0;
+            mat.emissive.setHSL((hue + offset) % 1, 1.0, 0.7);
         }
         if (mat.emissiveIntensity !== undefined) {
-            mat.emissiveIntensity = 0.5 + (audioForce * 3.5); // Very bright aggressive glow on beat
+            mat.emissiveIntensity = 1.2 + (audioForce * 4.0); // Very bright aggressive glow on beat
         }
     });
 
