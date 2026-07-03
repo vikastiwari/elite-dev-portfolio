@@ -13,11 +13,9 @@ function VideoMaterial({ url }: { url: string }) {
   return <meshBasicMaterial map={texture} toneMapped={false} />;
 }
 
-function FallbackMaterial({ url, theme, isLight }: { url: string, theme: any, isLight: boolean }) {
-  const texture = useTexture(url);
+function FallbackMaterial({ theme, isLight }: { theme: any, isLight: boolean }) {
   return (
     <meshPhysicalMaterial 
-      map={texture}
       color={isLight ? '#ffffff' : theme.primary} 
       emissive={isLight ? '#ffffff' : '#000000'}
       emissiveIntensity={isLight ? 0.2 : 0}
@@ -74,11 +72,11 @@ export default function ProjectNode({ project, initialPosition, theme, isLight }
         {/* Use a Box instead of Sphere for better video aspect ratio mapping */}
         <boxGeometry args={[1.6, 0.9, 0.2]} />
         
-        <Suspense fallback={<FallbackMaterial url={project.media.fallback} theme={theme} isLight={isLight} />}>
+        <Suspense fallback={<FallbackMaterial theme={theme} isLight={isLight} />}>
           {hovered && project.media.video ? (
             <VideoMaterial url={project.media.video} />
           ) : (
-            <FallbackMaterial url={project.media.fallback} theme={theme} isLight={isLight} />
+            <FallbackMaterial theme={theme} isLight={isLight} />
           )}
         </Suspense>
         
