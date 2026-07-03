@@ -18,7 +18,7 @@ interface PortfolioState {
 }
 
 export const useStore = create<PortfolioState>((set) => ({
-  themeIndex: 0,
+  themeIndex: 1,
   isLoaderDismissed: false,
   activeProject: null,
   isHackerMode: false,
