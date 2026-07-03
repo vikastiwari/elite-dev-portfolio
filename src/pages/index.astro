@@ -35,17 +35,32 @@ if (activeThemeId === 'minimalist') {
   btnBgInit = activeTheme.accent;
   btnTextInit = '#ffffff';
 }
+const isLight = activeTheme.background.toLowerCase() === '#ffffff';
+const textPrimary = isLight ? '#0f172a' : '#ffffff';
+const textSecondary = isLight ? '#334155' : '#cbd5e1';
+const textMuted = isLight ? '#64748b' : '#94a3b8';
+const glassBg = isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.03)';
+const glassBorder = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.05)';
+const glassCardBg = isLight ? 'rgba(255,255,255,0.6)' : 'rgba(17,24,39,0.6)';
+const meshColor = isLight ? '#94a3b8' : activeTheme.primary;
 ---
 
 <Layout title={PORTFOLIO_CONFIG.globalMetadata.siteName} data-theme={activeThemeId}>
   <!-- Theme Injection -->
-  <style define:vars={{
+  <style is:global define:vars={{
     bgPrimary: activeTheme.background,
     primary: activeTheme.primary,
     secondary: activeTheme.surface,
     accent: activeTheme.accent,
     btnBgInit,
-    btnTextInit
+    btnTextInit,
+    textPrimary,
+    textSecondary,
+    textMuted,
+    glassBg,
+    glassBorder,
+    glassCardBg,
+    meshColor
   }}>
     :root {
       --bg-primary: var(--bgPrimary);
@@ -54,6 +69,13 @@ if (activeThemeId === 'minimalist') {
       --color-accent: var(--accent);
       --btn-bg: var(--btnBgInit);
       --btn-text: var(--btnTextInit);
+      --text-primary: var(--textPrimary);
+      --text-secondary: var(--textSecondary);
+      --text-muted: var(--textMuted);
+      --glass-bg: var(--glassBg);
+      --glass-border: var(--glassBorder);
+      --glass-card-bg: var(--glassCardBg);
+      --mesh-color: var(--meshColor);
     }
   </style>
 
