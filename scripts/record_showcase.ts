@@ -3,7 +3,16 @@ import path from 'path';
 
 (async () => {
   console.log('Launching Playwright Cinematographer...');
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ 
+    headless: true,
+    args: [
+      '--use-gl=egl',
+      '--use-angle=swiftshader',
+      '--ignore-gpu-blocklist',
+      '--enable-webgl',
+      '--hide-scrollbars'
+    ]
+  });
   
   // Create a context with video recording enabled
   const context = await browser.newContext({
