@@ -101,17 +101,23 @@ export default function AIAvatarCore() {
             else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0xf59e0b; // Gold arms
             else if (name.includes('leg') || name.includes('foot')) emissiveColor = 0xf50057; // Pink legs
         } else if (activeThemeId === 'matrix') {
-            baseColor = 0x000000; // Black metallic
-            emissiveColor = 0x00ff00; // Matrix green
-            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0xffffff; // White eyes
-            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0x047857; // Dark green body
+            baseColor = 0x022c22; // Very dark green metallic
+            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0x00ffcc; // Bright cyan-green eyes
+            else if (name.includes('brow')) emissiveColor = 0xffffff; // Pure white brows
+            else if (name.includes('head') || name.includes('face')) emissiveColor = 0x22c55e; // Bright green face
+            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0xeab308; // Vibrant yellow torso
+            else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0x10b981; // Emerald arms
+            else if (name.includes('leg') || name.includes('foot')) emissiveColor = 0x22c55e; // Green legs
+            else emissiveColor = 0x00ff00;
         } else if (activeThemeId === 'minimalist') {
-            baseColor = 0xe2e8f0; // Bright silver metallic
-            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0x2563eb; // Blue eyes
-            else if (name.includes('brow')) emissiveColor = 0x0f172a; // Dark brows
-            else if (name.includes('head') || name.includes('face')) emissiveColor = 0x38bdf8; // Light blue face
-            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0xf8fafc; // White torso
-            else emissiveColor = 0x94a3b8; // Grey limbs
+            baseColor = 0xffffff; // Pure white metallic
+            if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0xf59e0b; // Vibrant amber eyes
+            else if (name.includes('brow')) emissiveColor = 0xef4444; // Vibrant red brows
+            else if (name.includes('head') || name.includes('face')) emissiveColor = 0x3b82f6; // Vibrant blue face
+            else if (name.includes('body') || name.includes('torso')) emissiveColor = 0x8b5cf6; // Vibrant purple torso
+            else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0x10b981; // Vibrant green arms
+            else if (name.includes('leg') || name.includes('foot')) emissiveColor = 0x0ea5e9; // Vibrant sky blue legs
+            else emissiveColor = 0xf59e0b; // Amber default
         } else if (activeThemeId === 'deepspace') {
             baseColor = 0x0f172a; // Midnight blue metallic
             if (name.includes('eye') && !name.includes('brow')) emissiveColor = 0xff007f; // Magenta eyes
