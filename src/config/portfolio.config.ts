@@ -177,7 +177,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Astro", "React Three Fiber", "Tailwind"],
       architectureSummary: "This very website. A config-driven, WebGL-powered portfolio architecture featuring audio-reactive AI Core geometries.",
-      media: { fallback: "/assets/projects/dashboard.jpg", video: "/assets/showcase/showcase_final.mp4" }
+      media: { fallback: "/assets/projects/elite_dev_portfolio.jpg", video: "/assets/projects/elite_dev_portfolio.mp4" }
     }
   ],
   skills: [
