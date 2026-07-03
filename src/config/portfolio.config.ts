@@ -6,16 +6,18 @@ export const PORTFOLIO_CONFIG = {
   },
   personalProfile: {
     name: "Vikas Tiwari",
-    titles: ["Principal Software Architect", "Director of Engineering", "AI Systems Expert"],
+    titles: ["Software Architect", "Director of Engineering", "AI Systems Expert"],
+    bio: [
+      "I am an Elite Software Architect specializing in designing and deploying massively scalable, highly available enterprise architectures.",
+      "With a decade of hands-on experience, I bridge the gap between traditional enterprise systems, bleeding-edge Web3 protocols, and autonomous AI agents.",
+      "My mission is to architect systems that are robust, highly performant, and future-proof."
+    ],
     contact: {
+      email: "your.email@example.com",
       github: "https://github.com/vikas-elite",
-      linkedin: "https://linkedin.com/in/vikas-elite",
-      email: "vikas@example.com"
-    }
-  },
-  resumeData: {
-    name: "Vikas Tiwari",
-    title: "Principal Software Architect & Engineering Leader",
+      linkedin: "https://linkedin.com/in/yourprofile"
+    },
+    title: "Software Architect & Engineering Leader",
     email: "vikas@example.com",
     summary: "Accomplished technology executive and Principal Architect with a decade of experience engineering mission-critical, ultra-low-latency systems. Proven expertise in leading cross-functional teams to deliver scalable enterprise solutions across HFT, advanced AI Swarms, and Web3 infrastructures."
   },
