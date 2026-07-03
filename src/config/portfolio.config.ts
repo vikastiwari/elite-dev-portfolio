@@ -17,7 +17,7 @@ export const PORTFOLIO_CONFIG = {
     name: "Vikas Tiwari",
     title: "Principal Software Architect & Engineering Leader",
     email: "vikas@example.com",
-    summary: "Accomplished technology executive and Principal Architect with 25+ years of experience engineering mission-critical, ultra-low-latency systems. Proven expertise in leading cross-functional teams to deliver scalable enterprise solutions across HFT, advanced AI Swarms, and Web3 infrastructures."
+    summary: "Accomplished technology executive and Principal Architect with a decade of experience engineering mission-critical, ultra-low-latency systems. Proven expertise in leading cross-functional teams to deliver scalable enterprise solutions across HFT, advanced AI Swarms, and Web3 infrastructures."
   },
   themeEngine: [
     {
@@ -169,7 +169,7 @@ export const PORTFOLIO_CONFIG = {
       title: "elite-dev-portfolio",
       status: "Production",
       techStack: ["Astro", "React Three Fiber", "Tailwind"],
-      architectureSummary: "A comprehensive digital presentation of a 25-year software engineering career. Features config-driven content and a robust WebGL-powered infrastructure.",
+      architectureSummary: "A comprehensive digital presentation of a decade-long software engineering career. Features config-driven content and a robust WebGL-powered infrastructure.",
       media: { fallback: "/assets/projects/elite_dev_portfolio.jpg", video: "/assets/projects/elite_dev_portfolio.mp4" }
     }
   ],
