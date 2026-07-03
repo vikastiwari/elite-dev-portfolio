@@ -3,7 +3,6 @@ import { useProgress } from '@react-three/drei';
 import { audioEngine } from '../../utils/audioEngine';
 
 export default function CinematicLoader() {
-  return null; // Bypassed for headless video recording
   const { active, progress } = useProgress();
   const [visible, setVisible] = useState(true);
   const [ready, setReady] = useState(false);
