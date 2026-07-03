@@ -55,3 +55,8 @@ As an advanced WebGL/Edge application, there are specific platform quirks we mus
 - **Live Hacker Terminal**: Wired the portfolio's terminal directly to the `antigravity-nexus` CEO Agent API (`/api/chat`). Added graceful fallback to Edge Gemini if the Swarm is offline.
 - **Deep Researcher Command**: Implemented `research <topic>` in the terminal which proxies directly to the Python Researcher Agent microservice to return real-time technical analysis.
 - **Agentic Avatar Sync**: Connected the 3D AIAvatar to global Zustand state (`isSwarmProcessing`) to visually react (glowing amber, "SWARM ACTIVE" text, increased ring spin) when the backend Swarm is processing a command.
+
+---
+## Phase 11: Video & Audio Demo Integration (Latest Updates)
+- **Hover-to-Play 3D Video Textures**: Replaced the `InstancedMesh` project swarm with dynamic, individual `ProjectNode` components that use `useVideoTexture` to silently auto-play project demonstration videos upon cursor hover.
+- **High-Resolution Expansion Modal**: Built a React portal `<VideoModal />` to bypass browser autoplay restrictions. Clicking a 3D project pauses physics and expands a high-resolution, audio-enabled video player complete with tech-stack rendering and a "LIVE DEMO" indicator.

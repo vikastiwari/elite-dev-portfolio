@@ -12,6 +12,7 @@ A state-of-the-art interactive portfolio showcasing elite software engineering c
 *   **Live Autonomous Swarm Terminal:** Press `CTRL+~` to access a fully functional xterm.js terminal directly wired to a Python AI Agent Swarm backend (CEO and Researcher agents) for live interaction.
 *   **Zero-Knowledge Proof Vault:** A cryptographic showcase proving identity ownership via snarkjs.
 *   **Theme Engine:** Dynamic CSS variable injection supporting multiple themes (Cyberpunk, Matrix, Enterprise Light, Deep Space).
+*   **Hover-to-Play Video Textures:** 3D project nodes that dynamically fetch and silently autoplay project demonstration videos upon hover, and expand into an audio-enabled React portal modal upon click.
 *   **Island Architecture:** Built on Astro 7 to ensure only interactive components load JavaScript, achieving perfect Lighthouse scores.
 
 ## 🚀 Tech Stack
