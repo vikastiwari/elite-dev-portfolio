@@ -24,17 +24,15 @@ def main():
     print("Generating voiceover using gTTS (or fallback to dummy audio if not installed)...")
     try:
         from gtts import gTTS
-        text = "Welcome to the Elite Developer Portfolio. This is an automated UI demonstration. Notice the Web GPU globe, the fully rigged 3D AI avatar with cursor tracking, the zero-knowledge vault, and the interactive swarm terminal. Hovering over a project dynamically loads high quality video textures."
-        tts = gTTS(text=text, lang='en')
+        tts = gTTS(text="Welcome to the Elite Developer Portfolio. This is an automated cinematic demonstration highlighting the WebGPU Swarm, the 1 million Live Commits 3D visualization, Hacker Mode terminal interaction, and the real-time asynchronous video overlay player. Let's see the project in action.", lang='en', slow=False)
         tts.save(temp_audio)
     except ImportError:
         print("gTTS not installed. Creating a dummy audio track using ffmpeg.")
         run_cmd(f"ffmpeg -f lavfi -i anullsrc=r=44100:cl=stereo -t 15 -q:a 9 -acodec libmp3lame {temp_audio} -y")
 
     print(f"Muxing {input_video} and {temp_audio} into {output_mp4}...")
-    # Map video from input 0, audio from input 1.
-    # Removed -shortest so the full video plays even if the audio finishes early.
-    run_cmd(f"ffmpeg -i {input_video} -i {temp_audio} -c:v libx264 -c:a aac {output_mp4} -y")
+    # Mix original UI audio from WebM with the generated TTS audio
+    run_cmd(f'ffmpeg -i {input_video} -i {temp_audio} -filter_complex "[0:a][1:a]amix=inputs=2:duration=first:dropout_transition=2[a]" -map 0:v -map "[a]" -c:v libx264 -c:a aac {output_mp4} -y')
 
     print(f"Video finalized successfully: {output_mp4}")
 
