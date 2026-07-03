@@ -95,3 +95,9 @@ graph TD
 ## Phase 11: Automated AI Cinematographer & CDN Pipeline
 Implemented a Playwright + Python pipeline (`scripts/generate_showcase.sh`) to automate UI video capturing, TTS voiceover generation, FFmpeg muxing, and deployment to a free GitHub Pages CDN repository (`elite-dev-cdn`). This pipeline seamlessly updates `portfolio.config.ts` with the live CDN video URL.
 Refined the video pipeline to automatically push to GitHub and explicitly close Playwright contexts to guarantee full-length video flushing without corruption.
+
+---
+## Phase 12: Robust WebGL Stability and Cinematic Auto-Tour (Latest Updates)
+- **Zero-Dependency Fallback Materials:** Stripped texture-loading from the core Suspense boundaries to permanently prevent WebGL engine crashes. All 3D nodes now gracefully degrade to solid-colored Procedural Materials if media assets are missing, guaranteeing that the AI Avatar and Physics Swarm will always render flawlessly.
+- **Vite HMR Media Streaming Compatibility:** Removed cache-busting query strings from local `.mp4` paths, preventing the Vite Development Server from intercepting raw video streams as modules, allowing seamless hover-to-play `useVideoTexture` loading.
+- **Cinematic Auto-Tour Subsystem:** Implemented a robust `?cinematic=true` controller in `CameraController.tsx` which executes an automated, 25-second, 3-phase GSAP timeline (Swarm Pan -> Avatar Zoom -> Matrix Pullback). This provides a perfectly smooth, headless environment for Playwright to record the final cinematic showcase videos without relying on flaky simulated pointer inputs.

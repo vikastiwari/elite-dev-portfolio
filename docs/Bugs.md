@@ -64,3 +64,15 @@ As an advanced WebGL/Edge application, there are specific platform quirks we mus
 ## Phase 11: Automated AI Cinematographer & CDN Pipeline
 Implemented a Playwright + Python pipeline (`scripts/generate_showcase.sh`) to automate UI video capturing, TTS voiceover generation, FFmpeg muxing, and deployment to a free GitHub Pages CDN repository (`elite-dev-cdn`). This pipeline seamlessly updates `portfolio.config.ts` with the live CDN video URL.
 Refined the video pipeline to automatically push to GitHub and explicitly close Playwright contexts to guarantee full-length video flushing without corruption.
+
+## 10. WebGL Suspense Cascading Failure (Missing Textures)
+**Issue:** If a fallback image texture defined in `portfolio.config.ts` does not exist on disk, Drei's `useTexture` throws an error. This error cascades up to the root `Suspense` boundary in `<OrbitalCanvas>`, causing the **entire** 3D engine (including the AI Avatar and the Swarm) to render as a blank void.
+**Mitigation:** Stripped `useTexture` from `<FallbackMaterial>` in `<ProjectNode>`. Fallback states now use purely procedural `<meshPhysicalMaterial>` solid colors matching the UI theme, permanently decoupling the core engine stability from asset availability.
+
+## 11. Vite HMR Dev Server Interception of Video Textures
+**Issue:** Appending cache-busters like `?v=4` to local `.mp4` paths in development causes the Vite Development Server to misinterpret the asset request as a module import. This breaks the raw video stream, causing Drei's `useVideoTexture` to fail silently when hovered over.
+**Mitigation:** Removed all query parameters from local `.mp4` references. Vite now correctly serves the raw video stream, and browser cache clearing is handled manually during local development.
+
+## 12. Cinematic Auto-Tour for Video Generation
+**Issue:** Attempting to programmatically simulate GSAP pointer movements via Playwright `page.mouse.move()` is flaky and unstable when capturing UI videos, leading to jittery or blank recordings.
+**Mitigation:** Implemented a `?cinematic=true` URL parameter in `CameraController.tsx` that overrides default behaviors and triggers a 25-second, autonomous, buttery-smooth GSAP flight path showcasing the Swarm and AI Avatar. The Playwright script now simply navigates to this URL and records statically, guaranteeing 100% stable video captures.

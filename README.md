@@ -56,3 +56,8 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## Phase 11: Automated AI Cinematographer & CDN Pipeline
 Implemented a Playwright + Python pipeline (`scripts/generate_showcase.sh`) to automate UI video capturing, TTS voiceover generation, FFmpeg muxing, and deployment to a free GitHub Pages CDN repository (`elite-dev-cdn`). This pipeline seamlessly updates `portfolio.config.ts` with the live CDN video URL.
 Refined the video pipeline to automatically push to GitHub and explicitly close Playwright contexts to guarantee full-length video flushing without corruption.
+
+---
+## Phase 12: Robust WebGL Stability and Cinematic Auto-Tour
+- **Zero-Dependency Fallback Materials:** Stripped texture-loading from the core Suspense boundaries to permanently prevent WebGL engine crashes. All 3D nodes now gracefully degrade to solid-colored Procedural Materials if media assets are missing.
+- **Cinematic Auto-Tour Subsystem:** Implemented a robust `?cinematic=true` controller in `CameraController.tsx` which executes an automated, 25-second, 3-phase GSAP timeline for stable, headless Playwright video recording.
