@@ -8,6 +8,13 @@ export default function CinematicLoader() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    const isCinematic = new URLSearchParams(window.location.search).get('cinematic') === 'true';
+    if (isCinematic) {
+      setVisible(false);
+      audioEngine.init();
+      return;
+    }
+
     if (!active && progress === 100) {
       setReady(true);
     }
