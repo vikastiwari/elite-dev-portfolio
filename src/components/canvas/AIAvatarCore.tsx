@@ -55,16 +55,25 @@ export default function AIAvatarCore() {
       if (child.isMesh && child.material) {
         child.material = child.material.clone();
         child.material.transparent = true;
-        child.material.opacity = 1.0;
+        child.material.opacity = 0.95;
         
-        // Give each mesh a unique hue offset for different body part colors
-        const offset = Math.random();
-        child.material.userData.hueOffset = offset;
+        // Metallic properties
+        if (child.material.metalness !== undefined) child.material.metalness = 0.9;
+        if (child.material.roughness !== undefined) child.material.roughness = 0.2;
         
-        if (child.material.color) child.material.color.setHex(0xffffff);
+        if (child.material.color) child.material.color.setHex(0x64748b); // Slate grey base
+        
+        // Accents based on body parts
+        let emissiveColor = 0x38bdf8; // Default cyan
+        const name = child.name.toLowerCase();
+        if (name.includes('head') || name.includes('eye')) emissiveColor = 0xa855f7; // Purple
+        else if (name.includes('arm') || name.includes('hand')) emissiveColor = 0xf59e0b; // Amber
+        else if (name.includes('leg') || name.includes('foot')) emissiveColor = 0x10b981; // Emerald
+        else if (name.includes('body') || name.includes('spine') || name.includes('torso')) emissiveColor = 0xef4444; // Red
+        
         if (child.material.emissive) {
-            child.material.emissive.setHSL(offset, 1.0, 0.7);
-            child.material.emissiveIntensity = 1.2;
+            child.material.emissive.setHex(emissiveColor);
+            child.material.emissiveIntensity = 0.5;
         }
         
         child.material.wireframe = false;
@@ -98,15 +107,9 @@ export default function AIAvatarCore() {
     group.current.position.y = -2.5 + Math.sin(time * 2) * 0.05 + bop;
     group.current.scale.setScalar(1.2 + audioForce * 0.25); // Aggressive scaling pulse
     
-    // Colorful Cyberpunk Rainbow cycling!
-    const hue = (time * 0.2) % 1;
     avatarMaterials.forEach((mat: any) => {
-        if (mat.emissive) {
-            const offset = mat.userData.hueOffset || 0;
-            mat.emissive.setHSL((hue + offset) % 1, 1.0, 0.7);
-        }
         if (mat.emissiveIntensity !== undefined) {
-            mat.emissiveIntensity = 1.2 + (audioForce * 4.0); // Very bright aggressive glow on beat
+            mat.emissiveIntensity = 0.5 + (audioForce * 2.5); // Pulse on beat
         }
     });
 
