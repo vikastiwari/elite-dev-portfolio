@@ -1,6 +1,6 @@
 import React, { useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Float, Text, ContactShadows, Environment, Stars } from '@react-three/drei';
+import { Float, Text, ContactShadows, Environment, Stars, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import { usePortfolioStore } from '../../store/usePortfolioStore';
 import { PORTFOLIO_CONFIG } from '../../config/portfolio.config';
@@ -64,7 +64,11 @@ function SceneContent() {
       <directionalLight position={[10, 10, 10]} intensity={1} color={theme.tokens.primary} />
       <pointLight position={[-10, -10, -10]} intensity={0.5} color={theme.tokens.accent} />
 
-      <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+      {theme.id === 'minimalist' ? (
+        <Sparkles count={2000} scale={30} size={2} speed={0.2} opacity={0.4} color={theme.tokens.accent} />
+      ) : (
+        <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+      )}
 
       <group position={[0, 0, -5]}>
         {PORTFOLIO_CONFIG.projectMatrix.map((proj, idx) => {

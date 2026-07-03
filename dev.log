@@ -24,3 +24,21 @@ Run `astro dev stop` to stop it, or use `astro dev --force` to replace it.
 04:27:46 [vite] [vite] program reload
 04:28:02 [watch] /src/styles/global.css
 04:28:02 [vite] [vite] program reload
+04:40:15 [vite] [vite] program reload
+04:43:58 [vite] [vite] program reload
+04:44:16 [vite] [vite] program reload
+04:53:53 [vite] [vite] program reload
+04:54:55 [vite] [vite] program reload
+05:01:55 [vite] [vite] program reload
+05:02:23 [vite] [vite] program reload
+05:03:01 [vite] [vite] program reload
+05:05:34 [vite] [vite] program reload
+05:05:44 [vite] [vite] program reload
+05:06:36 [vite] [vite] program reload
+05:34:24 [vite] [optimizer] bundling dependencies...
+05:34:30 [vite] dependency optimized: @google/genai
+05:34:30 [vite] optimized dependencies changed. reloading
+05:34:30 [vite] [vite] program reload
+05:34:34 [WARN] [vite] Swarm unreachable, falling back to Edge Gemini.
+05:34:51 [WARN] [vite] Swarm unreachable, falling back to Edge Gemini.
+05:35:10 [WARN] [vite] Swarm unreachable, falling back to Edge Gemini.

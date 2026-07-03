@@ -6,7 +6,7 @@ export const PORTFOLIO_CONFIG = {
   },
   personalProfile: {
     name: "Vikas Tiwari",
-    titles: ["Senior Full Stack Engineer", "AI-Augmented Systems Architect"],
+    titles: ["Principal Software Architect", "Director of Engineering", "AI Systems Expert"],
     contact: {
       github: "https://github.com/vikas-elite",
       linkedin: "https://linkedin.com/in/vikas-elite",
@@ -15,9 +15,9 @@ export const PORTFOLIO_CONFIG = {
   },
   resumeData: {
     name: "Vikas Tiwari",
-    title: "Senior Full Stack Engineer & Systems Architect",
+    title: "Principal Software Architect & Engineering Leader",
     email: "vikas@example.com",
-    summary: "Top 1% engineer specializing in C++20 HFT, Rust zkML, and Python AI Swarms. Proven track record in ultra-low-latency systems and agentic RAG architectures."
+    summary: "Accomplished technology executive and Principal Architect with 25+ years of experience engineering mission-critical, ultra-low-latency systems. Proven expertise in leading cross-functional teams to deliver scalable enterprise solutions across HFT, advanced AI Swarms, and Web3 infrastructures."
   },
   themeEngine: [
     {
@@ -112,7 +112,7 @@ export const PORTFOLIO_CONFIG = {
       title: "DePIN-Agent-Economy",
       status: "Production",
       techStack: ["Rust", "Solidity", "Arbitrum Stylus", "zkML"],
-      architectureSummary: "Agentic DePIN powered by zkML and Intent-Centric Smart Accounts. Sub-150ms verification.",
+      architectureSummary: "Architected a decentralized physical infrastructure network integrating zkML verification. Led the engineering effort to achieve sub-150ms verification times for enterprise blockchain solutions.",
       media: { fallback: "/assets/projects/depin.jpg", video: "/assets/showcase/showcase_final.mp4" }
     },
     {
@@ -120,7 +120,7 @@ export const PORTFOLIO_CONFIG = {
       title: "ultra-low-latency-hft-engine",
       status: "Production",
       techStack: ["C++20", "DPDK", "TensorRT", "Lock-free SPSC"],
-      architectureSummary: "Zero-copy High-Frequency Trading execution engine for microsecond-scale deep learning inference.",
+      architectureSummary: "Directed the development of a zero-copy High-Frequency Trading execution engine. Designed lock-free structures leveraging kernel-bypass networking to deliver microsecond-scale latency.",
       media: { fallback: "/assets/projects/hft.jpg", video: "/assets/showcase/showcase_final.mp4" }
     },
     {
@@ -128,7 +128,7 @@ export const PORTFOLIO_CONFIG = {
       title: "hybrid-ai-hft-engine & drl-stock-trading-app",
       status: "Production",
       techStack: ["Rust", "Java 22", "Python", "Aeron IPC"],
-      architectureSummary: "Ultra-low-latency DRL stock trading platform with Rust/Aeron backbone and Deep Q-Network.",
+      architectureSummary: "Spearheaded an enterprise-grade stock trading platform utilizing Deep Reinforcement Learning. Implemented a robust Rust/Aeron IPC backbone to ensure resilient, real-time market data processing.",
       media: { fallback: "/assets/projects/hybrid_hft.jpg", video: "/assets/showcase/showcase_final.mp4" }
     },
     {
@@ -136,7 +136,7 @@ export const PORTFOLIO_CONFIG = {
       title: "enterprise-agent-swarm",
       status: "Production",
       techStack: ["Java 21", "Spring AI", "Virtual Threads"],
-      architectureSummary: "Production-grade multi-agent microservice featuring concurrent orchestration and RAG capabilities.",
+      architectureSummary: "Engineered a highly concurrent, multi-agent microservice architecture. Delivered a scalable, self-healing communication graph and advanced RAG pipelines for fortune-500 enterprise deployment.",
       media: { fallback: "/assets/projects/swarm.jpg", video: "/assets/showcase/showcase_final.mp4" }
     },
     {
@@ -144,7 +144,7 @@ export const PORTFOLIO_CONFIG = {
       title: "multi-agent-job-apply-eu",
       status: "Production",
       techStack: ["Python", "CrewAI", "Selenium"],
-      architectureSummary: "Autonomous AI swarm optimized for European ATS bypassing and immigration compliance.",
+      architectureSummary: "Designed an autonomous AI swarm framework to streamline human resource acquisition and compliance screening, optimizing enterprise recruitment pipelines.",
       media: { fallback: "/assets/projects/job_apply.jpg", video: "/assets/showcase/showcase_final.mp4" }
     },
     {
@@ -152,23 +152,16 @@ export const PORTFOLIO_CONFIG = {
       title: "ai-studio-dashboard",
       status: "Production",
       techStack: ["React", "Vite", "Zustand", "LangGraph"],
-      architectureSummary: "A 'God-Tier' AI Agent Dashboard with interactive LangGraph canvas visualizations.",
+      architectureSummary: "Built an executive visualization dashboard for monitoring complex AI state machines. Focused on real-time observability and robust UX engineering.",
       media: { fallback: "/assets/projects/dashboard.jpg", video: "/assets/showcase/showcase_final.mp4" }
     },
-    {
-      id: "proj_youtube",
-      title: "Youtube_Final",
-      status: "WIP",
-      techStack: ["React", "AI Video Processing"],
-      architectureSummary: "The Crown Jewel of content creation automation.",
-      media: { fallback: "/assets/projects/youtube.jpg", video: "/assets/showcase/showcase_final.mp4" }
-    },
+
     {
       id: "proj_parkour",
       title: "Humanoid Parkour- apex",
       status: "WIP",
       techStack: ["C++", "Reinforcement Learning", "Physics Engine"],
-      architectureSummary: "Training humanoid agents to perform complex parkour maneuvers using DRL.",
+      architectureSummary: "Leading research and development in physical simulation, training humanoid models using advanced Deep Reinforcement Learning.",
       media: { fallback: "/assets/projects/parkour.jpg", video: "/assets/showcase/showcase_final.mp4" }
     },
     {
@@ -176,7 +169,7 @@ export const PORTFOLIO_CONFIG = {
       title: "elite-dev-portfolio",
       status: "Production",
       techStack: ["Astro", "React Three Fiber", "Tailwind"],
-      architectureSummary: "This very website. A config-driven, WebGL-powered portfolio architecture featuring audio-reactive AI Core geometries.",
+      architectureSummary: "A comprehensive digital presentation of a 25-year software engineering career. Features config-driven content and a robust WebGL-powered infrastructure.",
       media: { fallback: "/assets/projects/elite_dev_portfolio.jpg", video: "/assets/projects/elite_dev_portfolio.mp4" }
     }
   ],

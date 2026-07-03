@@ -48,7 +48,6 @@ A state-of-the-art interactive portfolio showcasing elite software engineering c
    ```
 
 ## 📚 Architecture Documentation
-For a deep dive into the architectural decisions and WebGL rendering pipeline, please see [docs/architecture.md](./docs/architecture.md).
 
 ## 📄 License
 This project is licensed under the MIT License - see the LICENSE file for details.
