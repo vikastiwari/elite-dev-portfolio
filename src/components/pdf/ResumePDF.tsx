@@ -51,8 +51,8 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: 'bold',
     color: '#0f172a',
-    marginTop: 10,
-    marginBottom: 8,
+    marginTop: 12,
+    marginBottom: 10,
     borderBottomWidth: 1,
     borderBottomColor: '#cbd5e1',
     paddingBottom: 2,
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   textBlock: {
     fontSize: 9,
     color: '#334155',
-    lineHeight: 1.4,
+    lineHeight: 1.5,
     marginBottom: 6,
   },
   boldText: {
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
   
   // --- Experience & Projects ---
   itemBlock: {
-    marginBottom: 10,
+    marginBottom: 14,
   },
   itemHeader: {
     flexDirection: 'row',
@@ -99,24 +99,24 @@ const styles = StyleSheet.create({
   itemDesc: {
     fontSize: 9,
     color: '#334155',
-    lineHeight: 1.4,
-    marginTop: 2,
+    lineHeight: 1.5,
+    marginTop: 3,
   },
   
   // --- Certifications & Skills (Left Column) ---
   certBlock: {
-    marginBottom: 5,
+    marginBottom: 6,
   },
   certTitle: {
     fontSize: 8,
     fontWeight: 'bold',
     color: '#0f172a',
-    lineHeight: 1.2,
+    lineHeight: 1.3,
   },
   certIssuer: {
     fontSize: 7,
     color: '#64748b',
-    marginTop: 1,
+    marginTop: 2,
   },
   
   footer: {
@@ -137,8 +137,8 @@ export default function ResumePDF() {
   const { certificationGraph } = PORTFOLIO_CONFIG;
   
   // Split certs to fit on 2 pages without breaking the flex-row layout
-  const certsPage1 = certificationGraph.slice(0, 16);
-  const certsPage2 = certificationGraph.slice(16);
+  const certsPage1 = certificationGraph.slice(0, 20);
+  const certsPage2 = certificationGraph.slice(20);
 
   return (
     <Document>
@@ -148,12 +148,11 @@ export default function ResumePDF() {
         {/* LEFT COLUMN PAGE 1 */}
         <View style={styles.leftColumn}>
           <Text style={styles.name}>Vikas Tiwari</Text>
-          <Text style={styles.title}>Principal AI & Systems Architect</Text>
+          <Text style={styles.title}>AI & Systems Architect</Text>
           <Text style={styles.contact}>Ghaziabad, UP, India</Text>
           <Text style={styles.contact}>vikas.tiwari88@gmail.com</Text>
-          <Text style={styles.contact}>+91-9819617639</Text>
           <Text style={styles.contact}>GitHub: /vikastiwari</Text>
-          <Text style={styles.contact}>LinkedIn: /in/vikastiwari88</Text>
+          <Text style={styles.contact}>LinkedIn: /in/vikas-tiwari-859403374/</Text>
           
           <Text style={styles.sectionTitle}>Certifications (1/2)</Text>
           {certsPage1.map((cert, idx) => (
@@ -168,7 +167,7 @@ export default function ResumePDF() {
         <View style={styles.rightColumn}>
           <Text style={styles.sectionTitle}>Executive Summary</Text>
           <Text style={styles.summary}>
-            Top 1% AI-Augmented Systems Architect blending a decade of mission-critical enterprise engineering (Morgan Stanley, Citi Bank) with bleeding-edge expertise in Deep Reinforcement Learning, zkML, and Autonomous AI Swarms. Following a deliberate, intensive 3-year technical sabbatical to master the modern AI/Web3 stack, I have architected 7+ production-grade decentralized networks and high-frequency trading engines. Driven by an ego-less engineering philosophy, I build highly concurrent, mathematically verified systems that redefine enterprise capabilities.
+            Accomplished AI-Augmented Systems Architect blending a decade of mission-critical enterprise engineering (Morgan Stanley, Citi Bank) with bleeding-edge expertise in Deep Reinforcement Learning, zkML, and Autonomous AI Swarms. Following a deliberate, intensive 3-year technical sabbatical to master the modern AI/Web3 stack, I have architected 7+ production-grade decentralized networks and high-frequency trading engines. Driven by an ego-less engineering philosophy, I build highly concurrent, mathematically verified systems that redefine enterprise capabilities.
           </Text>
           
           <Text style={styles.sectionTitle}>Core Architecture & Tech Stack</Text>
@@ -179,7 +178,7 @@ export default function ResumePDF() {
 
           <Text style={styles.sectionTitle}>Independent AI Research & Architecture</Text>
           <View style={styles.itemHeader}>
-            <Text style={styles.itemTitle}>Principal AI Systems Architect</Text>
+            <Text style={styles.itemTitle}>AI Systems Architect</Text>
             <Text style={styles.itemDate}>June 2021 – Present</Text>
           </View>
           <Text style={[styles.itemCompany, {marginBottom: 4}]}>Self-Funded Upskilling & Open-Source Development</Text>
