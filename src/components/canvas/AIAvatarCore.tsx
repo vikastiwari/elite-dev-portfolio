@@ -4,13 +4,15 @@ import { useGLTF, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import { audioEngine } from '../../utils/audioEngine';
 import { useStore } from '../../store/useStore';
+import { PORTFOLIO_CONFIG } from '../../config/portfolio.config';
 
 export default function AIAvatarCore() {
   const group = useRef<THREE.Group>(null);
   const { scene, nodes } = useGLTF('/RobotExpressive.glb') as any;
   const { mouse } = useThree();
   const toggleHackerMode = useStore(state => state.toggleHackerMode);
-  const activeThemeId = useStore(state => state.activeThemeId);
+  const themeIndex = useStore(state => state.themeIndex);
+  const activeThemeId = PORTFOLIO_CONFIG.themeEngine[themeIndex].id;
   
   const [headBone, setHeadBone] = useState<THREE.Bone | null>(null);
   const [neckBone, setNeckBone] = useState<THREE.Bone | null>(null);
