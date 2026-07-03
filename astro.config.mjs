@@ -11,6 +11,9 @@ export default defineConfig({
   adapter: cloudflare(),
   integrations: [react()],
 
+  devToolbar: {
+    enabled: false
+  },
   vite: {
     plugins: [tailwindcss()]
   }

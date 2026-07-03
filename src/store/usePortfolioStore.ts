@@ -9,7 +9,7 @@ interface PortfolioState {
 
 export const usePortfolioStore = create<PortfolioState>((set) => ({
   isRecruiterMode: false,
-  activeThemeId: 'cyberpunk',
+  activeThemeId: 'minimalist',
   setRecruiterMode: (mode) => set({ isRecruiterMode: mode }),
   setTheme: (themeId) => set({ activeThemeId: themeId })
 }));
