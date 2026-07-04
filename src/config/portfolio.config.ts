@@ -178,7 +178,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Rust", "Solidity", "Arbitrum Stylus", "zkML", "Smart Contracts"],
       architectureSummary: "Architected a decentralized physical infrastructure network integrating zero-knowledge machine learning (zkML) verification. Led the engineering effort to achieve sub-150ms verification times for enterprise blockchain solutions.",
-      media: { fallback: "/assets/projects/depin.jpg" },
+      media: { video: "/assets/projects/depin.mp4", fallback: "/assets/projects/depin.jpg" },
       githubUrl: "https://github.com/vikastiwari/DePIN-Agent-Economy"
     },
     {
@@ -187,16 +187,16 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["C++20", "DPDK", "TensorRT", "Lock-free SPSC", "Kernel-Bypass"],
       architectureSummary: "Directed the development of a zero-copy High-Frequency Trading execution engine. Designed lock-free structures leveraging DPDK kernel-bypass networking to deliver absolute deterministic microsecond-scale latency.",
-      media: { fallback: "/assets/projects/hft.jpg" },
+      media: { video: "/assets/projects/hft.mp4", fallback: "/assets/projects/hft.jpg" },
       githubUrl: "https://github.com/vikastiwari/ultra-low-latency-hft-engine"
     },
     {
       id: "proj_hybrid_hft",
-      title: "hybrid-ai-hft-engine & drl-stock-trading-app",
+      title: "hybrid-ai-hft-engine",
       status: "Production",
       techStack: ["Rust", "Java 22", "Python", "Aeron IPC", "Deep RL"],
       architectureSummary: "Spearheaded an enterprise-grade stock trading platform utilizing Deep Reinforcement Learning. Implemented a robust Rust and Aeron IPC backbone to ensure resilient, real-time market data processing.",
-      media: { fallback: "/assets/projects/hybrid_hft.jpg" },
+      media: { video: "/assets/projects/hybrid_hft.mp4", fallback: "/assets/projects/hybrid_hft.jpg" },
       githubUrl: "https://github.com/vikastiwari/hybrid-ai-hft-engine"
     },
     {
@@ -205,7 +205,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Java 21", "Spring AI", "Virtual Threads", "LangGraph"],
       architectureSummary: "Engineered a highly concurrent, multi-agent microservice architecture utilizing Java 21 Virtual Threads. Delivered a scalable, self-healing communication graph and advanced RAG pipelines for fortune-500 deployment.",
-      media: { fallback: "/assets/projects/swarm.jpg" },
+      media: { video: "/assets/projects/swarm.mp4", fallback: "/assets/projects/swarm.jpg" },
       githubUrl: "https://github.com/vikastiwari/enterprise-agent-swarm"
     },
     {
@@ -214,7 +214,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Python", "CrewAI", "Selenium", "LLMs"],
       architectureSummary: "Designed an autonomous AI swarm framework to streamline human resource acquisition and compliance screening, autonomously navigating complex UI states to optimize enterprise recruitment pipelines.",
-      media: { fallback: "/assets/projects/job_apply.jpg" },
+      media: { video: "/assets/projects/job_apply.mp4", fallback: "/assets/projects/job_apply.jpg" },
       githubUrl: "https://github.com/vikastiwari/multi-agent-job-apply-eu"
     },
     {
@@ -223,7 +223,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["React 19", "Vite", "Zustand", "WebGPU"],
       architectureSummary: "Built an executive visualization dashboard for monitoring complex AI state machines. Focused on real-time observability, WebGL hardware acceleration, and robust UX engineering.",
-      media: { fallback: "/assets/projects/dashboard.jpg" },
+      media: { video: "/assets/projects/dashboard.mp4", fallback: "/assets/projects/dashboard.jpg" },
       githubUrl: "https://github.com/vikastiwari/ai-studio-dashboard"
     },
     {
@@ -232,7 +232,7 @@ export const PORTFOLIO_CONFIG = {
       status: "WIP",
       techStack: ["C++", "Reinforcement Learning", "Physics Simulation", "MuJoCo"],
       architectureSummary: "Leading research and development in physical simulation, training humanoid robotics models to perform complex locomotion utilizing advanced Deep Reinforcement Learning.",
-      media: { fallback: "/assets/projects/humanoid_parkour.png" },
+      media: { video: "/assets/projects/humanoid_parkour.mp4", fallback: "/assets/projects/humanoid_parkour.jpg" },
       githubUrl: "https://github.com/vikastiwari/apex-humanoid-rl"
     },
     {

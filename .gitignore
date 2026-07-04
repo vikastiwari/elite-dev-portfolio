@@ -25,3 +25,11 @@ pnpm-debug.log*
 coverage/
 playwright-report/
 test-results/
+
+# Temp video processing files
+temp_*_raw.mp4
+temp_video/
+scratch/
+*.webm
+*.mkv
+
