@@ -6,6 +6,13 @@
 
 A state-of-the-art interactive portfolio showcasing elite software engineering capabilities. Built for Senior Full Stack Engineers and AI Architects, this portfolio utilizes a bleeding-edge tech stack to create an immersive, cinematic 3D experience.
 
+## 🚀 Live Demo
+
+Witness the portfolio live in production on Vercel:
+- **Primary:** [https://elite-dev-portfolio-beryl.vercel.app/](https://elite-dev-portfolio-beryl.vercel.app/)
+- **Main Branch:** [https://elite-dev-portfolio-git-main-acme2262.vercel.app/](https://elite-dev-portfolio-git-main-acme2262.vercel.app/)
+- **Latest Build:** [https://elite-dev-portfolio-ele3jhr8m-acme2262.vercel.app/](https://elite-dev-portfolio-ele3jhr8m-acme2262.vercel.app/)
+
 ## ✨ Core Features
 
 *   **1M Commit Globe (WebGPU):** A staggering 1-million particle GitHub contribution globe rendered seamlessly at 60fps using TSL (Three.js Shading Language) and WebGPU Compute Shaders.
