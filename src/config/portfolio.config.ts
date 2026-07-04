@@ -250,7 +250,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Java 8", "Financial Engineering", "Distributed Systems"],
       architectureSummary: "Developed the Automated Reset, Rebalance, and Roll Engine for Swaps (ATS ARES) to close EOD positions and rebook trades seamlessly for institutional banking clients.",
-      media: { fallback: "/assets/projects/dashboard.jpg" }
+      media: { fallback: "/assets/projects/ats_ares.png" }
       // Proprietary: No githubUrl
     },
     {
@@ -259,7 +259,7 @@ export const PORTFOLIO_CONFIG = {
       status: "Production",
       techStack: ["Java Swing", "Custom Physics Engine", "Game Dev"],
       architectureSummary: "Engineered a robust physics-based 2D game from scratch. The architectural design and rendering optimizations directly resulted in an engineering job offer from Gameloft.",
-      media: { fallback: "/assets/projects/parkour.jpg" }
+      media: { fallback: "/assets/projects/ball_breaker.png" }
       // Proprietary: No githubUrl
     }
   ],
