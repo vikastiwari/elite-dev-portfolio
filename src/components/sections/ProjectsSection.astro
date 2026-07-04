@@ -42,8 +42,12 @@ import ProjectVideoPlayer from '../ui/ProjectVideoPlayer';
                                 <li class="glass px-3 py-1 rounded-full">{tech}</li>
                             ))}
                         </ul>
-                        <div class="flex gap-4">
-                            <a href={PORTFOLIO_CONFIG.personalProfile.contact.github} class="hover:text-brand-400 transition-colors font-medium"><i class="fa-brands fa-github mr-2"></i>Source</a>
+                        <div class="flex gap-4 mt-2">
+                            {proj.githubUrl ? (
+                                <a href={proj.githubUrl} target="_blank" class="hover:text-brand-400 transition-colors font-medium flex items-center border border-white/10 px-4 py-2 rounded-lg bg-white/5 hover:bg-brand-500/10"><i class="fa-brands fa-github mr-2"></i>Source Code</a>
+                            ) : (
+                                <span class="text-slate-500 font-medium flex items-center border border-slate-700/50 px-4 py-2 rounded-lg bg-dark-800 cursor-not-allowed" title="Source code is closed due to enterprise IP restrictions"><i class="fa-solid fa-lock mr-2"></i>Enterprise Proprietary</span>
+                            )}
                         </div>
                     </div>
                 </div>

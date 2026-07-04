@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 
 interface ProjectVideoPlayerProps {
   fallbackSrc?: string;
@@ -7,93 +7,93 @@ interface ProjectVideoPlayerProps {
 }
 
 export default function ProjectVideoPlayer({ fallbackSrc, videoSrc, title }: ProjectVideoPlayerProps) {
-  const [isMuted, setIsMuted] = useState(true);
-  const [volume, setVolume] = useState(50);
-  const [isHovered, setIsHovered] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
-  const toggleMute = (e: React.MouseEvent) => {
-    e.preventDefault();
-    setIsMuted(!isMuted);
-  };
-
-  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = parseInt(e.target.value);
-    setVolume(val);
-    setIsMuted(val === 0);
-  };
-
+  // Prevent background scrolling and handle transition when modal is open
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.volume = volume / 100;
-      videoRef.current.muted = isMuted;
+    if (isModalOpen) {
+      document.body.style.overflow = 'hidden';
+      // Slight delay to allow DOM render before fading in
+      setTimeout(() => setIsVisible(true), 10);
+    } else {
+      setIsVisible(false);
+      // Wait for fade out transition before unmounting
+      setTimeout(() => {
+        document.body.style.overflow = 'unset';
+      }, 300);
     }
-  }, [volume, isMuted]);
+  }, [isModalOpen]);
 
-  useEffect(() => {
-    if (videoRef.current) {
-      if (isHovered && videoSrc) {
-        videoRef.current.play().catch(e => console.warn("Video play blocked:", e));
-      } else {
-        videoRef.current.pause();
-      }
-    }
-  }, [isHovered, videoSrc]);
+  const closeModal = () => setIsModalOpen(false);
 
   return (
-    <div 
-      className="absolute inset-0 w-full h-full cursor-pointer"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      {/* Fallback Image */}
-      {fallbackSrc && (
-        <img 
-          src={fallbackSrc} 
-          alt={title} 
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${isHovered && videoSrc ? 'opacity-0' : 'opacity-80 group-hover:opacity-100'}`} 
-          loading="lazy" 
-        />
-      )}
+    <>
+      <div 
+        className="absolute inset-0 w-full h-full cursor-pointer group"
+        onClick={() => {
+          if (videoSrc) setIsModalOpen(true);
+        }}
+      >
+        {/* Fallback Image / Thumbnail */}
+        {fallbackSrc && (
+          <img 
+            src={fallbackSrc} 
+            alt={title} 
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+            loading="lazy" 
+          />
+        )}
+        
+        {/* Play Button Overlay (Only if video exists) */}
+        {videoSrc && (
+          <div className="absolute inset-0 bg-dark-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-brand-500/80 text-white flex items-center justify-center shadow-[0_0_30px_var(--color-brand-500)] backdrop-blur-sm transform transition-transform group-hover:scale-110">
+              <i className="fa-solid fa-play text-2xl ml-1"></i>
+            </div>
+          </div>
+        )}
 
-      {/* Video Element */}
-      {videoSrc && (
-        <video
-          ref={videoRef}
-          src={videoSrc}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
-          loop
-          playsInline
-          muted={isMuted}
-        />
-      )}
-      
-      {/* Video Player UI Overlay */}
-      <div className={`absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-dark-900 via-dark-900/80 to-transparent transition-opacity duration-300 z-20 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-        <div className="flex items-center gap-4 text-white">
+        {/* Live Demo Badge */}
+        {videoSrc && (
+          <div className="absolute bottom-4 right-4 z-10">
+            <div className="text-xs font-mono text-white flex gap-2 items-center bg-black/70 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-md shadow-lg group-hover:border-brand-500/50 transition-colors">
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+              LIVE DEMO
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Fullscreen Video Modal */}
+      {isModalOpen && videoSrc && (
+        <div 
+          className={`fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-xl p-4 md:p-8 transition-opacity duration-300 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+          onClick={closeModal}
+        >
           <button 
-            onClick={toggleMute}
-            className="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 hover:bg-brand-500/50 backdrop-blur transition-colors border border-white/10"
-            title={isMuted ? "Unmute" : "Mute"}
+            onClick={closeModal}
+            className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 hover:rotate-90 transition-all duration-300 z-[101]"
           >
-            <i className={`fa-solid text-sm ${isMuted ? 'fa-volume-xmark' : volume > 50 ? 'fa-volume-high' : 'fa-volume-low'}`}></i>
+            <i className="fa-solid fa-xmark text-2xl"></i>
           </button>
           
-          <input 
-            type="range" 
-            min="0" 
-            max="100" 
-            value={isMuted ? 0 : volume} 
-            onChange={handleVolumeChange}
-            className="w-24 h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-brand-500"
-          />
-          
-          <div className="text-xs font-mono text-white/60 ml-auto flex gap-2 items-center bg-black/50 px-2 py-1 rounded border border-white/10 backdrop-blur">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-            LIVE DEMO
+          <div 
+            className={`w-full max-w-6xl aspect-video bg-black rounded-xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.8)] border border-white/10 relative transition-transform duration-300 delay-100 ${isVisible ? 'scale-100' : 'scale-95'}`}
+            onClick={(e) => e.stopPropagation()} // Prevent modal close when clicking video
+          >
+            <video 
+              src={videoSrc}
+              className="w-full h-full object-contain"
+              controls
+              autoPlay
+              preload="auto"
+            >
+              Your browser does not support the video tag.
+            </video>
           </div>
         </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 }
