@@ -1,6 +1,76 @@
 ---
+const expertiseData = [
+    {
+        title: "AI & Swarm Architecture",
+        icon: "fa-layer-group",
+        color: "brand",
+        frontDesc: "State-of-the-art multi-agent swarms and highly concurrent enterprise pipelines.",
+        backDesc: "Architecting decentralized, highly concurrent multi-agent swarms (CrewAI, LangGraph) and verifiably secure AI inference pipelines utilizing Artemis CP-SNARKs."
+    },
+    {
+        title: "Low-Latency Systems",
+        icon: "fa-server",
+        color: "emerald",
+        frontDesc: "Ultra-low-latency, zero-copy HFT engines capable of microsecond throughput.",
+        backDesc: "Engineering zero-copy execution engines with C++20 and DPDK kernel-bypass, achieving deterministic, microsecond-scale throughput driven by absolute Mechanical Sympathy."
+    },
+    {
+        title: "Web3 & Cryptography",
+        icon: "fa-link",
+        color: "purple",
+        frontDesc: "Intent-centric Smart Accounts and massive Web3 integrations with zkML.",
+        backDesc: "Pioneering intent-centric Smart Accounts (EIP-7702) and architecting decentralized physical infrastructure networks (DePIN) utilizing zero-knowledge machine learning (zkML)."
+    },
+    {
+        title: "Enterprise Java Architect",
+        icon: "fa-mug-hot",
+        color: "amber",
+        frontDesc: "Mission-critical Java systems with extreme concurrency and performance.",
+        backDesc: "A decade of mastering mission-critical Java systems, leveraging Project Panama (FFM API) and Virtual Threads for extreme concurrency and off-heap deterministic memory management."
+    },
+    {
+        title: "Cloud & DevOps Architect",
+        icon: "fa-cloud",
+        color: "cyan",
+        frontDesc: "Mathematically verified, highly scalable, multi-region cloud topologies.",
+        backDesc: "Designing mathematically verified, highly scalable cloud topologies, integrating automated deployment workflows, and architecting massive multi-region distributed infrastructures."
+    },
+    {
+        title: "Egoless Engineering Culture",
+        icon: "fa-users-gear",
+        color: "rose",
+        frontDesc: "Fostering environments of innovation, precision, and ego-less collaboration.",
+        backDesc: "Mentoring the next generation of architects and establishing rigorous code quality standards by fostering environments where innovation, mathematical precision, and ego-less collaboration thrive."
+    }
+];
 ---
-<section id="expertise" class="py-24 relative z-10">
+
+<style>
+    .perspective-1000 {
+        perspective: 1000px;
+    }
+    .transform-style-3d {
+        transform-style: preserve-3d;
+    }
+    .backface-hidden {
+        backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+        transform: rotateY(180deg);
+    }
+    
+    /* Ensure the back of the card is rotated initially */
+    .card-back {
+        transform: rotateY(180deg);
+    }
+    
+    /* On group hover, rotate the inner container */
+    .flip-group:hover .flip-inner {
+        transform: rotateY(180deg);
+    }
+</style>
+
+<section id="expertise" class="py-24 relative z-10 bg-dark-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16 reveal">
             <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Engineering <span class="text-brand-500">Excellence</span></h2>
@@ -8,30 +78,49 @@
             <p class="text-slate-400 max-w-2xl mx-auto">A decade of delivering enterprise-grade architectures, mentoring global teams, and pioneering mission-critical performance optimizations.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="glass-card p-8 rounded-2xl reveal group">
-                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-brand-400/20 to-brand-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-layer-group text-brand-400 text-2xl"></i>
-                </div>
-                <h3 class="font-display text-2xl font-bold mb-3">AI & Swarm Architecture</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6">Directing the architecture of state-of-the-art multi-agent swarms and highly concurrent enterprise RAG pipelines.</p>
-            </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {expertiseData.map((item, index) => {
+                // Dynamic gradient classes based on the color string
+                let gradientClass = "";
+                let iconColor = "";
+                let borderColor = "";
+                
+                if(item.color === 'brand') { gradientClass = "from-brand-400/20 to-brand-600/20"; iconColor = "text-brand-400"; borderColor = "border-brand-500/30"; }
+                if(item.color === 'emerald') { gradientClass = "from-emerald-400/20 to-emerald-600/20"; iconColor = "text-emerald-400"; borderColor = "border-emerald-500/30"; }
+                if(item.color === 'purple') { gradientClass = "from-purple-400/20 to-purple-600/20"; iconColor = "text-purple-400"; borderColor = "border-purple-500/30"; }
+                if(item.color === 'amber') { gradientClass = "from-amber-400/20 to-amber-600/20"; iconColor = "text-amber-400"; borderColor = "border-amber-500/30"; }
+                if(item.color === 'cyan') { gradientClass = "from-cyan-400/20 to-cyan-600/20"; iconColor = "text-cyan-400"; borderColor = "border-cyan-500/30"; }
+                if(item.color === 'rose') { gradientClass = "from-rose-400/20 to-rose-600/20"; iconColor = "text-rose-400"; borderColor = "border-rose-500/30"; }
 
-            <div class="glass-card p-8 rounded-2xl reveal group" style="transition-delay: 100ms;">
-                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-400/20 to-emerald-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-server text-emerald-400 text-2xl"></i>
-                </div>
-                <h3 class="font-display text-2xl font-bold mb-3">Low-Latency Systems</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6">Leading cross-functional engineering efforts to deliver ultra-low-latency, zero-copy HFT engines capable of microsecond throughput.</p>
-            </div>
+                return (
+                    <div class="perspective-1000 h-[300px] reveal flip-group cursor-pointer" style={`transition-delay: ${index * 100}ms;`}>
+                        <div class="relative w-full h-full duration-700 transform-style-3d flip-inner shadow-xl">
+                            
+                            {/* FRONT OF CARD */}
+                            <div class="absolute inset-0 w-full h-full backface-hidden glass-card p-8 rounded-2xl flex flex-col items-center justify-center text-center border border-white/5">
+                                <div class={`w-16 h-16 rounded-xl bg-gradient-to-br ${gradientClass} flex items-center justify-center mb-6`}>
+                                    <i class={`fa-solid ${item.icon} ${iconColor} text-3xl`}></i>
+                                </div>
+                                <h3 class="font-display text-xl font-bold mb-3">{item.title}</h3>
+                                <p class="text-slate-400 text-sm leading-relaxed">{item.frontDesc}</p>
+                                <div class="mt-4 text-xs font-bold text-slate-500 tracking-widest uppercase">Hover to reveal <i class="fa-solid fa-arrow-rotate-right ml-1"></i></div>
+                            </div>
+                            
+                            {/* BACK OF CARD */}
+                            <div class={`absolute inset-0 w-full h-full backface-hidden card-back glass-card p-8 rounded-2xl flex flex-col items-center justify-center text-center border-2 ${borderColor} bg-dark-800/80 backdrop-blur-md`}>
+                                <div class="mb-4">
+                                    <i class={`fa-solid ${item.icon} ${iconColor} text-4xl opacity-50`}></i>
+                                </div>
+                                <h3 class={`font-display text-lg font-bold mb-4 ${iconColor}`}>{item.title}</h3>
+                                <p class="text-white text-sm leading-relaxed font-medium">
+                                    {item.backDesc}
+                                </p>
+                            </div>
 
-            <div class="glass-card p-8 rounded-2xl reveal group" style="transition-delay: 200ms;">
-                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-400/20 to-purple-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-cloud text-purple-400 text-2xl"></i>
-                </div>
-                <h3 class="font-display text-2xl font-bold mb-3">Web3 & Cloud</h3>
-                <p class="text-slate-400 text-sm leading-relaxed mb-6">Pioneering intent-centric Smart Accounts and overseeing massive Web3 integrations with zero-knowledge machine learning (zkML) verification.</p>
-            </div>
+                        </div>
+                    </div>
+                )
+            })}
         </div>
     </div>
 </section>
