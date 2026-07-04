@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Elite Dev Portfolio E2E', () => {
   // Helper function to bypass the cinematic loader
   const bypassLoader = async (page) => {
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
     
     // Attempt to click the normal button if it appears quickly
     const initBtn = page.getByRole('button', { name: /Initialize System/i });
