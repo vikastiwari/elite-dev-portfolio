@@ -232,7 +232,7 @@ export const PORTFOLIO_CONFIG = {
       status: "WIP",
       techStack: ["C++", "Reinforcement Learning", "Physics Simulation", "MuJoCo"],
       architectureSummary: "Leading research and development in physical simulation, training humanoid robotics models to perform complex locomotion utilizing advanced Deep Reinforcement Learning.",
-      media: { fallback: "/assets/projects/parkour.jpg" },
+      media: { fallback: "/assets/projects/humanoid_parkour.png" },
       githubUrl: "https://github.com/vikastiwari/Humanoid-Parkour"
     },
     {
