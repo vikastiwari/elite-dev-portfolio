@@ -1,6 +1,41 @@
 ---
 import { PORTFOLIO_CONFIG } from '../../config/portfolio.config';
+
+const timeline = [
+    { year: "2008", title: "Sun Certified Programmer (SCJP)", desc: "90% Score" },
+    { year: "2009", title: "Sun Certified Web Component Dev (SCWCD)", desc: "100% Perfect Score" },
+    { year: "2010", title: "B.Tech in ECE", desc: "Degree Completed" },
+    { year: "2010", title: "Gameloft Project", desc: "Created" },
+    { year: "2011", title: "Tata Consultancy Services (TCS)", desc: "ILP Topper" },
+    { year: "2014", title: "Sapient Corporation", desc: "Senior Java Developer" },
+    { year: "2017", title: "IRIS Software (Citi Bank)", desc: "Senior Technical Consultant" },
+    { year: "2018", title: "Impressico Business Solutions", desc: "Senior Software Engineer" },
+    { year: "2020", title: "Phenom People / Microsoft", desc: "Product Development Engineer II" },
+    { year: "2021", title: "Agnity Global Inc.", desc: "Technical Lead" },
+    { year: "Present", title: "Independent Sabbatical", desc: "Principal AI Researcher & Systems Architect" }
+];
+
+// Duplicate the array to create a seamless infinite scrolling effect
+const scrollItems = [...timeline, ...timeline];
 ---
+
+<style>
+    @keyframes scrollTimeline {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-50%); }
+    }
+    
+    .timeline-scroll-container {
+        display: flex;
+        flex-direction: column;
+        animation: scrollTimeline 30s linear infinite;
+    }
+    
+    /* Pause animation on hover */
+    .timeline-wrapper:hover .timeline-scroll-container {
+        animation-play-state: paused;
+    }
+</style>
 
 <section id="biography" class="py-24 relative z-10 bg-dark-900 border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -11,35 +46,53 @@ import { PORTFOLIO_CONFIG } from '../../config/portfolio.config';
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div class="reveal">
-                <div class="relative w-full aspect-square max-w-md mx-auto lg:mx-0 rounded-2xl overflow-hidden shadow-2xl group">
-                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-400/20 to-purple-600/20 rounded-2xl transform rotate-3 scale-105 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110"></div>
+            
+            {/* LEFT SIDE: ANIMATED TIMELINE */}
+            <div class="reveal h-full">
+                <div class="relative w-full aspect-square max-w-md mx-auto lg:mx-0 rounded-2xl overflow-hidden shadow-2xl group timeline-wrapper bg-dark-800/50 border border-white/10 backdrop-blur-sm">
+                    {/* Glowing gradient border effect */}
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-400/10 to-purple-600/10 opacity-50"></div>
                     
-
-
-                    <div class="absolute inset-0 glass-card rounded-2xl border border-white/10 flex items-center justify-center p-8 text-center backdrop-blur-sm bg-dark-900/40">
-                        <div class="transform transition-transform duration-500 group-hover:scale-110">
-                            <i class="fa-solid fa-code-branch text-6xl text-brand-400 mb-6 drop-shadow-[0_0_15px_rgba(56,189,248,0.5)] animate-pulse"></i>
-                            <h3 class="text-4xl font-bold font-display text-white mb-2">10+ Years</h3>
-                            <p class="text-brand-300 uppercase tracking-widest text-sm font-bold shadow-black drop-shadow-md">Of Software Excellence</p>
-                        </div>
+                    {/* Fading edges to make the scroll look clean */}
+                    <div class="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-dark-900 to-transparent z-10 pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-dark-900 to-transparent z-10 pointer-events-none"></div>
+                    
+                    {/* Scrolling Container */}
+                    <div class="absolute top-0 left-0 right-0 pt-24 pb-24 timeline-scroll-container">
+                        {scrollItems.map((item, i) => (
+                            <div class="relative pl-12 pr-6 py-6 border-l-2 border-brand-500/30 ml-8 group/item hover:bg-white/5 transition-colors duration-300">
+                                {/* Timeline Dot */}
+                                <div class="absolute left-[-5px] top-8 w-2 h-2 rounded-full bg-brand-400 shadow-[0_0_10px_rgba(56,189,248,0.8)] group-hover/item:scale-150 transition-transform"></div>
+                                
+                                <div class="text-brand-400 font-black text-xl font-display mb-1 drop-shadow-md">
+                                    {item.year}
+                                </div>
+                                <h4 class="text-white font-bold text-lg leading-tight mb-1">
+                                    {item.title}
+                                </h4>
+                                <p class="text-slate-400 text-sm font-medium">
+                                    {item.desc}
+                                </p>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>
             
+            {/* RIGHT SIDE: BIOGRAPHY TEXT */}
             <div class="space-y-6 reveal" style="transition-delay: 200ms;">
                 <h3 class="text-3xl font-display font-bold text-white leading-tight">
-                    From early computing paradigms to <span class="text-gradient">Agentic Web3 Architectures</span>.
+                    From legacy computing paradigms to <span class="text-gradient">Agentic Web3 Architectures</span>.
                 </h3>
                 <div class="space-y-4 text-slate-300 leading-relaxed font-medium">
                     <p>
-                        As a {PORTFOLIO_CONFIG.personalProfile.titles[0]}, my career spans over two and a half decades of relentless technological evolution. I have led global engineering teams in designing, building, and scaling some of the industry's most demanding, mission-critical systems.
+                        As a {PORTFOLIO_CONFIG.personalProfile.titles[0]}, my career spans over a decade of relentless technological evolution. I have led global engineering teams in designing, building, and scaling some of the industry's most demanding, mission-critical systems for Fortune 500 institutions.
                     </p>
                     <p>
-                        My expertise lies at the intersection of ultra-low-latency distributed systems (HFT), advanced Machine Learning infrastructures, and decentralized protocols. I specialize in driving technical vision from inception to production, empowering cross-functional teams to deliver zero-copy architectures and self-healing agentic swarms that redefine enterprise capabilities.
+                        My expertise lies at the intersection of ultra-low-latency distributed systems (HFT), advanced Machine Learning infrastructures, and decentralized protocols. Guided by the philosophy of <strong>Egoless Engineering</strong> and a profound <strong>Mechanical Sympathy</strong> for hardware architecture, I specialize in driving technical vision from inception to production.
                     </p>
                     <p>
-                        Beyond the code, I am deeply committed to engineering culture—mentoring the next generation of architects, establishing rigorous code quality standards, and fostering environments where innovation and mathematical precision thrive.
+                        Beyond the code, I am deeply committed to engineering culture—mentoring the next generation of architects, establishing rigorous code quality standards, and fostering environments where innovation, mathematically verified precision, and ego-less collaboration thrive.
                     </p>
                 </div>
                 
@@ -49,8 +102,8 @@ import { PORTFOLIO_CONFIG } from '../../config/portfolio.config';
                         <div class="text-sm text-slate-400 uppercase tracking-wider font-semibold">Industry Certs</div>
                     </div>
                     <div>
-                        <div class="text-3xl font-black text-purple-400 mb-1">Top 1%</div>
-                        <div class="text-sm text-slate-400 uppercase tracking-wider font-semibold">Engineering Elite</div>
+                        <div class="text-3xl font-black text-purple-400 mb-1">Egoless</div>
+                        <div class="text-sm text-slate-400 uppercase tracking-wider font-semibold">Architect Elite</div>
                     </div>
                 </div>
             </div>
