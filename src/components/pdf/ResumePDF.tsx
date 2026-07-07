@@ -143,7 +143,7 @@ export default function ResumePDF() {
           <Text style={styles.name}>{resumeData.name}</Text>
           <Text style={styles.title}>{resumeData.title}</Text>
           <Text style={styles.contact}>
-            Ghaziabad, UP, India | vikas.tiwari88@gmail.com | LinkedIn: /in/vikas-tiwari-859403374/ | GitHub: /vikastiwari
+            Ghaziabad, UP, India | vikas.tiwari88@gmail.com | LinkedIn: /in/vikastiwari-ai/ | GitHub: /vikastiwari
           </Text>
           <Text style={styles.contact}>Visa Status: Requires Sponsorship (Targeting EU/UK)</Text>
         </View>
