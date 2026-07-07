@@ -15,7 +15,7 @@ export const PORTFOLIO_CONFIG = {
     contact: {
       email: "vikas.tiwari88@gmail.com",
       github: "https://github.com/vikastiwari/",
-      linkedin: "https://www.linkedin.com/in/vikas-tiwari-859403374/"
+      linkedin: "https://www.linkedin.com/in/vikastiwari-ai/"
     },
     title: "Software Architect & Engineering Leader",
     email: "vikas@example.com",
