@@ -80,9 +80,22 @@ export default function TerminalOverlay() {
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
               const val = e.currentTarget.value.trim().toLowerCase();
-              if (val === 'sudo play' || val === 'play') {
+              if (val === 'sudo play' || val === 'play' || val === 'sudo game' || val === 'game') {
+                const wasActive = useStore.getState().isGameActive;
                 useStore.getState().toggleGameMode();
-                setMessages(prev => [...prev, { type: 'q', text: `> ${val}` }, { type: 'a', text: 'Initializing WebGL Physics Sandbox...' }]);
+                setMessages(prev => [
+                  ...prev,
+                  { type: 'q', text: `> ${val}` },
+                  { type: 'a', text: wasActive ? 'Exiting WebGL Physics Sandbox...' : 'Initializing WebGL Physics Sandbox...' }
+                ]);
+              } else if (val === 'stop' || val === 'sudo stop') {
+                const wasActive = useStore.getState().isGameActive;
+                if (wasActive) useStore.getState().toggleGameMode();
+                setMessages(prev => [
+                  ...prev,
+                  { type: 'q', text: `> ${val}` },
+                  { type: 'a', text: wasActive ? 'Exiting WebGL Physics Sandbox...' : 'WebGL Physics Sandbox is not running.' }
+                ]);
               } else if (val !== '') {
                 setMessages(prev => [...prev, { type: 'q', text: `> ${val}` }, { type: 'a', text: `Command not found: ${val}` }]);
               }

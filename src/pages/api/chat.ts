@@ -97,8 +97,17 @@ User Query: ${userMessage}`;
       }
     });
   } catch (err: any) {
+    const msg = String(err?.message || err || '');
+    if (msg.includes('API_KEY_INVALID') || msg.includes('API key not valid')) {
+      return new Response(JSON.stringify({
+        reply: 'SYSTEM OFFLINE: Gemini API key is invalid or expired. Update GEMINI_API_KEY in .env (local) or Vercel Environment Variables (remote).'
+      }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
     // Return 200 with the error message so the HackerTerminal can display it cleanly instead of throwing a generic 400 Bad Request to the console.
-    return new Response(JSON.stringify({ reply: `SYSTEM ERROR: ${err.message}` }), { 
+    return new Response(JSON.stringify({ reply: `SYSTEM ERROR: ${msg}` }), { 
       status: 200,
       headers: { 'Content-Type': 'application/json' }
     });

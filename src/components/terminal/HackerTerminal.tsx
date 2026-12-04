@@ -41,16 +41,30 @@ export default function HackerTerminal() {
         if (e === '\r') {
           // Enter pressed
           term.writeln('');
-          
-          if (input.trim() === 'help') {
-            term.writeln('Commands: help, whoami, clear, sudo play, research <topic>');
-          } else if (input.trim() === 'clear') {
+          const trimmed = input.trim();
+          const cmd = trimmed.toLowerCase();
+
+          if (cmd === 'help') {
+            term.writeln('Commands: help, whoami, clear, sudo play, sudo game, stop, research <topic>');
+          } else if (cmd === 'clear') {
             term.clear();
-          } else if (input.trim() === 'sudo play' || input.trim() === 'play') {
+          } else if (cmd === 'sudo play' || cmd === 'play' || cmd === 'sudo game' || cmd === 'game') {
+            const wasActive = useStore.getState().isGameActive;
             useStore.getState().toggleGameMode();
-            term.writeln('Initializing WebGL Physics Sandbox...');
-          } else if (input.trim().startsWith('research ')) {
-            const topic = input.trim().replace('research ', '');
+            term.writeln(
+              wasActive
+                ? 'Exiting WebGL Physics Sandbox...'
+                : 'Initializing WebGL Physics Sandbox... (type "stop" or "sudo game" to exit)'
+            );
+          } else if (cmd === 'stop' || cmd === 'sudo stop') {
+            if (useStore.getState().isGameActive) {
+              useStore.getState().toggleGameMode();
+              term.writeln('Exiting WebGL Physics Sandbox...');
+            } else {
+              term.writeln('WebGL Physics Sandbox is not currently running.');
+            }
+          } else if (cmd.startsWith('research ')) {
+            const topic = trimmed.slice('research '.length).trim();
             useStore.getState().setSwarmProcessing(true);
             try {
               const res = await fetch('/api/research', {
@@ -65,14 +79,14 @@ export default function HackerTerminal() {
             } finally {
               useStore.getState().setSwarmProcessing(false);
             }
-          } else if (input.trim().length > 0) {
+          } else if (trimmed.length > 0) {
             // Send to chat API
             useStore.getState().setSwarmProcessing(true);
             try {
               const res = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: input.trim() })
+                body: JSON.stringify({ message: trimmed })
               });
               const data = await res.json();
               term.writeln(data.reply || 'No response.');
