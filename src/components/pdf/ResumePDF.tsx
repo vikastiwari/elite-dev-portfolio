@@ -143,9 +143,9 @@ export default function ResumePDF() {
           <Text style={styles.name}>{resumeData.name}</Text>
           <Text style={styles.title}>{resumeData.title}</Text>
           <Text style={styles.contact}>
-            Ghaziabad, UP, India | vikas.tiwari88@gmail.com | LinkedIn: /in/vikastiwari-ai/ | GitHub: /vikastiwari
+            Ghaziabad / Delhi NCR, India | vikas.tiwari88@gmail.com | LinkedIn: /in/vikastiwari-ai/ | GitHub: /vikastiwari
           </Text>
-          <Text style={styles.contact}>Visa Status: Requires Sponsorship (Targeting EU/UK)</Text>
+          <Text style={styles.contact}>Open to NCR, BLR, Pune & Global Remote / Visa</Text>
         </View>
 
         <Text style={styles.sectionTitle}>Professional Summary</Text>
@@ -155,18 +155,18 @@ export default function ResumePDF() {
         <Bullet><Text style={styles.boldText}>AI & Machine Learning:</Text> Deep Reinforcement Learning (PPO, D3QN, AlphaZero), Agentic Swarms (CrewAI, LangGraph), PyTorch, TensorFlow, Spring AI, RAG Pipelines, LLM Quantization (AWQ/GGUF).</Bullet>
         <Bullet><Text style={styles.boldText}>Systems & Low-Latency:</Text> C++20, Rust, Python, Java 21 (Project Panama, FFM API, Virtual Threads), Aeron IPC, LMAX Disruptor, DPDK Kernel-Bypass, TensorRT, High-Frequency Concurrency.</Bullet>
         <Bullet><Text style={styles.boldText}>Web3 & Cryptography:</Text> Zero-Knowledge Proofs (zkML, Artemis CP-SNARKs), Arbitrum Stylus (Rust/WASM), Solidity, EIP-7702 (Account Abstraction), Smart Contract Security.</Bullet>
-        <Bullet><Text style={styles.boldText}>Architecture & Principles:</Text> Egoless Engineering, Distributed Systems, Microservices, Event-Driven Architecture, Algorithmic Trading Systems, Mechanical Sympathy.</Bullet>
+        <Bullet><Text style={styles.boldText}>Architecture & Principles:</Text> Distributed Systems, Microservices, Event-Driven Architecture, Algorithmic Trading Systems, Mechanical Sympathy, Clean Code.</Bullet>
 
         <Text style={styles.sectionTitle}>Professional Experience</Text>
         
-        {/* SABBATICAL */}
+        {/* INDEPENDENT AI & SYSTEMS R&D */}
         <View style={{ marginBottom: 8 }}>
           <View style={styles.jobHeader}>
-            <Text style={styles.jobTitle}>Principal AI Researcher & Systems Architect (Independent Sabbatical)</Text>
+            <Text style={styles.jobTitle}>AI & Systems Architect</Text>
             <Text style={styles.jobDate}>06/2021 – Present</Text>
           </View>
-          <Text style={[styles.jobCompany, { paddingHorizontal: 5, marginBottom: 4 }]}>Self-Directed Technical Sabbatical</Text>
-          <Text style={styles.summary}>Executed a deliberate, self-funded career sabbatical to pivot entirely from enterprise systems to the frontier of Machine Learning, zero-knowledge cryptography, and Agentic AI. Operated with extreme discipline and an ego-less engineering philosophy to transition from theoretical research to building end-to-end, production-grade applications.</Text>
+          <Text style={[styles.jobCompany, { paddingHorizontal: 5, marginBottom: 4 }]}>Independent R&D & Open-Source Engineering</Text>
+          <Text style={styles.summary}>Dedicated engineering focus on the frontier of Machine Learning, zero-knowledge cryptography, and Agentic AI. Applied disciplined, production-oriented architecture to build end-to-end applications across distributed systems, HFT, and AI swarms.</Text>
           
           <Bullet><Text style={styles.boldText}>DePIN & zkML Architecture:</Text> Architected a Decentralized Physical Infrastructure Network (DePIN) utilizing Artemis CP-SNARKs and Spheroid BlockTrain off-chain inference, ensuring verifiable ML execution without compromising base-model weights.</Bullet>
           <Bullet><Text style={styles.boldText}>Ultra-Low-Latency HFT Engine:</Text> Engineered a zero-copy high-frequency trading (HFT) execution engine leveraging C++20 and DPDK kernel-bypass, achieving deterministic microsecond-scale latency.</Bullet>

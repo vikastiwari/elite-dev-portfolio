@@ -20,24 +20,40 @@ import HeroConstruct from '../canvas/HeroConstruct';
                 <span class="text-gradient">Intelligent Systems.</span>
             </h1>
             <p class="mt-6 text-lg md:text-xl text-slate-100 drop-shadow-md max-w-2xl mb-10 leading-relaxed font-medium mx-auto lg:mx-0">
-                {PORTFOLIO_CONFIG.personalProfile.titles[0]} specializing in leading global engineering teams and delivering ultra-low-latency, mission-critical AI and Web3 architectures over a decade-long career.
+                {PORTFOLIO_CONFIG.personalProfile.titles[0]} specializing in leading global engineering teams and delivering ultra-low-latency, mission-critical AI and Web3 architectures across 9+ years of experience.
             </p>
-            <div class="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
-                <MagneticButton client:load href="#projects" className="group relative px-8 py-4 font-bold text-dark-900 bg-white rounded-full overflow-hidden transition-all hover:scale-105 magnetic">
-                    <div class="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform translate-x-full bg-brand-400 group-hover:translate-x-0"></div>
-                    <span class="relative group-hover:text-white flex items-center justify-center gap-2 pointer-events-none">
-                        Explore Work <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <MagneticButton
+                    client:load
+                    href="#projects"
+                    className="group relative gap-2 px-4 py-2 text-sm font-semibold whitespace-nowrap text-dark-900 bg-white border border-transparent rounded-full transition-all duration-200 hover:scale-[1.03] hover:shadow-md magnetic"
+                >
+                    <span class="relative flex items-center gap-2 pointer-events-none">
+                        Explore Work <i class="fa-solid fa-arrow-right text-xs -rotate-45 group-hover:rotate-0 transition-transform duration-200"></i>
                     </span>
                 </MagneticButton>
-                <MagneticButton client:load href={PORTFOLIO_CONFIG.personalProfile.contact.github} target="_blank" className="px-8 py-4 font-bold text-white glass rounded-full hover:bg-white/10 transition-all hover:border-brand-400/50 flex items-center justify-center gap-2 magnetic">
-                    <i class="fa-brands fa-github text-xl pointer-events-none"></i> <span class="pointer-events-none">View GitHub</span>
+                <MagneticButton
+                    client:load
+                    href={PORTFOLIO_CONFIG.personalProfile.contact.github}
+                    target="_blank"
+                    className="gap-2 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white glass rounded-full hover:bg-brand-400/10 hover:border-brand-400/50 transition-all duration-200 magnetic"
+                >
+                    <i class="fa-brands fa-github text-base pointer-events-none"></i>
+                    <span class="pointer-events-none">View GitHub</span>
                 </MagneticButton>
-                <MagneticButton client:load href="https://github.com/vikastiwari/neetcode150" target="_blank" className="px-8 py-4 font-bold text-white glass rounded-full border border-green-500/30 hover:bg-green-500/10 transition-all hover:border-green-400/50 flex items-center justify-center gap-2 magnetic">
-                    <i class="fa-solid fa-code text-green-400 text-xl pointer-events-none"></i> <span class="pointer-events-none text-green-400">Live NeetCode Activity</span>
+                <MagneticButton
+                    client:load
+                    href="https://github.com/vikastiwari/neetcode-submissions"
+                    target="_blank"
+                    className="gap-2 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white glass rounded-full hover:bg-emerald-500/10 hover:border-emerald-500/40 transition-all duration-200 magnetic"
+                >
+                    <span class="relative flex h-2 w-2 pointer-events-none">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span class="pointer-events-none">Live NeetCode Activity</span>
                 </MagneticButton>
-                <div class="flex items-center justify-center magnetic">
-                    <DownloadResumeButton client:only="react" />
-                </div>
+                <DownloadResumeButton client:load />
             </div>
         </div>
 
@@ -55,15 +71,15 @@ import HeroConstruct from '../canvas/HeroConstruct';
 <script>
   // Code typing animation
   const codeLines = [
-      "<span class='text-brand-400 font-bold'>const</span> <span class='text-purple-400'>executive</span> <span class='text-brand-400'>=</span> {",
-      "&nbsp;&nbsp;<span class='text-slate-300'>name:</span> <span class='text-emerald-400'>'Vikas Tiwari'</span>,",
-      "&nbsp;&nbsp;<span class='text-slate-300'>role:</span> <span class='text-emerald-400'>'Software Architect'</span>,",
-      "&nbsp;&nbsp;<span class='text-slate-300'>experience:</span> <span class='text-emerald-400'>'9+ Years'</span>,",
-      "&nbsp;&nbsp;<span class='text-slate-300'>domains:</span> [<span class='text-emerald-400'>'Enterprise Infrastructure'</span>, <span class='text-emerald-400'>'Web3'</span>, <span class='text-emerald-400'>'AI Swarms'</span>]",
+      "<span class='text-brand-400 font-bold'>const</span> <span class='text-purple-400'>architect</span> <span class='text-brand-400'>=</span> {",
+      "&nbsp;&nbsp;<span class='text-slate-300'>name:</span> <span class='js-string'>'Vikas Tiwari'</span>,",
+      "&nbsp;&nbsp;<span class='text-slate-300'>role:</span> <span class='js-string'>'Software Architect'</span>,",
+      "&nbsp;&nbsp;<span class='text-slate-300'>experience:</span> <span class='js-string'>'9+ Years'</span>,",
+      "&nbsp;&nbsp;<span class='text-slate-300'>domains:</span> [<span class='js-string'>'Enterprise Infrastructure'</span>, <span class='js-string'>'Web3'</span>, <span class='js-string'>'AI Swarms'</span>]",
       "};",
       "",
       "<span class='text-slate-500'>// Initializing enterprise architecture deployment...</span>",
-      "<span class='text-purple-400'>executive</span>.<span class='text-brand-400'>deliverExcellence</span>();"
+      "<span class='text-purple-400'>architect</span>.<span class='text-brand-400'>deliverExcellence</span>();"
   ];
 
   const codeContainer = document.getElementById('code-container');

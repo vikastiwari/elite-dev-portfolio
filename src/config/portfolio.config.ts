@@ -8,9 +8,9 @@ export const PORTFOLIO_CONFIG = {
     name: "Vikas Tiwari",
     titles: ["Software Architect", "Director of Engineering", "AI Systems Expert"],
     bio: [
-      "I am an Elite Software Architect specializing in designing and deploying massively scalable, highly available enterprise architectures.",
-      "With a decade of hands-on experience, I bridge the gap between traditional enterprise systems, bleeding-edge Web3 protocols, and autonomous AI agents.",
-      "My mission is to architect systems that are robust, highly performant, and future-proof."
+      "I am a Software Architect specializing in designing and deploying scalable, highly available enterprise architectures.",
+      "With 9+ years of hands-on experience, I bridge traditional enterprise systems, Web3 protocols, and autonomous AI agents.",
+      "My mission is to architect systems that are robust, highly performant, and production-ready."
     ],
     contact: {
       email: "vikas.tiwari88@gmail.com",
@@ -18,14 +18,14 @@ export const PORTFOLIO_CONFIG = {
       linkedin: "https://www.linkedin.com/in/vikastiwari-ai/"
     },
     title: "Software Architect & Engineering Leader",
-    email: "vikas@example.com",
-    summary: "Accomplished technology executive and Principal Architect with a decade of experience engineering mission-critical, ultra-low-latency systems. Proven expertise in leading cross-functional teams to deliver scalable enterprise solutions across HFT, advanced AI Swarms, and Web3 infrastructures."
+    email: "vikas.tiwari88@gmail.com",
+    summary: "Software Architect & Engineering Leader with 9+ years of experience engineering mission-critical, low-latency systems. Proven track record leading cross-functional teams to deliver scalable enterprise solutions across FinTech, distributed systems, AI Swarms, and Web3 infrastructures."
   },
   resumeData: {
     name: "Vikas Tiwari",
     title: "Software Architect & Engineering Leader",
-    email: "vikas@example.com",
-    summary: "Accomplished technology executive and Software Architect with a decade of experience engineering mission-critical, ultra-low-latency systems. Proven expertise in leading cross-functional teams to deliver scalable enterprise solutions across HFT, advanced AI Swarms, and Web3 infrastructures."
+    email: "vikas.tiwari88@gmail.com",
+    summary: "Software Architect & Engineering Leader with 9+ years of experience engineering mission-critical, low-latency systems. Proven track record leading cross-functional teams to deliver scalable enterprise solutions across FinTech, distributed systems, AI Swarms, and Web3 infrastructures."
   },
   themeEngine: [
     {
@@ -98,7 +98,7 @@ export const PORTFOLIO_CONFIG = {
     { id: "c_genai_design", title: "Generative AI as a Learning Design Partner", issuer: "Multiple Partners", tags: ["Instructional AI", "Prompting"] },
 
     // --- Cloud & MLOps ---
-    { id: "c_aws_sa", title: "Principal AI & Systems Architect", issuer: "AWS", tags: ["Cloud Infrastructure", "System Design"] },
+    { id: "c_aws_sa", title: "AWS Cloud Solutions Architect", issuer: "AWS", tags: ["Cloud Infrastructure", "System Design"] },
     { id: "c_aws_tc", title: "AWS Cloud Technology Consultant", issuer: "AWS", tags: ["Cloud Migration", "Cost Optimization"] },
     { id: "c_aws_ml", title: "AWS Certified Machine Learning – Specialty", issuer: "AWS", tags: ["SageMaker", "Data Engineering", "MLOps"] },
     { id: "c_gcp_ml_eng", title: "Preparing for Google Cloud Cert: ML Engineer", issuer: "Google Cloud", tags: ["Vertex AI", "TensorFlow on GCP"] },
@@ -128,10 +128,10 @@ export const PORTFOLIO_CONFIG = {
 
   experienceTimeline: [
     {
-      id: "exp_sabbatical",
-      role: "Principal AI Researcher & Systems Architect",
-      company: "Independent Sabbatical",
-      description: "Executed a deliberate, self-funded career sabbatical to pivot entirely from enterprise systems to the frontier of Machine Learning, zero-knowledge cryptography, and Agentic AI. Architected 7+ production-grade decentralized networks and zero-copy HFT engines."
+      id: "exp_independent",
+      role: "AI & Systems Architect",
+      company: "Independent R&D & Open-Source",
+      description: "Focused on the frontier of Machine Learning, zero-knowledge cryptography, and Agentic AI. Architected 7+ production-grade decentralized networks, multi-agent AI swarms, and zero-copy HFT engines."
     },
     {
       id: "exp_agnity",
@@ -222,7 +222,7 @@ export const PORTFOLIO_CONFIG = {
       title: "ai-studio-dashboard",
       status: "Production",
       techStack: ["React 19", "Vite", "Zustand", "WebGPU"],
-      architectureSummary: "Built an executive visualization dashboard for monitoring complex AI state machines. Focused on real-time observability, WebGL hardware acceleration, and robust UX engineering.",
+      architectureSummary: "Built a real-time visualization dashboard for monitoring complex AI state machines. Focused on live observability, WebGL hardware acceleration, and clean UX engineering.",
       media: { video: "/assets/projects/dashboard.mp4", fallback: "/assets/projects/dashboard.jpg" },
       githubUrl: "https://github.com/vikastiwari/ai-studio-dashboard"
     },
@@ -240,7 +240,7 @@ export const PORTFOLIO_CONFIG = {
       title: "elite-dev-portfolio",
       status: "Production",
       techStack: ["Astro", "React Three Fiber", "Tailwind", "WebGL"],
-      architectureSummary: "A comprehensive digital presentation of a decade-long software engineering career. Features highly optimized config-driven content and a robust WebGL-powered infrastructure.",
+      architectureSummary: "A comprehensive digital showcase of a 9+ year software engineering career, featuring config-driven content and a WebGL-powered architecture.",
       media: { fallback: "/assets/projects/elite_dev_portfolio.jpg", video: "/assets/projects/elite_dev_portfolio.mp4" },
       githubUrl: "https://github.com/vikastiwari/elite-dev-portfolio"
     },

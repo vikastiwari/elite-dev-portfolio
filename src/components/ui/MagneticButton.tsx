@@ -7,9 +7,24 @@ interface MagneticButtonProps {
   className?: string;
   href?: string;
   target?: string;
+  download?: string;
+  onClick?: () => void;
+  disabled?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  'data-testid'?: string;
 }
 
-export default function MagneticButton({ children, className = '', href, target }: MagneticButtonProps) {
+export default function MagneticButton({
+  children,
+  className = '',
+  href,
+  target,
+  download,
+  onClick,
+  disabled,
+  type = 'button',
+  'data-testid': testId,
+}: MagneticButtonProps) {
   const buttonRef = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
   
   useEffect(() => {
@@ -51,14 +66,29 @@ export default function MagneticButton({ children, className = '', href, target 
 
   if (href) {
     return (
-      <a ref={buttonRef as any} href={href} className={`inline-block ${className}`} target={target}>
+      <a
+        ref={buttonRef as any}
+        href={href}
+        download={download}
+        className={`inline-flex items-center justify-center ${className}`}
+        target={target}
+        rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+        data-testid={testId}
+      >
         {children}
       </a>
     );
   }
   
   return (
-    <button ref={buttonRef as any} className={`inline-block ${className}`}>
+    <button
+      ref={buttonRef as any}
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      className={`inline-flex items-center justify-center ${className}`}
+      data-testid={testId}
+    >
       {children}
     </button>
   );

@@ -1,52 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import { pdf } from '@react-pdf/renderer';
-import ResumePDF from '../pdf/ResumePDF';
+import React from 'react';
+import MagneticButton from './MagneticButton';
 
 export default function DownloadResumeButton() {
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  const handleDownload = async () => {
-    setIsGenerating(true);
-    try {
-      const blob = await pdf(<ResumePDF />).toBlob();
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Vikas_Tiwari_Resume.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error('Failed to generate PDF', error);
-    } finally {
-      setIsGenerating(false);
-    }
-  };
-
-  if (!isClient) return null;
-
   return (
-    <button
-      onClick={handleDownload}
-      disabled={isGenerating}
-      className="px-6 py-3 bg-btn-bg text-btn-text font-bold rounded-full font-mono text-sm transition-all shadow-[0_0_20px_var(--color-brand-500)] opacity-90 hover:opacity-100 hover:scale-105 pointer-events-auto disabled:opacity-50 disabled:cursor-not-allowed border border-white/10"
+    <MagneticButton
+      href="/Vikas_Tiwari_Resume.pdf"
+      download="Vikas_Tiwari_Resume.pdf"
+      className="gap-2 px-4 py-2 text-sm font-semibold whitespace-nowrap text-white glass rounded-full hover:bg-brand-400/10 hover:border-brand-400/50 transition-all duration-200 pointer-events-auto magnetic"
       data-testid="download-resume-btn"
     >
-      {isGenerating ? (
-        <span className="flex items-center gap-2">
-          <i className="fa-solid fa-circle-notch fa-spin"></i> Generating...
-        </span>
-      ) : (
-        <span className="flex items-center gap-2">
-          <i className="fa-solid fa-file-pdf"></i> Download PDF
-        </span>
-      )}
-    </button>
+      <i className="fa-solid fa-file-arrow-down text-sm text-brand-400 pointer-events-none"></i>
+      <span className="pointer-events-none">Download PDF</span>
+    </MagneticButton>
   );
 }

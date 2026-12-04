@@ -19,7 +19,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     // Special hardcoded commands
     if (userMessage.trim().toLowerCase() === 'whoami') {
-      return new Response(JSON.stringify({ reply: "You are interacting with Vikas's God-Tier WebGL portfolio." }), {
+      return new Response(JSON.stringify({ reply: "You are interacting with Vikas's interactive WebGL portfolio." }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' }
       });
