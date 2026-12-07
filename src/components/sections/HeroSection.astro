@@ -86,7 +86,9 @@ import HeroConstruct from '../canvas/HeroConstruct';
   let currentLine = 0;
 
   function typeCode() {
-      if (currentLine < codeLines.length && codeContainer) {
+      if (!codeContainer) return;
+
+      if (currentLine < codeLines.length) {
           const p = document.createElement('p');
           p.innerHTML = codeLines[currentLine];
           if (codeLines[currentLine] !== "") {
@@ -106,6 +108,13 @@ import HeroConstruct from '../canvas/HeroConstruct';
 
           currentLine++;
           setTimeout(typeCode, 800);
+      } else {
+          // Pause 2.5 seconds after typing finishes, then clear and replay continuously
+          setTimeout(() => {
+              codeContainer.innerHTML = '';
+              currentLine = 0;
+              typeCode();
+          }, 2500);
       }
   }
 
